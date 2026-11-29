@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GitHub Top 10 — 11月29日</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=DM+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0a; --surface: #141414; --border: #2a2a2a;
+    --text: #e8e8e8; --muted: #888; --accent: #ff4444;
+  }
+  @media (prefers-color-scheme: light) {
+    :root { --bg: #f5f5f5; --surface: #fff; --border: #e0e0e0; --text: #111; --muted: #666; }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font-family: 'DM Sans', system-ui, sans-serif; }
+  header {
+    border-bottom: 3px solid var(--accent); padding: 16px 24px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  header h1 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.7rem; font-weight: 800; letter-spacing: -0.02em;
+  }
+  header h1 span { color: var(--accent); }
+  .header-right { display: flex; align-items: center; gap: 12px; }
+  .date-badge {
+    font-size: 0.75rem; color: var(--muted);
+    padding: 4px 10px; border: 1px solid var(--border); border-radius: 4px;
+  }
+  .back-link { color: var(--muted); font-size: 0.85rem; text-decoration: none; }
+  .back-link:hover { color: var(--text); }
+  main { max-width: 800px; margin: 0 auto; padding: 24px; }
+  .repo-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 10px; padding: 20px; margin-bottom: 16px;
+    transition: border-color 0.15s;
+  }
+  .repo-card:hover { border-color: var(--accent); }
+  .rank {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 2.2rem; font-weight: 800; color: var(--accent);
+    line-height: 1; margin-bottom: 6px;
+  }
+  .repo-name {
+    font-size: 1.1rem; font-weight: 700;
+    color: var(--text); text-decoration: none;
+  }
+  .repo-name:hover { color: var(--accent); }
+  .repo-meta {
+    display: flex; gap: 14px; margin-top: 6px;
+    font-size: 0.8rem; color: var(--muted); align-items: center; flex-wrap: wrap;
+  }
+  .lang { display: flex; align-items: center; gap: 4px; }
+  .lang-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+  .stars { color: #f1c40f; }
+  .weekly { color: #2ecc71; font-weight: 600; }
+  .repo-desc { margin: 10px 0 0; font-size: 0.88rem; color: var(--muted); line-height: 1.5; }
+  .summary-block { margin-top: 14px; }
+  .summary-block details {}
+  .summary-block summary {
+    cursor: pointer; font-weight: 600; font-size: 0.9rem;
+    list-style: none; padding: 8px 0; display: flex; align-items: flex-start; gap: 6px;
+  }
+  .summary-block summary::-webkit-details-marker { display: none; }
+  .summary-block summary::before { content: "▶"; color: var(--accent); font-size: 0.65rem; margin-top: 3px; flex-shrink: 0; }
+  .summary-block details[open] summary::before { content: "▼"; }
+  .summary-block ul { margin: 8px 0 8px 20px; font-size: 0.87rem; line-height: 1.75; }
+  .summary-block ul li { margin-bottom: 4px; }
+  .summary-block p { font-size: 0.87rem; line-height: 1.7; margin-top: 8px; color: var(--muted); }
+  .summary-block a { color: var(--accent); text-decoration: none; }
+  .summary-block a:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+<header>
+  <h1>⭐ GitHub <span>Top 10</span></h1>
+  <div class="header-right">
+    <span class="date-badge">11月29日 週間</span>
+    <a href="../index.html" class="back-link">← Archive</a>
+  </div>
+</header>
+<main>
+
+<div class="repo-card">
+  <div class="rank">#1</div>
+  <div class="repo-header">
+    <a href="https://github.com/backnotprop/plannotator" target="_blank" rel="noopener" class="repo-name">backnotprop/plannotator</a>
+    <div class="repo-meta">
+      <span class="lang"><span class="lang-dot" style="background:#2b7489"></span>TypeScript</span>
+      <span class="stars">⭐ 15,576</span>
+      <span class="weekly">📈 1,487 stars this week</span>
+    </div>
+  </div>
+  <p class="repo-desc">The workspace to stay in the loop and on top of agents - shape, decide, plan, annotate, review code, share with team, and send all feedback to agents with one click.</p>
+  <div class="summary-block"><details>
+  <summary><strong>#1 backnotprop/plannotator — AIエージェントと人間が協調するワークスペース</strong></summary>
+  <ul>
+    <li>何ができるか：エージェントの作業計画策定、コードレビュー、注釈付け、1クリックでの指示送信。</li>
+    <li>なぜ注目：Human-in-the-loopに特化し、自律エージェントの暴走を防ぎつつチーム全体でコンテキストを共有可能。</li>
+    <li>活用ポイント：受託開発や副業案件でAIコーディングエージェントへ的確にフィードバックを与えて開発速度を向上。</li>
+  </ul>
+  <p>【詳細】AIエージェントの自律的なタスク遂行において、人間が介在（Human-in-the-Loop）して方針決定やレビューを円滑に行うためのツールです。UI上で計画の修正や注釈付けを行い、ワンクリックでエージェントへフィードバックを戻すことで、意図通りのコード生成と品質担保を効率的に両立します。</p>
+  <p><a href="https://github.com/backnotprop/plannotator">⭐ GitHubで見る（総スター: 15,576 / 今週: 1,487 stars this week）</a></p>
+</details></div>
+</div>
+<div class="repo-card">
+  <div class="rank">#2</div>
+  <div class="repo-header">
+    <a href="https://github.com/google-labs-code/stitch-skills" target="_blank" rel="noopener" class="repo-name">google-labs-code/stitch-skills</a>
+    <div class="repo-meta">
+      <span class="lang"><span class="lang-dot" style="background:#2b7489"></span>TypeScript</span>
+      <span class="stars">⭐ 13,940</span>
+      <span class="weekly">📈 2,587 stars this week</span>
+    </div>
+  </div>
+  <p class="repo-desc">A library of Agent Skills designed to work with the Stitch MCP server. Each skill follows the Agent Skills open standard, for compatibility with coding agents such as Antigravity, Gemini CLI, Claude Code, Cursor.</p>
+  <div class="summary-block"><details>
+  <summary><strong>#2 google-labs-code/stitch-skills — Stitch MCP対応の標準エージェントスキル集</strong></summary>
+  <ul>
+    <li>何ができるか：Claude CodeやCursorなど主要コーディングエージェントで利用できる共通スキルの提供。</li>
+    <li>なぜ注目：Google Labs製でオープン規格「Agent Skills」に準拠し、多様なAIツール間での再利用性を実現。</li>
+    <li>活用ポイント：日常の定型開発タスクやコーディング自動化フローへ標準化されたスキルを即座に導入可能。</li>
+  </ul>
+  <p>【詳細】Google LabsによるStitch MCPサーバー向けのスキルライブラリです。標準仕様に基づき設計されているため、Gemini CLIやClaude Code、Cursorなど様々な開発支援エージェントで同一のスキルを共通利用できます。独自ツールの乱立を防ぎ、エコシステムの相互運用性を大幅に高めます。</p>
+  <p><a href="https://github.com/google-labs-code/stitch-skills">⭐ GitHubで見る（総スター: 13,940 / 今週: 2,587 stars this week）</a></p>
+</details></div>
+</div>
+<div class="repo-card">
+  <div class="rank">#3</div>
+  <div class="repo-header">
+    <a href="https://github.com/GoogleChrome/modern-web-guidance-src" target="_blank" rel="noopener" class="repo-name">GoogleChrome/modern-web-guidance-src</a>
+    <div class="repo-meta">
+      <span class="lang"><span class="lang-dot" style="background:#2b7489"></span>TypeScript</span>
+      <span class="stars">⭐ 11,635</span>
+      <span class="weekly">📈 1,866 stars this week</span>
+    </div>
+  </div>
+  <p class="repo-desc">Keep your coding agent up to date with the latest web best practices</p>
+  <div class="summary-block"><details>
+  <summary><strong>#3 GoogleChrome/modern-web-guidance-src — 最新Web開発の標準規範をAIへ提供するガイド</strong></summary>
+  <ul>
+    <li>何ができるか：コーディングエージェントに最新のWeb標準仕様やベストプラクティスをプロンプト等で注入。</li>
+    <li>なぜ注目：Google Chromeチーム公式の最新ノウハウをAI向けに体系化し、時代遅れのコード生成を抑止。</li>
+    <li>活用ポイント：最新APIを活用したモダンなフロントエンド開発や、既存レガシーコードのリファクタリング。</li>
+  </ul>
+  <p>【詳細】Chromeチームが策定した、AIコーディングエージェント向けの最新Webベストプラクティス集です。LLMの学習データの古さによって生成されがちな非推奨APIやレガシーな記法を回避し、最新のCSS機能やWeb標準APIに準拠した高品質なモダンWebコードを安定して出力させる基盤となります。</p>
+  <p><a href="https://github.com/GoogleChrome/modern-web-guidance-src">⭐ GitHubで見る（総スター: 11,635 / 今週: 1,866 stars this week）</a></p>
+</details></div>
+</div>
+<div class="repo-card">
+  <div class="rank">#4</div>
+  <div class="repo-header">
+    <a href="https://github.com/n8n-io/nod" target="_blank" rel="noopener" class="repo-name">n8n-io/nod</a>
+    <div class="repo-meta">
+      <span class="lang"><span class="lang-dot" style="background:#2b7489"></span>TypeScript</span>
+      <span class="stars">⭐ 4,900</span>
+      <span class="weekly">📈 1,695 stars this week</span>
+    </div>
+  </div>
+  <p class="repo-desc">Open source personal agent with its own computer. It chases invoices, preps your calls and cancels trials on real websites, and asks before it acts. Runs on your machine with the model you choose. By n8n.</p>
+  <div class="summary-block"><details>
+  <summary><strong>#4 n8n-io/nod — ローカル動作の安全な自律型パーソナルAI</strong></summary>
+  <ul>
+    <li>何ができるか：請求書催促やWebサービス解約、通話準備などをブラウザを操作して自動実行。</li>
+    <li>なぜ注目：n8n製でモデルを自由に選択可能、勝手に実行せず人間の承認を挟む安全重視の設計。</li>
+    <li>活用ポイント：個人の日常雑務や副業の事務作業（請求書回収・サブスク管理）の完全自動化。</li>
+  </ul>
+  <p>【詳細】ワークフロー自動化で有名なn8nが開発した、専用の仮想環境を持つオープンソースの自律型エージェントです。ローカルマシン上で好みのLLMを選択して動作し、Webサイト上の実務処理を実行する前にユーザーへ確認を求める安全設計が施されており、機密情報を守りつつ実務を任せられます。</p>
+  <p><a href="https://github.com/n8n-io/nod">⭐ GitHubで見る（総スター: 4,900 / 今週: 1,695 stars this week）</a></p>
+</details></div>
+</div>
+<div class="repo-card">
+  <div class="rank">#5</div>
+  <div class="repo-header">
+    <a href="https://github.com/alibaba/open-code-review" target="_blank" rel="noopener" class="repo-name">alibaba/open-code-review</a>
+    <div class="repo-meta">
+      <span class="lang"><span class="lang-dot" style="background:#00ADD8"></span>Go</span>
+      <span class="stars">⭐ 57,094</span>
+      <span class="weekly">📈 2,117 stars this week</span>
+    </div>
+  </div>
+  <p class="repo-desc">Secure, fast, efficient, battle-tested at Alibaba's scale. Hybrid architecture code review tool: deterministic pipelines + LLM Agent, precise line-level comments, built-in multi-language ruleset (NPE, thread-safety, XSS, SQL injection), OpenAI & Anthropic compatible.</p>
+  <div class="summary-block"><details>
+  <summary><strong>#5 alibaba/open-code-review — アリババ規模で実証済みの高速コードレビュー基盤</strong></summary>
+  <ul>
+    <li>何ができるか：静的解析ルールとLLMを組み合わせ、行単位で高精度な指摘とセキュリティ脆弱性を検出。</li>
+    <li>なぜ注目：ルールベースとLLMエージェントのハイブリッド構成で、NPEやSQLi等を高速かつ確実に検出。</li>
+    <li>活用ポイント：CI/CDパイプラインに組み込み、チーム開発や副業案件のコードレビュー負荷を激減。</li>
+  </ul>
+  <p>【詳細】アリババの大規模な本番環境で鍛えられた自動コードレビュー基盤です。決定論的な解析パイプラインとLLMエージェントを組み合わせることで、誤検知を減らしつつ行単位での的確な指摘を実現。NPEやスレッドセーフティ、XSSなどの脆弱性検出ルールが標準搭載され、OpenAIやAnthropicに対応します。</p>
+  <p><a href="https://github.com/alibaba/open-code-review">⭐ GitHubで見る（総スター: 57,094 / 今週: 2,117 stars this week）</a></p>
+</details></div>
+</div>
+<div class="repo-card">
+  <div class="rank">#6</div>
+  <div class="repo-header">
+    <a href="https://github.com/mvanhorn/last30days-skill" target="_blank" rel="noopener" class="repo-name">mvanhorn/last30days-skill</a>
+    <div class="repo-meta">
+      <span class="lang"><span class="lang-dot" style="background:#3572A5"></span>Python</span>
+      <span class="stars">⭐ 76,906</span>
+      <span class="weekly">📈 5,043 stars this week</span>
+    </div>
+  </div>
+  <p class="repo-desc">AI agent skill that researches any topic across Reddit, X, YouTube, HN, Polymarket, and the web - then synthesizes a grounded summary</p>
+  <div class="summary-block"><details>
+  <summary><strong>#6 mvanhorn/last30days-skill — 直近30日のWeb情報を横断調査・要約するスキル</strong></summary>
+  <ul>
+    <li>何ができるか：Reddit、X、YouTube、HN、Polymarketを横断し、直近30日の動向を調査・要約。</li>
+    <li>なぜ注目：リアルタイム性の高い複数SNS・プラットフォームを一括で網羅し、根拠のある要約を生成。</li>
+    <li>活用ポイント：最新技術トレンドのキャッチアップや市場調査、副業での競合分析・リサーチ業務の短縮。</li>
+  </ul>
+  <p>【詳細】各種ソーシャルメディアやWeb全体から、過去30日間のトピックに関する情報を自動で収集・分析するAIエージェント向けスキルです。RedditやX、Hacker Newsなどの一次情報を横断的に調査し、ハルシネーションを抑えた信頼性の高い要約を出力するため、トレンド調査の手間を大幅に削減できます。</p>
+  <p><a href="https://github.com/mvanhorn/last30days-skill">⭐ GitHubで見る（総スター: 76,906 / 今週: 5,043 stars this week）</a></p>
+</details></div>
+</div>
+<div class="repo-card">
+  <div class="rank">#7</div>
+  <div class="repo-header">
+    <a href="https://github.com/ChromeDevTools/chrome-devtools-mcp" target="_blank" rel="noopener" class="repo-name">ChromeDevTools/chrome-devtools-mcp</a>
+    <div class="repo-meta">
+      <span class="lang"><span class="lang-dot" style="background:#2b7489"></span>TypeScript</span>
+      <span class="stars">⭐ 59,737</span>
+      <span class="weekly">📈 1,105 stars this week</span>
+    </div>
+  </div>
+  <p class="repo-desc">Chrome DevTools for coding agents</p>
+  <div class="summary-block"><details>
+  <summary><strong>#7 ChromeDevTools/chrome-devtools-mcp — DevToolsをAIに操作させる公式MCPサーバー</strong></summary>
+  <ul>
+    <li>何ができるか：コーディングエージェントにChrome DevToolsのデバッグ機能や検証機能を提供。</li>
+    <li>なぜ注目：Chrome公式のMCPサーバーで、AIがブラウザの内部状態やDOM、コンソールを直接検査可能。</li>
+    <li>活用ポイント：Webアプリのフロントエンドバグの自動特定、レイアウト崩れの修正自動化。</li>
+  </ul>
+  <p>【詳細】Chrome DevToolsチーム公式によるModel Context Protocol（MCP）サーバーです。AIエージェントがDevToolsと直接対話できるようになり、ネットワーク要求の追跡やコンソールエラーの分析、DOMやスタイルの検証をAI自身が自律的に実行してWebのデバッグを迅速化します。</p>
+  <p><a href="https://github.com/ChromeDevTools/chrome-devtools-mcp">⭐ GitHubで見る（総スター: 59,737 / 今週: 1,105 stars this week）</a></p>
+</details></div>
+</div>
+<div class="repo-card">
+  <div class="rank">#8</div>
+  <div class="repo-header">
+    <a href="https://github.com/tradermonty/claude-trading-skills" target="_blank" rel="noopener" class="repo-name">tradermonty/claude-trading-skills</a>
+    <div class="repo-meta">
+      <span class="lang"><span class="lang-dot" style="background:#3572A5"></span>Python</span>
+      <span class="stars">⭐ 8,853</span>
+      <span class="weekly">📈 1,279 stars this week</span>
+    </div>
+  </div>
+  <p class="repo-desc">Claude Code skills for equity investors and traders — market analysis, technical charting, economic calendars, screeners, and trading strategy development.</p>
+  <div class="summary-block"><details>
+  <summary><strong>#8 tradermonty/claude-trading-skills — 株式投資・取引戦略構築を支援するClaudeスキル</strong></summary>
+  <ul>
+    <li>何ができるか：市場分析、テクニカル分析、経済指標カレンダー確認、株式スクリーニング、戦略立案。</li>
+    <li>なぜ注目：Claude Code上で動く投資・トレーディング特化型スキルセットで、金融分析を高速化。</li>
+    <li>活用ポイント：副業投資のリサーチ自動化、アルゴリズム取引のバックテストや検証スクリプト生成。</li>
+  </ul>
+  <p>【詳細】Claude Code向けに設計された、株式投資家およびトレーダーのための総合スキルセットです。リアルタイムな市場データのスクリーニングやテクニカルチャート分析、経済カレンダーの取得をプロンプト経由で行い、エージェントを活用した独自の売買戦略開発やリスク管理の自動化をサポートします。</p>
+  <p><a href="https://github.com/tradermonty/claude-trading-skills">⭐ GitHubで見る（総スター: 8,853 / 今週: 1,279 stars this week）</a></p>
+</details></div>
+</div>
+<div class="repo-card">
+  <div class="rank">#9</div>
+  <div class="repo-header">
+    <a href="https://github.com/ag-ui-protocol/ag-ui" target="_blank" rel="noopener" class="repo-name">ag-ui-protocol/ag-ui</a>
+    <div class="repo-meta">
+      <span class="lang"><span class="lang-dot" style="background:#2b7489"></span>TypeScript</span>
+      <span class="stars">⭐ 22,084</span>
+      <span class="weekly">📈 1,105 stars this week</span>
+    </div>
+  </div>
+  <p class="repo-desc">AG-UI: the Agent-User Interaction Protocol. Bring Agents into Frontend Applications.</p>
+  <div class="summary-block"><details>
+  <summary><strong>#9 ag-ui-protocol/ag-ui — フロントにAIを統合する対話プロトコル</strong></summary>
+  <ul>
+    <li>何ができるか：WebフロントエンドとAIエージェント間のインタラクションを標準化・統合。</li>
+    <li>なぜ注目：UI操作とエージェントの自律タスクを接続するオープンプロトコルとして仕様を定義。</li>
+    <li>活用ポイント：自社Webサービスや副業プロダクトへの直感的なAIエージェントUI組み込み。</li>
+  </ul>
+  <p>【詳細】WebフロントエンドアプリケーションへAIエージェントをシームレスに組み込むための新しい通信プロトコル仕様です。エージェントが画面要素を認識し、ユーザー入力と連携しながらリアルタイムにUIを更新するためのインターフェースを標準化し、高度なエージェント連携UIの構築を容易にします。</p>
+  <p><a href="https://github.com/ag-ui-protocol/ag-ui">⭐ GitHubで見る（総スター: 22,084 / 今週: 1,105 stars this week）</a></p>
+</details></div>
+</div>
+<div class="repo-card">
+  <div class="rank">#10</div>
+  <div class="repo-header">
+    <a href="https://github.com/meta/astryx" target="_blank" rel="noopener" class="repo-name">meta/astryx</a>
+    <div class="repo-meta">
+      <span class="lang"><span class="lang-dot" style="background:#2b7489"></span>TypeScript</span>
+      <span class="stars">⭐ 33,712</span>
+      <span class="weekly">📈 2,042 stars this week</span>
+    </div>
+  </div>
+  <p class="repo-desc">An open source design system that's fully customizable and agent ready</p>
+  <div class="summary-block"><details>
+  <summary><strong>#10 meta/astryx — AIエージェント対応のMeta製デザインシステム</strong></summary>
+  <ul>
+    <li>何ができるか：フルカスタマイズ可能で、AIエージェントが理解・生成しやすいデザインシステムの構築。</li>
+    <li>なぜ注目：Meta社開発で、人間だけでなくコーディングエージェントの自動実装を想定した構造。</li>
+    <li>活用ポイント：新規Webアプリ開発の迅速なUI立ち上げや、AIによる画面コンポーネント自動生成。</li>
+  </ul>
+  <p>【詳細】Metaが公開した、完全なカスタマイズ性とエージェントフレンドリーな構造を兼ね備えたオープンソースのデザインシステムです。AIコーディングエージェントがデザインルールやトークン構造を正確に解釈できるように最適化されており、一貫性のあるUIコンポーネントの自動生成と実装を強力に後押しします。</p>
+  <p><a href="https://github.com/meta/astryx">⭐ GitHubで見る（総スター: 33,712 / 今週: 2,042 stars this week）</a></p>
+</details></div>
+</div>
+</main>
+</body>
+</html>
