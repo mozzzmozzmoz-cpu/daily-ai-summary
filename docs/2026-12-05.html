@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Digest — 2026-12-05</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root {
+  --bg:#0c0c0c; --sur:#141414; --rule:#232323;
+  --txt:#f0f0f0; --txt2:#888; --txt3:#444;
+  --lime:#ccff00; --lime2:#1a2200;
+  --c-3dai:#ff4444; --c-image:#bf5af2; --c-biz:#ff9f0a;
+  --c-japan:#0a84ff; --c-llm:#30d158; --c-news:#636366;
+}
+@media(prefers-color-scheme:light){
+  :root:not([data-theme=dark]){
+    --bg:#f0f0ee; --sur:#fff; --rule:#d8d8d5;
+    --txt:#111; --txt2:#666; --txt3:#aaa;
+    --lime:#5c7a00; --lime2:#edf5c0;
+  }
+}
+:root[data-theme=light]{
+  --bg:#f0f0ee; --sur:#fff; --rule:#d8d8d5;
+  --txt:#111; --txt2:#666; --txt3:#aaa;
+  --lime:#5c7a00; --lime2:#edf5c0;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{font-size:15px}
+body{font-family:'DM Sans',system-ui,sans-serif;background:var(--bg);color:var(--txt);min-height:100vh}
+a{color:var(--lime);text-decoration:none}
+a:hover{text-decoration:underline}
+ 
+/* header */
+header{background:var(--bg);border-bottom:1px solid var(--rule);position:sticky;top:0;z-index:100}
+.hdr-top{display:flex;align-items:center;gap:16px;justify-content:space-between;padding:12px 20px;max-width:1200px;margin:0 auto}
+.wordmark{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:1.5rem;letter-spacing:-.01em;text-transform:uppercase;color:var(--txt)}
+.wordmark span{color:var(--lime)}
+.hdr-meta{font-family:'IBM Plex Mono',monospace;font-size:.65rem;color:var(--txt3);letter-spacing:.08em;text-transform:uppercase}
+.theme-btn{background:transparent;border:1px solid var(--rule);color:var(--txt2);border-radius:4px;padding:5px 10px;font-size:.72rem;cursor:pointer}
+.theme-btn:hover{border-color:var(--txt2)}
+.filter-row{border-top:1px solid var(--rule);overflow-x:auto;scrollbar-width:none}
+.filter-row::-webkit-scrollbar{display:none}
+.filter-inner{display:flex;max-width:1200px;margin:0 auto;padding:0 20px}
+.ftab{flex-shrink:0;padding:9px 14px;font-size:.75rem;font-weight:500;color:var(--txt2);border-bottom:2px solid transparent;cursor:pointer;transition:color .15s,border-color .15s;white-space:nowrap;user-select:none}
+.ftab:hover{color:var(--txt)}
+.ftab.active{color:var(--txt);border-bottom-color:var(--lime)}
+ 
+/* page */
+.page{max-width:1200px;margin:0 auto;padding:0 20px 60px}
+.dateline{padding:28px 0 20px;display:flex;align-items:baseline;gap:16px;border-bottom:1px solid var(--rule)}
+.dl-main{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:2.6rem;text-transform:uppercase;letter-spacing:-.01em;line-height:1;color:var(--txt)}
+.dl-sub{font-family:'IBM Plex Mono',monospace;font-size:.68rem;color:var(--txt3);letter-spacing:.1em;text-transform:uppercase}
+.back-lnk{margin-left:auto;font-size:.78rem;color:var(--txt2);display:flex;align-items:center;gap:5px;flex-shrink:0}
+.back-lnk:hover{color:var(--lime);text-decoration:none}
+ 
+/* grid */
+.news-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--rule);margin-top:1px}
+.card{background:var(--bg);transition:background .15s}
+.card:hover{background:var(--sur)}
+.card.filtered{display:none}
+ 
+/* magazine sizing */
+.card[data-size=large]{grid-column:span 2;grid-row:span 2}
+.card[data-size=large] .card-img{aspect-ratio:4/3}
+.card[data-size=wide]{grid-column:span 2}
+.card[data-size=wide] .card-img{aspect-ratio:21/9}
+.card[data-size=small] .card-img{aspect-ratio:16/9}
+ 
+/* details / summary */
+details{height:100%;display:flex;flex-direction:column}
+details summary{list-style:none;cursor:pointer;height:100%;display:flex;flex-direction:column}
+details summary::-webkit-details-marker{display:none}
+ 
+/* card image */
+.card-img{width:100%;overflow:hidden;flex-shrink:0;position:relative}
+.card-real-img{width:100%;height:100%;object-fit:cover;display:block;position:absolute;inset:0}
+ 
+/* category gradients (fallback when no real image) */
+.card[data-cat=3dai]  .card-img{background:radial-gradient(ellipse 80% 80% at 30% 40%,#3d0a0a 0%,#0c0c0c 60%),radial-gradient(ellipse 50% 60% at 72% 65%,#6b1212 0%,transparent 50%)}
+.card[data-cat=image] .card-img{background:radial-gradient(ellipse 90% 70% at 20% 30%,#2d0d4f 0%,#0c0c0c 55%),radial-gradient(ellipse 50% 80% at 78% 60%,#4a1272 0%,transparent 50%)}
+.card[data-cat=biz]   .card-img{background:radial-gradient(ellipse 80% 80% at 40% 40%,#3d2200 0%,#0c0c0c 60%),radial-gradient(ellipse 60% 50% at 75% 65%,#6b3d00 0%,transparent 50%)}
+.card[data-cat=japan] .card-img{background:radial-gradient(ellipse 80% 70% at 30% 35%,#001a3d 0%,#0c0c0c 60%),radial-gradient(ellipse 60% 60% at 72% 70%,#003b7a 0%,transparent 45%)}
+.card[data-cat=llm]   .card-img{background:radial-gradient(ellipse 80% 80% at 25% 35%,#062610 0%,#0c0c0c 60%),radial-gradient(ellipse 60% 60% at 72% 65%,#0d4820 0%,transparent 50%)}
+.card[data-cat=news]  .card-img{background:radial-gradient(ellipse 80% 70% at 35% 40%,#1a1a1a 0%,#0c0c0c 60%),radial-gradient(ellipse 50% 50% at 70% 65%,#2e2e2e 0%,transparent 50%)}
+.card-img::after{content:'';position:absolute;width:40%;height:40%;top:20%;left:15%;border-radius:50%;filter:blur(28px);opacity:.5}
+.card[data-cat=3dai]  .card-img::after{background:#ff4444}
+.card[data-cat=image] .card-img::after{background:#bf5af2}
+.card[data-cat=biz]   .card-img::after{background:#ff9f0a}
+.card[data-cat=japan] .card-img::after{background:#0a84ff}
+.card[data-cat=llm]   .card-img::after{background:#30d158}
+.card[data-cat=news]  .card-img::after{background:#888}
+ 
+/* light mode gradients */
+:root[data-theme=light] .card[data-cat=3dai]  .card-img,
+:root[data-theme=light] .card[data-cat=image] .card-img,
+:root[data-theme=light] .card[data-cat=biz]   .card-img,
+:root[data-theme=light] .card[data-cat=japan] .card-img,
+:root[data-theme=light] .card[data-cat=llm]   .card-img,
+:root[data-theme=light] .card[data-cat=news]  .card-img{filter:brightness(2.5) saturate(.5)}
+ 
+/* card body (text section) */
+.card-body{padding:14px 16px 16px;flex:1;display:flex;flex-direction:column;gap:6px}
+.card[data-size=large] .card-body{padding:18px 20px 20px}
+.cat-tag{font-family:'IBM Plex Mono',monospace;font-size:.62rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase}
+.card[data-cat=3dai]  .cat-tag{color:var(--c-3dai)}
+.card[data-cat=image] .cat-tag{color:var(--c-image)}
+.card[data-cat=biz]   .cat-tag{color:var(--c-biz)}
+.card[data-cat=japan] .cat-tag{color:var(--c-japan)}
+.card[data-cat=llm]   .cat-tag{color:var(--c-llm)}
+.card[data-cat=news]  .cat-tag{color:var(--c-news)}
+.card-title{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:1.15rem;line-height:1.2;color:var(--txt);text-wrap:balance}
+.card[data-size=large] .card-title{font-size:1.9rem;line-height:1.1}
+.card[data-size=wide]  .card-title{font-size:1.4rem}
+.card:hover .card-title{color:var(--lime)}
+.expand-hint{margin-top:auto;font-size:.72rem;color:var(--txt3);display:flex;align-items:center;gap:3px}
+.chev{transition:transform .2s;display:inline-block}
+details[open] .chev{transform:rotate(90deg)}
+ 
+/* expanded body */
+.expand-body{border-top:1px solid var(--rule);padding:18px 16px 20px;background:var(--sur)}
+.card[data-size=large] .expand-body,.card[data-size=wide] .expand-body{padding:20px 20px 24px;display:grid;grid-template-columns:1fr 1fr;gap:0 32px}
+.expand-body ul{list-style:none;padding:0;display:flex;flex-direction:column;gap:8px;margin-bottom:14px}
+.expand-body li{display:flex;gap:8px;font-size:.85rem;line-height:1.55;color:var(--txt)}
+.expand-body li::before{content:counter(li);counter-increment:li;font-family:'IBM Plex Mono',monospace;font-size:.68rem;font-weight:500;color:var(--lime);flex-shrink:0;margin-top:2px;min-width:14px}
+.expand-body ul{counter-reset:li}
+.expand-body p{font-size:.85rem;line-height:1.65;color:var(--txt2);margin-bottom:12px}
+.expand-body a{color:var(--lime);font-weight:500;font-size:.82rem}
+.expand-body a:hover{text-decoration:underline}
+ 
+/* footer */
+.page-foot{font-size:.72rem;color:var(--txt3);margin-top:32px;text-align:center;font-family:'IBM Plex Mono',monospace}
+ 
+/* responsive */
+@media(max-width:900px){
+  .news-grid{grid-template-columns:repeat(2,1fr)}
+  .card[data-size=large]{grid-column:span 2}
+  .card[data-size=wide]{grid-column:span 2}
+  .card[data-size=large] .expand-body,.card[data-size=wide] .expand-body{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+  .news-grid{grid-template-columns:1fr}
+  .card[data-size=large],.card[data-size=wide]{grid-column:span 1;grid-row:span 1}
+  .dl-main{font-size:1.8rem}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="hdr-top">
+    <div class="wordmark">AI<span>.</span>DIGEST</div>
+    <div class="hdr-meta">毎朝 07:00 JST 自動配信</div>
+    <button class="theme-btn" onclick="(function(){var r=document.documentElement;r.setAttribute('data-theme',r.getAttribute('data-theme')==='light'?'dark':'light')})()">☀ / ☾</button>
+  </div>
+  <div class="filter-row">
+    <div class="filter-inner" id="fb">
+      <div class="ftab active" data-f="all">すべて</div>
+      <div class="ftab" data-f="3dai">🔴 3大AI</div>
+      <div class="ftab" data-f="image">🎨 画像・動画</div>
+      <div class="ftab" data-f="biz">💼 実務・副業</div>
+      <div class="ftab" data-f="japan">🇯🇵 日本のAI</div>
+      <div class="ftab" data-f="llm">🧠 LLM技術</div>
+      <div class="ftab" data-f="news">📰 一般ニュース</div>
+    </div>
+  </div>
+</header>
+<div class="page">
+  <div class="dateline">
+    <div><div class="dl-sub">2026-12-05</div><div class="dl-main">今日のAIニュース</div></div>
+    <div class="dl-sub" style="align-self:flex-end;margin-bottom:5px">9件</div>
+    <a href="index.html" class="back-lnk">‹ 一覧</a>
+  </div>
+  <div class="news-grid" id="grid">
+<article class="card" data-cat="news" data-size="large">
+  <details>
+    <summary>
+      <div class="card-img"></div>
+      <div class="card-body">
+        <div class="cat-tag">📰 一般AIニュース</div>
+        <div class="card-title">トランプ氏、NVIDIAフアンCEOへの評価揺れる</div>
+        <div class="expand-hint">詳細 <span class="chev">›</span></div>
+      </div>
+    </summary>
+    <div class="expand-body">
+      <ul>
+    <li>要点1：上院銀行委員会の2日間にわたる公聴会後、トランプ大統領はフアン氏に「犯罪性はない」と言及</li>
+    <li>要点2：米政権の半導体規制や対中政策が流動化し、AIチップ覇権を握るNVIDIAの事業リスクに直結</li>
+    <li>要点3：米政府の姿勢変化は半導体株全体の価格変動要因となるため、投資家は政治リスクの監視が必須</li>
+  </ul>
+  <p>【詳細】NVIDIAのジェンスン・フアンCEOが上院銀行委員会で証言を行った直後、トランプ米大統領は同氏を擁護する姿勢を示しました。しかし前日には批判的な姿勢を覗かせるなど発言は二転三転しています。AIチップ市場で圧倒的シェアを誇るNVIDIAに対する米政府の輸出規制や独禁法を巡るスタンスは、半導体サプライチェーン全体や各国のテック企業に直結する重要課題であり、今後の政権判断が業界動向を大きく左右します。（199字）</p>
+  <p><a href="https://www.theverge.com/policy/1050553/trump-jensen-huang-testimony-babe-ruth">📎 詳細を見る（出典：AI | The Verge）</a></p>
+    </div>
+  </details>
+</article>
+<article class="card" data-cat="news" data-size="small">
+  <details>
+    <summary>
+      <div class="card-img"></div>
+      <div class="card-body">
+        <div class="cat-tag">📰 一般AIニュース</div>
+        <div class="card-title">DoorDash、AI自動化ツールによる不正侵入被害</div>
+        <div class="expand-hint">詳細 <span class="chev">›</span></div>
+      </div>
+    </summary>
+    <div class="expand-body">
+      <ul>
+    <li>要点1：2024年11月に発生したサイバー攻撃により、ユーザーの住所や連絡先情報が流出</li>
+    <li>要点2：攻撃者が高度な自動化AIツールを悪用した不正アクセスであり、防衛側の脆弱性が浮き彫りに</li>
+    <li>要点3：Webサービス運用者はAI悪用の総当たり攻撃を前提とした認証強化や多要素認証の再点検が急務</li>
+  </ul>
+  <p>【詳細】フードデリバリー大手DoorDashは、外部の攻撃者が自動化されたAIツールを用いて同社システムに不正侵入し、顧客の住所や連絡先情報が流出したと公表しました。被害対象者には個別に通知が進められています。攻撃者がAIを活用して脆弱性の検出や自動化されたエクスプロイトを実行する脅威が現実化しており、企業は従来のセキュリティ基準を超えた、AI主導のサイバー攻撃に対抗する新たな防御策が求められます。（198字）</p>
+  <p><a href="https://www.theverge.com/tech/1050304/doordash-november-cyberattack-ai-tools-data-breach">📎 詳細を見る（出典：AI | The Verge）</a></p>
+    </div>
+  </details>
+</article>
+<article class="card" data-cat="3dai" data-size="small">
+  <details>
+    <summary>
+      <div class="card-img"></div>
+      <div class="card-body">
+        <div class="cat-tag">🔴 3大AI</div>
+        <div class="card-title">カリフォルニア州職員へChatGPT割引提供</div>
+        <div class="expand-hint">詳細 <span class="chev">›</span></div>
+      </div>
+    </summary>
+    <div class="expand-body">
+      <ul>
+    <li>要点1：適格な州・地方自治体職員にEnterpriseの月額基本料を無償化し、利用料を50%割引で提供</li>
+    <li>要点2：行政インフラへの生成AI導入を劇的に加速させ、公共調達におけるOpenAIの囲い込みを強化</li>
+    <li>要点3：公共機関向けIT導入支援や行政DXコンサルティング領域において、新たなビジネス機会が拡大</li>
+  </ul>
+  <p>【詳細】OpenAIはカリフォルニア州および地方自治体の職員を対象に「ChatGPT Enterprise」の大幅な提供拡大策を発表しました。月額プラットフォーム利用料を免除し、従量課金も半額に抑えることで、行政機関のAI導入障壁を大幅に下げます。膨大な行政文書の処理や住民サービス向上に向けたAI活用を後押しする狙いがあり、ビッグテックによる公共セクター向けAIプラットフォーム覇権争いが一段と激化しています。（199字）</p>
+  <p><a href="https://openai.com/index/expanding-ai-access-california-government">📎 詳細を見る（出典：OpenAI News）</a></p>
+    </div>
+  </details>
+</article>
+<article class="card" data-cat="news" data-size="wide">
+  <details>
+    <summary>
+      <div class="card-img"><img class="card-real-img" src="https://www.kdnuggets.com/wp-content/uploads/awan_forget_llms_nextconcept_modeling_could_change_ai_forever_3.png" alt="" loading="lazy"></div>
+      <div class="card-body">
+        <div class="cat-tag">📰 一般AIニュース</div>
+        <div class="card-title">実写映像を別アングル再構成するAI動画の台頭</div>
+        <div class="expand-hint">詳細 <span class="chev">›</span></div>
+      </div>
+    </summary>
+    <div class="expand-body">
+      <ul>
+    <li>要点1：実写映像をベースに自由なカメラ視点へ変換する空間再構築技術が急速に進化</li>
+    <li>要点2：現実と合成の境界が完全に消失し、映像証拠の信頼性崩壊やディープフェイク対策の転換点に</li>
+    <li>要点3：映像制作現場のコスト激減が期待される一方、メディア運営では来歴認証技術の導入が不可欠</li>
+  </ul>
+  <p>【詳細】World Labsなどが進める新世代のAI動画技術は、実世界で撮影された映像を起点に3次元空間を再構築し、存在しないカメラアングルからの高精細な映像を生成可能にしています。完全な架空映像と異なり、実写をアンカーにするため不自然さが極限まで抑えられ、真偽の判別は困難を極めます。映画制作の大幅な効率化というメリットがある反面、ジャーナリズムや司法における映像データの信憑性を揺るがす深刻な課題が生じています。（200字）</p>
+  <p><a href="https://www.theverge.com/tech/1050110/what-is-a-video-world-labs-atlas-higgsfield-seedance-the-reids-gaussian-splat">📎 詳細を見る（出典：AI | The Verge）</a></p>
+    </div>
+  </details>
+</article>
+<article class="card" data-cat="3dai" data-size="small">
+  <details>
+    <summary>
+      <div class="card-img"><img class="card-real-img" src="https://www.kdnuggets.com/wp-content/uploads/kdn-5-useful-python-scripts-to-automate-your-local-llm-workflows-feature.webp" alt="" loading="lazy"></div>
+      <div class="card-body">
+        <div class="cat-tag">🔴 3大AI</div>
+        <div class="card-title">Sierra、Codexで3ヶ月の業務を2日で完遂</div>
+        <div class="expand-hint">詳細 <span class="chev">›</span></div>
+      </div>
+    </summary>
+    <div class="expand-body">
+      <ul>
+    <li>要点1：社内AI基盤の構築において従来3ヶ月かかる開発タスクをOpenAI Codexでわずか2日で達成</li>
+    <li>要点2：企業内開発におけるコーディングエージェントの爆発的な生産性向上が実証データで証明</li>
+    <li>要点3：エンジニア不足に悩む開発現場において、生成AIを活用した内製自動化が極めて有効な選択肢に</li>
+  </ul>
+  <p>【詳細】AIスタートアップのSierraは、OpenAIのCodexを活用して社内AIプラットフォームの大規模展開を実施しました。社員の社内検索や会議準備、コードデプロイを支援するシステムの構築において、従来3ヶ月を要する見積もりだったプロジェクトをわずか2日間で完遂させました。自律型コーディングツールの導入が単なる開発補助を超え、プロダクトの市場投入スピードを数倍に加速させる実例として注目されています。（199字）</p>
+  <p><a href="https://openai.com/business/customer-stories/sierra-internal-ai-codex">📎 詳細を見る（出典：OpenAI News）</a></p>
+    </div>
+  </details>
+</article>
+<article class="card" data-cat="biz" data-size="wide">
+  <details>
+    <summary>
+      <div class="card-img"></div>
+      <div class="card-body">
+        <div class="cat-tag">💼 実務・副業・トレンド</div>
+        <div class="card-title">次概念モデリング（NCM）がLLMを革新か</div>
+        <div class="expand-hint">詳細 <span class="chev">›</span></div>
+      </div>
+    </summary>
+    <div class="expand-body">
+      <ul>
+    <li>要点1：単語単位の予測から抽象概念を粗から密へと段階生成する新アプローチ「NCM」が登場</li>
+    <li>要点2：従来のLLMや拡散モデルと比較して推論速度の大幅向上と計算コストの削減を実現</li>
+    <li>要点3：推論インフラのコスト低減が見込めるため、将来的なAIモデル運用のコスト削減に寄与</li>
+  </ul>
+  <p>【詳細】次トークン予測に依存する現行LLMの限界を打破する手法として「Next-Concept Modeling（NCM）」が注目を集めています。高次元の抽象概念をまず決定し、そこから詳細なテキストへと段階的に具体化する手法により、生成品質を落とさず高速な推論と計算資源の節約を両立します。スケーリング則のコスト限界が指摘される中、次世代AIアーキテクチャの有力な選択肢として研究界・産業界の双方から期待されています。（199字）</p>
+  <p><a href="https://www.kdnuggets.com/forget-llms-next-concept-modeling-could-change-ai-forever">📎 詳細を見る（出典：KDnuggets）</a></p>
+    </div>
+  </details>
+</article>
+<article class="card" data-cat="3dai" data-size="small">
+  <details>
+    <summary>
+      <div class="card-img"></div>
+      <div class="card-body">
+        <div class="cat-tag">🔴 3大AI</div>
+        <div class="card-title">エッジ特化の物理AIモデル「Ash」登場</div>
+        <div class="expand-hint">詳細 <span class="chev">›</span></div>
+      </div>
+    </summary>
+    <div class="expand-body">
+      <ul>
+    <li>要点1：ロボット制御やエッジデバイス上で高速動作するコンパクトなフィジカルAIモデルが公開</li>
+    <li>要点2：クラウド通信不要で端末側でのリアルタイム自律判断を可能にし、ロボティクス普及を加速</li>
+    <li>要点3：工場や物流現場での小型ロボット自動化など、省リソース環境へのAI実装案件に活用可能</li>
+  </ul>
+  <p>【詳細】Multiverse Computing CAIは、エッジ端末やロボット向けに設計された最先端のフィジカルAIモデル「Ash」をHugging Face上で公開しました。クラウドを介さず物理環境のセンシングと制御をリアルタイムに実行できる軽量設計が特徴です。通信遅延やプライバシー、接続遮断が課題となる産業現場において、オンデバイスで自律的に動作するロボットシステムの開発・実用化を強力に後押しします。（196字）</p>
+  <p><a href="https://huggingface.co/blog/MultiverseComputingCAI/ash-a-compact-robot-model">📎 詳細を見る（出典：Hugging Face - Blog）</a></p>
+    </div>
+  </details>
+</article>
+<article class="card" data-cat="biz" data-size="small">
+  <details>
+    <summary>
+      <div class="card-img"></div>
+      <div class="card-body">
+        <div class="cat-tag">💼 実務・副業・トレンド</div>
+        <div class="card-title">Ollama自動化用Pythonスクリプト5選</div>
+        <div class="expand-hint">詳細 <span class="chev">›</span></div>
+      </div>
+    </summary>
+    <div class="expand-body">
+      <ul>
+    <li>要点1：外部依存パッケージなしでローカルLLMワークフローを自動化する5つのPythonスクリプト</li>
+    <li>要点2：API費用をかけずにセキュアなローカル環境でのバッチ処理や検証の自動化が容易に</li>
+    <li>要点3：機密情報を扱う副業案件や社内データ処理において、完全ローカルな開発基盤を即座に構築可能</li>
+  </ul>
+  <p>【詳細】Ollamaを用いたローカルLLM運用を効率化する、軽量で依存関係のない5つのPythonスクリプトが紹介されました。ノートの結合、プロンプトバッチの中断再開、抽出データのバリデーション、ローカルメモの検索、モデル変更時のスモークテストをカバーします。各処理で検証可能な出力ファイルが残るため、コストゼロで機密性を保ちながら実務のデータ処理や検証作業を効率的に自動化する実践的な手法です。（196字）</p>
+  <p><a href="https://www.kdnuggets.com/5-useful-python-scripts-to-automate-your-local-llm-workflows">📎 詳細を見る（出典：KDnuggets）</a></p>
+    </div>
+  </details>
+</article>
+<article class="card" data-cat="biz" data-size="small">
+  <details>
+    <summary>
+      <div class="card-img"></div>
+      <div class="card-body">
+        <div class="cat-tag">💼 実務・副業・トレンド</div>
+        <div class="card-title">ベクトルDB不要のPDFチャットボット構築法</div>
+        <div class="expand-hint">詳細 <span class="chev">›</span></div>
+      </div>
+    </summary>
+    <div class="expand-body">
+      <ul>
+    <li>要点1：MiniLM埋め込みとGradio、HF ZeroGPUを活用し外部DB不要でPDF QAを実現</li>
+    <li>要点2：インフラ構築の手間を省き、小規模Webサイトや店舗向けRAGチャットボットを低コスト運用可能</li>
+    <li>要点3：店舗の営業時間やサービス案内をPDFから即座にチャット化する小規模受託・副業案件に最適</li>
+  </ul>
+  <p>【詳細】Towards Data Scienceにて、複雑なベクトルデータベースを用いずにMiniLMとHugging Face ZeroGPUを組み合わせてPDFチャットボットを構築する実践手法が公開されました。店舗や中小企業の営業案内PDFを取り込むだけで、来訪者の質問に正確に応答するWebインターフェースを短時間で作成できます。高額なクラウド基盤不要で手軽にRAGを実装できるため、個人の受託開発や社内PoCに有用です。（200字）</p>
+  <p><a href="https://towardsdatascience.com/build-a-pdf-chatbot-for-your-website-with-gradio-and-hugging-face-zerogpu/">📎 詳細を見る（出典：Towards Data Science）</a></p>
+    </div>
+  </details>
+</article>
+  </div>
+  <p class="page-foot">自動生成 by Gemini + GitHub Actions</p>
+</div>
+<script>
+document.getElementById('fb').addEventListener('click',function(e){
+  var t=e.target.closest('[data-f]');if(!t)return;
+  var f=t.dataset.f;
+  document.querySelectorAll('.ftab').forEach(function(x){x.classList.remove('active')});
+  t.classList.add('active');
+  document.querySelectorAll('.card').forEach(function(c){
+    c.classList.toggle('filtered',f!=='all'&&c.dataset.cat!==f);
+  });
+});
+</script>
+</body>
+</html>
