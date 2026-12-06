@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GitHub Top 10 — 12月6日</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=DM+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0a; --surface: #141414; --border: #2a2a2a;
+    --text: #e8e8e8; --muted: #888; --accent: #ff4444;
+  }
+  @media (prefers-color-scheme: light) {
+    :root { --bg: #f5f5f5; --surface: #fff; --border: #e0e0e0; --text: #111; --muted: #666; }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font-family: 'DM Sans', system-ui, sans-serif; }
+  header {
+    border-bottom: 3px solid var(--accent); padding: 16px 24px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  header h1 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.7rem; font-weight: 800; letter-spacing: -0.02em;
+  }
+  header h1 span { color: var(--accent); }
+  .header-right { display: flex; align-items: center; gap: 12px; }
+  .date-badge {
+    font-size: 0.75rem; color: var(--muted);
+    padding: 4px 10px; border: 1px solid var(--border); border-radius: 4px;
+  }
+  .back-link { color: var(--muted); font-size: 0.85rem; text-decoration: none; }
+  .back-link:hover { color: var(--text); }
+  main { max-width: 800px; margin: 0 auto; padding: 24px; }
+  .repo-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 10px; padding: 20px; margin-bottom: 16px;
+    transition: border-color 0.15s;
+  }
+  .repo-card:hover { border-color: var(--accent); }
+  .rank {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 2.2rem; font-weight: 800; color: var(--accent);
+    line-height: 1; margin-bottom: 6px;
+  }
+  .repo-name {
+    font-size: 1.1rem; font-weight: 700;
+    color: var(--text); text-decoration: none;
+  }
+  .repo-name:hover { color: var(--accent); }
+  .repo-meta {
+    display: flex; gap: 14px; margin-top: 6px;
+    font-size: 0.8rem; color: var(--muted); align-items: center; flex-wrap: wrap;
+  }
+  .lang { display: flex; align-items: center; gap: 4px; }
+  .lang-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+  .stars { color: #f1c40f; }
+  .weekly { color: #2ecc71; font-weight: 600; }
+  .repo-desc { margin: 10px 0 0; font-size: 0.88rem; color: var(--muted); line-height: 1.5; }
+  .summary-block { margin-top: 14px; }
+  .summary-block details {}
+  .summary-block summary {
+    cursor: pointer; font-weight: 600; font-size: 0.9rem;
+    list-style: none; padding: 8px 0; display: flex; align-items: flex-start; gap: 6px;
+  }
+  .summary-block summary::-webkit-details-marker { display: none; }
+  .summary-block summary::before { content: "▶"; color: var(--accent); font-size: 0.65rem; margin-top: 3px; flex-shrink: 0; }
+  .summary-block details[open] summary::before { content: "▼"; }
+  .summary-block ul { margin: 8px 0 8px 20px; font-size: 0.87rem; line-height: 1.75; }
+  .summary-block ul li { margin-bottom: 4px; }
+  .summary-block p { font-size: 0.87rem; line-height: 1.7; margin-top: 8px; color: var(--muted); }
+  .summary-block a { color: var(--accent); text-decoration: none; }
+  .summary-block a:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+<header>
+  <h1>⭐ GitHub <span>Top 10</span></h1>
+  <div class="header-right">
+    <span class="date-badge">12月6日 週間</span>
+    <a href="../index.html" class="back-link">← Archive</a>
+  </div>
+</header>
+<main>
+
+<div class="repo-card">
+  <div class="rank">#1</div>
+  <div class="repo-header">
+    <a href="https://github.com/anthropics/formal-math" target="_blank" rel="noopener" class="repo-name">anthropics/formal-math</a>
+    <div class="repo-meta">
+      <span class="lang"><span class="lang-dot" style="background:#888888"></span>Lean</span>
+      <span class="stars">⭐ 2,038</span>
+      <span class="weekly">📈 864 stars this week</span>
+    </div>
+  </div>
+  
+  <div class="summary-block"><details>
+  <summary><strong>#1 anthropics/formal-math — Anthropicによる形式数学ライブラリ</strong></summary>
+  <ul>
+    <li>何ができるか：Lean言語を用いた形式数学の定義・定理検証とLLMの推論検証基盤の提供</li>
+    <li>なぜ注目：Anthropic公式による数学推論と形式検証のフロンティアプロジェクト</li>
+    <li>活用ポイント：LLMの厳密な推論パイプライン構築やAIによる自動定理証明研究への応用</li>
+  </ul>
+  <p>【詳細】Anthropicが公開したLean言語による形式数学のリポジトリ。LLMの数学的推論能力や定理証明の厳密性を評価・向上させるための基盤となっており、AIによる厳密な論理検証や形式検証（Formal Verification）の研究開発を進めるエンジニアから熱い視線を集めています。</p>
+  <p><a href="https://github.com/anthropics/formal-math">⭐ GitHubで見る（総スター: 2,038 / 今週: 864 stars this week）</a></p>
+</details></div>
+</div>
+<div class="repo-card">
+  <div class="rank">#2</div>
+  <div class="repo-header">
+    <a href="https://github.com/p-e-w/heretic" target="_blank" rel="noopener" class="repo-name">p-e-w/heretic</a>
+    <div class="repo-meta">
+      <span class="lang"><span class="lang-dot" style="background:#3572A5"></span>Python</span>
+      <span class="stars">⭐ 45,732</span>
+      <span class="weekly">📈 2,158 stars this week</span>
+    </div>
+  </div>
+  <p class="repo-desc">Training-free language model modification: Remove censorship, suppress slop, reduce sycophancy, and more</p>
+  <div class="summary-block"><details>
+  <summary><strong>#2 p-e-w/heretic — 再学習不要でLLMの検閲や迎合癖を改修</strong></summary>
+  <ul>
+    <li>何ができるか：追加学習なしでモデル重みを直接操作し、不要な検閲や冗長文を抑制</li>
+    <li>なぜ注目：重みの活性化ステアリングによる超軽量なLLM挙動の直接制御手法</li>
+    <li>活用ポイント：ローカルLLMの過度な自主規制解除やエージェントの回答精度チューニング</li>
+  </ul>
+  <p>【詳細】モデルの重みを直接微調整する「活性化ステアリング」等の技術により、追加学習コストをかけずにローカルLLMの挙動を直接制御します。安全装置の過剰反応や陳腐な定型文、ユーザーへの無批判な迎合を排除できるため、自律型エージェントの推論精度や対話品質の劇的な改善に直結します。</p>
+  <p><a href="https://github.com/p-e-w/heretic">⭐ GitHubで見る（総スター: 45,732 / 今週: 2,158 stars this week）</a></p>
+</details></div>
+</div>
+<div class="repo-card">
+  <div class="rank">#3</div>
+  <div class="repo-header">
+    <a href="https://github.com/VoltAgent/awesome-design-md" target="_blank" rel="noopener" class="repo-name">VoltAgent/awesome-design-md</a>
+    <div class="repo-meta">
+      
+      <span class="stars">⭐ 134,909</span>
+      <span class="weekly">📈 4,625 stars this week</span>
+    </div>
+  </div>
+  <p class="repo-desc">A collection of DESIGN.md files analysis by popular brand design systems. Drop one into your project and let coding agents generate a matching UI.</p>
+  <div class="summary-block"><details>
+  <summary><strong>#3 VoltAgent/awesome-design-md — AIエージェント用ブランドUIデザイン仕様集</strong></summary>
+  <ul>
+    <li>何ができるか：人気ブランドのデザイン仕様をMarkdown化し、AIに高品質UIを自動生成させる</li>
+    <li>なぜ注目：テキスト1枚（DESIGN.md）を置くだけでコーディングAIのUI生成精度が劇的向上</li>
+    <li>活用ポイント：CursorやClaude Codeを活用した受託開発・副業WebアプリのUI高速実装</li>
+  </ul>
+  <p>【詳細】AppleやStripeなど著名デザインシステムの意図やトークンをMarkdown形式に凝縮したリポジトリ。プロジェクト直下に配置するだけで、CursorやClaude Codeなどの自律型コーディングAIが統一感あるUIコードを自律生成し、デザイナー不在でも洗練されたWebフロント構築が可能です。</p>
+  <p><a href="https://github.com/VoltAgent/awesome-design-md">⭐ GitHubで見る（総スター: 134,909 / 今週: 4,625 stars this week）</a></p>
+</details></div>
+</div>
+<div class="repo-card">
+  <div class="rank">#4</div>
+  <div class="repo-header">
+    <a href="https://github.com/mvanhorn/last30days-skill" target="_blank" rel="noopener" class="repo-name">mvanhorn/last30days-skill</a>
+    <div class="repo-meta">
+      <span class="lang"><span class="lang-dot" style="background:#3572A5"></span>Python</span>
+      <span class="stars">⭐ 81,093</span>
+      <span class="weekly">📈 4,425 stars this week</span>
+    </div>
+  </div>
+  <p class="repo-desc">The #1 agentic social search engine. AI agent skill that researches any topic across Reddit, X, YouTube, TikTok, HN, Polymarket & 15+ sources.</p>
+  <div class="summary-block"><details>
+  <summary><strong>#4 mvanhorn/last30days-skill — 直近30日のSNS横断リサーチ特化AIスキル</strong></summary>
+  <ul>
+    <li>何ができるか：X、Reddit、YouTube等15以上のSNSから直近30日の生トレンドを調査</li>
+    <li>なぜ注目：鮮度が命のソーシャルメディア情報をエージェントが一括収集・構造化</li>
+    <li>活用ポイント：SNSマーケティングの競合調査自動化やトレンド即応型コンテンツ作成</li>
+  </ul>
+  <p>【詳細】X（旧Twitter）、Reddit、YouTube、TikTokなど15以上のプラットフォームを横断し、直近30日間の生データを調査・要約するAIエージェント向け拡張機能。トレンド分析や競合調査、市場リサーチを高速で自動化できるため、情報収集の効率化や受託調査の自動化パイプライン構築に直結します。</p>
+  <p><a href="https://github.com/mvanhorn/last30days-skill">⭐ GitHubで見る（総スター: 81,093 / 今週: 4,425 stars this week）</a></p>
+</details></div>
+</div>
+<div class="repo-card">
+  <div class="rank">#5</div>
+  <div class="repo-header">
+    <a href="https://github.com/zhouxiaoka/autoclip" target="_blank" rel="noopener" class="repo-name">zhouxiaoka/autoclip</a>
+    <div class="repo-meta">
+      <span class="lang"><span class="lang-dot" style="background:#3572A5"></span>Python</span>
+      <span class="stars">⭐ 22,376</span>
+      <span class="weekly">📈 4,478 stars this week</span>
+    </div>
+  </div>
+  <p class="repo-desc">AutoClip｜The open-source OpusClip alternative — local-first AI clipping & MCP server, zero subscriptions. 一个链接，一键出片。开源 AI 视频剪辑桌面工具，将播客、访谈、课程等长视频自动剪成短视频，生成字幕、封面和发布文案，适配抖音、小红书、TikTok、Reels 与 YouTube Shorts。</p>
+  <div class="summary-block"><details>
+  <summary><strong>#5 zhouxiaoka/autoclip — 完全無料で長尺動画を短尺切抜化するAIツール</strong></summary>
+  <ul>
+    <li>何ができるか：長尺動画から見どころを検知し、字幕・文案・表紙付き縦型動画を全自動生成</li>
+    <li>なぜ注目：OpusClip代替となるローカルファーストOSSでMCPサーバ連携にも対応</li>
+    <li>活用ポイント：TikTok・Shorts向けの切り抜き動画量産やSNS自動運用パイプライン化</li>
+  </ul>
+  <p>【詳細】ポッドキャストやインタビューなどの長尺動画から、AIがハイライトを自動検知して縦型ショート動画へ変換するOSSツール。字幕追加、アスペクト比調整、文案生成までローカル環境で完結し、MCPサーバとしても機能するため、SNSマーケティングや動画量産運用の自動化を完全内製化・低コスト化できます。</p>
+  <p><a href="https://github.com/zhouxiaoka/autoclip">⭐ GitHubで見る（総スター: 22,376 / 今週: 4,478 stars this week）</a></p>
+</details></div>
+</div>
+<div class="repo-card">
+  <div class="rank">#6</div>
+  <div class="repo-header">
+    <a href="https://github.com/cathrynlavery/diagram-design" target="_blank" rel="noopener" class="repo-name">cathrynlavery/diagram-design</a>
+    <div class="repo-meta">
+      <span class="lang"><span class="lang-dot" style="background:#e34c26"></span>HTML</span>
+      <span class="stars">⭐ 79,586</span>
+      <span class="weekly">📈 4,816 stars this week</span>
+    </div>
+  </div>
+  <p class="repo-desc">Editorial diagram design for Claude Code, Codex, GitHub Copilot, Cursor, Factory Droid, Qoder, and Pi. 54 diagram types. Self-contained HTML + SVG. No shadows. No Mermaid slop.</p>
+  <div class="summary-block"><details>
+  <summary><strong>#6 cathrynlavery/diagram-design — コーディングAI向け洗練された図解テンプレ</strong></summary>
+  <ul>
+    <li>何ができるか：Claude CodeやCursorにコピペ不要な高品位エディトリアル図解を出力させる</li>
+    <li>なぜ注目：Mermaid特有のチープさを脱却した、単一ファイルHTML+SVGの美しい54種図解</li>
+    <li>活用ポイント：技術ドキュメント、設計書、社内プレゼン資料作成の劇的な工数削減と質向上</li>
+  </ul>
+  <p>【詳細】Mermaidの無機質なデザインから脱却し、雑誌のような洗練された図解をClaude CodeやCursorに出力させるためのHTML+SVGテンプレート集。54種類の図解パターンが外部依存なしで定義されており、ドキュメント作成やプレゼン資料、技術解説ブログの図解作成フローを爆速化・高品質化します。</p>
+  <p><a href="https://github.com/cathrynlavery/diagram-design">⭐ GitHubで見る（総スター: 79,586 / 今週: 4,816 stars this week）</a></p>
+</details></div>
+</div>
+<div class="repo-card">
+  <div class="rank">#7</div>
+  <div class="repo-header">
+    <a href="https://github.com/stablyai/orca" target="_blank" rel="noopener" class="repo-name">stablyai/orca</a>
+    <div class="repo-meta">
+      <span class="lang"><span class="lang-dot" style="background:#2b7489"></span>TypeScript</span>
+      <span class="stars">⭐ 158,421</span>
+      <span class="weekly">📈 14,537 stars this week</span>
+    </div>
+  </div>
+  <p class="repo-desc">Orca lets you run a fleet of bots with your own subscription (e.g. Claude Code, Grok, Agy, Codex). Available on desktop, mobile and remote runtime.</p>
+  <div class="summary-block"><details>
+  <summary><strong>#7 stablyai/orca — 自前契約でAIエージェント群を並列一括運用</strong></summary>
+  <ul>
+    <li>何ができるか：Claude Code等の既存課金アカウントを用いて複数AIボット群をフリート運用</li>
+    <li>なぜ注目：追加API課金を抑えつつ、デスクトップ・モバイル・クラウド横断で分散実行可能</li>
+    <li>活用ポイント：大規模リファクタリングやテスト作成など並列タスクのバックグラウンド自動化</li>
+  </ul>
+  <p>【詳細】Claude CodeやCodex、Grokなどの既存サブスクリプションを活用し、複数AIエージェントを束ねて並列稼働させるオーケストレーション基盤。デスクトップ、モバイル、リモート環境に対応し、開発タスクやバックグラウンド処理をチーム規模の自律エージェント群へ分散委譲する運用を可能にします。</p>
+  <p><a href="https://github.com/stablyai/orca">⭐ GitHubで見る（総スター: 158,421 / 今週: 14,537 stars this week）</a></p>
+</details></div>
+</div>
+<div class="repo-card">
+  <div class="rank">#8</div>
+  <div class="repo-header">
+    <a href="https://github.com/obra/superpowers" target="_blank" rel="noopener" class="repo-name">obra/superpowers</a>
+    <div class="repo-meta">
+      <span class="lang"><span class="lang-dot" style="background:#89e051"></span>Shell</span>
+      <span class="stars">⭐ 333,375</span>
+      <span class="weekly">📈 5,922 stars this week</span>
+    </div>
+  </div>
+  <p class="repo-desc">An agentic skills framework & software development methodology that works.</p>
+  <div class="summary-block"><details>
+  <summary><strong>#8 obra/superpowers — 実践的なAIエージェント開発メソドロジー</strong></summary>
+  <ul>
+    <li>何ができるか：AIコーディングを単なる自動補完から体系的な自律開発ワークフローへ昇格</li>
+    <li>なぜ注目：再現性と実用性を極限まで高めたシェルベースのエージェントスキル規約</li>
+    <li>活用ポイント：自社開発チームへのAI導入標準化や、要件定義から実装までのフル自動化</li>
+  </ul>
+  <p>【詳細】ソフトウェア開発にエージェントを取り入れるための体系化されたスキルフレームワークと開発手法。シェルスクリプトや明確なプロンプティング規約に基づき、コーディングAIを単なる補完ではなく自律的な開発パートナーとして運用するためのテスト駆動型・タスク駆動型ワークフローを実用レベルで確立します。</p>
+  <p><a href="https://github.com/obra/superpowers">⭐ GitHubで見る（総スター: 333,375 / 今週: 5,922 stars this week）</a></p>
+</details></div>
+</div>
+<div class="repo-card">
+  <div class="rank">#9</div>
+  <div class="repo-header">
+    <a href="https://github.com/google-labs-code/stitch-skills" target="_blank" rel="noopener" class="repo-name">google-labs-code/stitch-skills</a>
+    <div class="repo-meta">
+      <span class="lang"><span class="lang-dot" style="background:#2b7489"></span>TypeScript</span>
+      <span class="stars">⭐ 16,743</span>
+      <span class="weekly">📈 2,930 stars this week</span>
+    </div>
+  </div>
+  <p class="repo-desc">A library of Agent Skills designed to work with the Stitch MCP server. Each skill follows the Agent Skills open standard, for compatibility with coding agents such as Antigravity, Gemini CLI, Claude Code, Cursor.</p>
+  <div class="summary-block"><details>
+  <summary><strong>#9 google-labs-code/stitch-skills — Stitch MCP対応の標準エージェントスキル集</strong></summary>
+  <ul>
+    <li>何ができるか：GoogleのStitch MCPサーバと連携し、エージェントへ高度なタスク実行力を付与</li>
+    <li>なぜ注目：Agent Skillsオープン規格に準拠しCursorやClaude Codeなど多様なツールで互換</li>
+    <li>活用ポイント：エージェントツールの共通プラグイン資産化による社内開発基盤の整備</li>
+  </ul>
+  <p>【詳細】Google Labsが主導するStitch MCPサーバに対応した公式エージェントスキルライブラリ。オープン標準に準拠しており、Claude Code、Cursor、Gemini CLIなど主要なコーディングエージェントに高度なタスク実行能力を共通規格で容易にプラグイン連携して機能拡張できます。</p>
+  <p><a href="https://github.com/google-labs-code/stitch-skills">⭐ GitHubで見る（総スター: 16,743 / 今週: 2,930 stars this week）</a></p>
+</details></div>
+</div>
+<div class="repo-card">
+  <div class="rank">#10</div>
+  <div class="repo-header">
+    <a href="https://github.com/yc-software/qm" target="_blank" rel="noopener" class="repo-name">yc-software/qm</a>
+    <div class="repo-meta">
+      <span class="lang"><span class="lang-dot" style="background:#2b7489"></span>TypeScript</span>
+      <span class="stars">⭐ 16,365</span>
+      <span class="weekly">📈 530 stars this week</span>
+    </div>
+  </div>
+  <p class="repo-desc">Multiplayer agent harness for teams</p>
+  <div class="summary-block"><details>
+  <summary><strong>#10 yc-software/qm — チーム開発向けマルチプレイヤーAIハーネス</strong></summary>
+  <ul>
+    <li>何ができるか：複数人のエンジニアと複数AIエージェントが同一環境でリアルタイム協調作業</li>
+    <li>なぜ注目：単独利用が主流だったAIエージェントをチーム開発のハブとして再定義</li>
+    <li>活用ポイント：リモート開発でのペアプロ・モブプロ自動支援や共同タスクの自動分散処理</li>
+  </ul>
+  <p>【詳細】複数人の開発者と複数のAIエージェントが同一プロジェクト上でリアルタイムに協調作業を行うためのマルチプレイヤーハーネス。エージェントのコンテキスト共有やタスク分担、競合解決を支援し、チーム開発におけるAI駆動型ペアプログラミングや非同期開発の生産性を最大化するための実験的プラットフォームです。</p>
+  <p><a href="https://github.com/yc-software/qm">⭐ GitHubで見る（総スター: 16,365 / 今週: 530 stars this week）</a></p>
+</details></div>
+</div>
+</main>
+</body>
+</html>
