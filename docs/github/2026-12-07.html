@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GitHub Top 10 — 12月7日</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=DM+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0a; --surface: #141414; --border: #2a2a2a;
+    --text: #e8e8e8; --muted: #888; --accent: #ff4444;
+  }
+  @media (prefers-color-scheme: light) {
+    :root { --bg: #f5f5f5; --surface: #fff; --border: #e0e0e0; --text: #111; --muted: #666; }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font-family: 'DM Sans', system-ui, sans-serif; }
+  header {
+    border-bottom: 3px solid var(--accent); padding: 16px 24px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  header h1 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.7rem; font-weight: 800; letter-spacing: -0.02em;
+  }
+  header h1 span { color: var(--accent); }
+  .header-right { display: flex; align-items: center; gap: 12px; }
+  .date-badge {
+    font-size: 0.75rem; color: var(--muted);
+    padding: 4px 10px; border: 1px solid var(--border); border-radius: 4px;
+  }
+  .back-link { color: var(--muted); font-size: 0.85rem; text-decoration: none; }
+  .back-link:hover { color: var(--text); }
+  main { max-width: 800px; margin: 0 auto; padding: 24px; }
+  .repo-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 10px; padding: 20px; margin-bottom: 16px;
+    transition: border-color 0.15s;
+  }
+  .repo-card:hover { border-color: var(--accent); }
+  .rank {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 2.2rem; font-weight: 800; color: var(--accent);
+    line-height: 1; margin-bottom: 6px;
+  }
+  .repo-name {
+    font-size: 1.1rem; font-weight: 700;
+    color: var(--text); text-decoration: none;
+  }
+  .repo-name:hover { color: var(--accent); }
+  .repo-meta {
+    display: flex; gap: 14px; margin-top: 6px;
+    font-size: 0.8rem; color: var(--muted); align-items: center; flex-wrap: wrap;
+  }
+  .lang { display: flex; align-items: center; gap: 4px; }
+  .lang-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+  .stars { color: #f1c40f; }
+  .weekly { color: #2ecc71; font-weight: 600; }
+  .repo-desc { margin: 10px 0 0; font-size: 0.88rem; color: var(--muted); line-height: 1.5; }
+  .summary-block { margin-top: 14px; }
+  .summary-block details {}
+  .summary-block summary {
+    cursor: pointer; font-weight: 600; font-size: 0.9rem;
+    list-style: none; padding: 8px 0; display: flex; align-items: flex-start; gap: 6px;
+  }
+  .summary-block summary::-webkit-details-marker { display: none; }
+  .summary-block summary::before { content: "▶"; color: var(--accent); font-size: 0.65rem; margin-top: 3px; flex-shrink: 0; }
+  .summary-block details[open] summary::before { content: "▼"; }
+  .summary-block ul { margin: 8px 0 8px 20px; font-size: 0.87rem; line-height: 1.75; }
+  .summary-block ul li { margin-bottom: 4px; }
+  .summary-block p { font-size: 0.87rem; line-height: 1.7; margin-top: 8px; color: var(--muted); }
+  .summary-block a { color: var(--accent); text-decoration: none; }
+  .summary-block a:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+<header>
+  <h1>⭐ GitHub <span>Top 10</span></h1>
+  <div class="header-right">
+    <span class="date-badge">12月7日 週間</span>
+    <a href="../index.html" class="back-link">← Archive</a>
+  </div>
+</header>
+<main>
+
+<div class="repo-card">
+  <div class="rank">#1</div>
+  <div class="repo-header">
+    <a href="https://github.com/anthropics/formal-math" target="_blank" rel="noopener" class="repo-name">anthropics/formal-math</a>
+    <div class="repo-meta">
+      <span class="lang"><span class="lang-dot" style="background:#888888"></span>Lean</span>
+      <span class="stars">⭐ 2,144</span>
+      <span class="weekly">📈 949 stars this week</span>
+    </div>
+  </div>
+  
+  <div class="summary-block"><details>
+  <summary><strong>#1 anthropics/formal-math — AIと数学証明を架橋するLean検証環境</strong></summary>
+  <ul>
+    <li>何ができるか：Lean言語を用いた数学的命題の厳密な形式化と自動証明の検証</li>
+    <li>なぜ注目：Anthropic公式が公開したフロンティアAIによる形式手法研究の基盤</li>
+    <li>活用ポイント：正確性が絶対視されるアルゴリズム検証や学術研究の自動推論基盤に応用</li>
+  </ul>
+  <p>【詳細】Anthropicが公開した、対話型定理証明系Leanを活用した形式数学コードベースです。LLMのハルシネーションを数理証明の厳密さで排除するアプローチとして注目を集めており、AIが自律的に正しい証明を構築・検証する次世代の推論モデル開発や、信頼性の高いソフトウェア仕様検証への応用が期待されます。（148字）</p>
+  <p><a href="https://github.com/anthropics/formal-math">⭐ GitHubで見る（総スター: 2,144 / 今週: 949 stars this week）</a></p>
+</details></div>
+</div>
+<div class="repo-card">
+  <div class="rank">#2</div>
+  <div class="repo-header">
+    <a href="https://github.com/VoltAgent/awesome-design-md" target="_blank" rel="noopener" class="repo-name">VoltAgent/awesome-design-md</a>
+    <div class="repo-meta">
+      
+      <span class="stars">⭐ 135,917</span>
+      <span class="weekly">📈 5,939 stars this week</span>
+    </div>
+  </div>
+  <p class="repo-desc">A collection of DESIGN.md files analysis by popular brand design systems. Drop one into your project and let coding agents generate a matching UI.</p>
+  <div class="summary-block"><details>
+  <summary><strong>#2 VoltAgent/awesome-design-md — AIエージェント向けブランドUI設計定義集</strong></summary>
+  <ul>
+    <li>何ができるか：有名ブランドのデザイン仕様をMarkdown化しAIにUIを再現させる</li>
+    <li>なぜ注目：プロンプトに投げるだけでデザイン崩れのない一貫したコンポーネントを即座に出力</li>
+    <li>活用ポイント：個人開発や受託案件でのモックアップ作成の超高速化とデザイン品質担保</li>
+  </ul>
+  <p>【詳細】主要テック企業や人気サービスのデザインシステムを「DESIGN.md」として体系化したリポジトリです。Claude CodeやCursorなどのコーディングエージェントに読み込ませるだけで、指定ブランドの世界観に沿った洗練されたフロントエンドUIを自動生成でき、デザイン工数を劇的に削減します。（145字）</p>
+  <p><a href="https://github.com/VoltAgent/awesome-design-md">⭐ GitHubで見る（総スター: 135,917 / 今週: 5,939 stars this week）</a></p>
+</details></div>
+</div>
+<div class="repo-card">
+  <div class="rank">#3</div>
+  <div class="repo-header">
+    <a href="https://github.com/p-e-w/heretic" target="_blank" rel="noopener" class="repo-name">p-e-w/heretic</a>
+    <div class="repo-meta">
+      <span class="lang"><span class="lang-dot" style="background:#3572A5"></span>Python</span>
+      <span class="stars">⭐ 46,073</span>
+      <span class="weekly">📈 2,057 stars this week</span>
+    </div>
+  </div>
+  <p class="repo-desc">Training-free language model modification: Remove censorship, suppress slop, reduce sycophancy, and more</p>
+  <div class="summary-block"><details>
+  <summary><strong>#3 p-e-w/heretic — 学習不要でLLMの過度な規制や迎合を除去</strong></summary>
+  <ul>
+    <li>何ができるか：重みの直接操作によりモデルの検閲解除や陳腐な定型応答を抑制</li>
+    <li>なぜ注目：追加の微調整（ファインチューニング）不要で内部表現の方向ベクトルを編集</li>
+    <li>活用ポイント：ローカルLLMの出力品質最適化や自前サービス向けの不要な安全ガードレール調整</li>
+  </ul>
+  <p>【詳細】追加学習を行うことなく、モデルの重みを直接操作して挙動を書き換える画期的なツールです。AI特有の過度な検閲や迎合的なトーン、中身のない冗長表現（slop）を重みベクトルレベルで抑制します。計算リソースを浪費せずにローカルモデルを好みの出力傾向へ素早くチューニングすることが可能です。（144字）</p>
+  <p><a href="https://github.com/p-e-w/heretic">⭐ GitHubで見る（総スター: 46,073 / 今週: 2,057 stars this week）</a></p>
+</details></div>
+</div>
+<div class="repo-card">
+  <div class="rank">#4</div>
+  <div class="repo-header">
+    <a href="https://github.com/mvanhorn/last30days-skill" target="_blank" rel="noopener" class="repo-name">mvanhorn/last30days-skill</a>
+    <div class="repo-meta">
+      <span class="lang"><span class="lang-dot" style="background:#3572A5"></span>Python</span>
+      <span class="stars">⭐ 81,504</span>
+      <span class="weekly">📈 4,233 stars this week</span>
+    </div>
+  </div>
+  <p class="repo-desc">The #1 agentic social search engine. AI agent skill that researches any topic across Reddit, X, YouTube, TikTok, HN, Polymarket & 15+ sources.</p>
+  <div class="summary-block"><details>
+  <summary><strong>#4 mvanhorn/last30days-skill — 主要SNSを横断調査するAIリサーチスキル</strong></summary>
+  <ul>
+    <li>何ができるか：Reddit、X、YouTube、HNなど15以上の媒体から直近の話題を抽出</li>
+    <li>なぜ注目：直近30日の生の声・トレンドを高精度に要約するエージェント特化の検索設計</li>
+    <li>活用ポイント：市場調査、技術トレンドの先取り、SNSマーケティングや副業のリサーチ自動化</li>
+  </ul>
+  <p>【詳細】AIエージェントに15以上のSNSやコミュニティを自律巡回させるための統合スキルモジュールです。過去30日間の生きたディスカッションやセンチメントを即座に収集・分析できるため、ユーザーインサイトの特定やニッチな開発者トレンドの調査タスクを完全自動化し、リサーチ時間を大幅に短縮できます。（144字）</p>
+  <p><a href="https://github.com/mvanhorn/last30days-skill">⭐ GitHubで見る（総スター: 81,504 / 今週: 4,233 stars this week）</a></p>
+</details></div>
+</div>
+<div class="repo-card">
+  <div class="rank">#5</div>
+  <div class="repo-header">
+    <a href="https://github.com/zhouxiaoka/autoclip" target="_blank" rel="noopener" class="repo-name">zhouxiaoka/autoclip</a>
+    <div class="repo-meta">
+      <span class="lang"><span class="lang-dot" style="background:#3572A5"></span>Python</span>
+      <span class="stars">⭐ 22,714</span>
+      <span class="weekly">📈 4,162 stars this week</span>
+    </div>
+  </div>
+  <p class="repo-desc">AutoClip｜The open-source OpusClip alternative — local-first AI clipping & MCP server, zero subscriptions. 一个链接，一键出片。开源 AI 视频剪辑桌面工具，将播客、访谈、课程等长视频自动剪成短视频，生成字幕、封面和发布文案，适配抖音、小红书、TikTok、Reels 与 YouTube Shorts。</p>
+  <div class="summary-block"><details>
+  <summary><strong>#5 zhouxiaoka/autoclip — 長尺動画から短尺SNS動画を一括自動生成</strong></summary>
+  <ul>
+    <li>何ができるか：ローカル動作で動画の切り抜き、字幕付与、カバー画像と投稿文を全自動生成</li>
+    <li>なぜ注目：OpusClip代替の完全無料OSSでMCPサーバー連携にも対応した先進設計</li>
+    <li>活用ポイント：YouTubeやポッドキャストの切り抜き副業、SNS運用の完全自動化パイプライン構築</li>
+  </ul>
+  <p>【詳細】URLや動画ファイルを渡すだけで、ハイライト特定から縦型動画へのトリミング、字幕入れ、SNS投稿用テキストの作成まで一貫して処理するデスクトップツールです。ローカル優先設計のためサブスク費用が不要で、MCP経由で外部AIワークフローともシームレスに連携できます。（135字）</p>
+  <p><a href="https://github.com/zhouxiaoka/autoclip">⭐ GitHubで見る（総スター: 22,714 / 今週: 4,162 stars this week）</a></p>
+</details></div>
+</div>
+<div class="repo-card">
+  <div class="rank">#6</div>
+  <div class="repo-header">
+    <a href="https://github.com/stablyai/orca" target="_blank" rel="noopener" class="repo-name">stablyai/orca</a>
+    <div class="repo-meta">
+      <span class="lang"><span class="lang-dot" style="background:#2b7489"></span>TypeScript</span>
+      <span class="stars">⭐ 160,650</span>
+      <span class="weekly">📈 15,240 stars this week</span>
+    </div>
+  </div>
+  <p class="repo-desc">Orca lets you run a fleet of bots with your own subscription (e.g. Claude Code, Grok, Agy, Codex). Available on desktop, mobile and remote runtime.</p>
+  <div class="summary-block"><details>
+  <summary><strong>#6 stablyai/orca — 既存AI契約を活用しボット群を並列実行</strong></summary>
+  <ul>
+    <li>何ができるか：手持ちのClaude CodeやCodex契約を使って複数エージェントを協調稼働</li>
+    <li>なぜ注目：デスクトップ・モバイル・リモート対応で個人のサブスク資産を並列化・最大活用</li>
+    <li>活用ポイント：大規模リファクタリングやタスク分散による開発プロセスの劇的な高速化</li>
+  </ul>
+  <p>【詳細】既存のAIサービス契約（Claude Code、Grok等）を活用し、複数の自律ボットフリートをローカルやリモートで並列実行できる実行環境です。追加のAPI従量課金を抑えつつ、エージェント群に複数のコード修正やテスト作成を同時に分担実行させることができ、開発スループットを極限まで高めます。（145字）</p>
+  <p><a href="https://github.com/stablyai/orca">⭐ GitHubで見る（総スター: 160,650 / 今週: 15,240 stars this week）</a></p>
+</details></div>
+</div>
+<div class="repo-card">
+  <div class="rank">#7</div>
+  <div class="repo-header">
+    <a href="https://github.com/thesysdev/openui" target="_blank" rel="noopener" class="repo-name">thesysdev/openui</a>
+    <div class="repo-meta">
+      <span class="lang"><span class="lang-dot" style="background:#2b7489"></span>TypeScript</span>
+      <span class="stars">⭐ 19,440</span>
+      <span class="weekly">📈 3,232 stars this week</span>
+    </div>
+  </div>
+  <p class="repo-desc">The Open Standard for Generative UI</p>
+  <div class="summary-block"><details>
+  <summary><strong>#7 thesysdev/openui — 動的UIをリアルタイム描画するオープン規格</strong></summary>
+  <ul>
+    <li>何ができるか：LLMの応答に応じたインタラクティブUIコンポーネントの動的生成</li>
+    <li>なぜ注目：Generative UIのオープンスタンダードとしてベンダーロックインを回避</li>
+    <li>活用ポイント：チャットボット内での動的フォームやダッシュボードの動的レンダリング</li>
+  </ul>
+  <p>【詳細】生成AIがテキストだけでなく、ユーザーの文脈に合わせてボタン、フォーム、グラフなどのUI部品を即座に組み立てて描画するためのオープン規格です。標準化されたプロトコルにより、フロントエンドフレームワークを問わず、リッチで直感的なAIネイティブアプリケーションの構築が可能になります。（142字）</p>
+  <p><a href="https://github.com/thesysdev/openui">⭐ GitHubで見る（総スター: 19,440 / 今週: 3,232 stars this week）</a></p>
+</details></div>
+</div>
+<div class="repo-card">
+  <div class="rank">#8</div>
+  <div class="repo-header">
+    <a href="https://github.com/elementalsouls/Claude-BugHunter" target="_blank" rel="noopener" class="repo-name">elementalsouls/Claude-BugHunter</a>
+    <div class="repo-meta">
+      <span class="lang"><span class="lang-dot" style="background:#3572A5"></span>Python</span>
+      <span class="stars">⭐ 35,952</span>
+      <span class="weekly">📈 7,983 stars this week</span>
+    </div>
+  </div>
+  <p class="repo-desc">A Claude Code skill bundle for bug hunting and external red-team work - 85 skills, 16 slash commands, 681 disclosed-report patterns curated across 24 core vulnerability classes, plus enterprise identity + infrastructure attack matrices.</p>
+  <div class="summary-block"><details>
+  <summary><strong>#8 elementalsouls/Claude-BugHunter — 脆弱性診断と侵入テスト支援の統合スキル集</strong></summary>
+  <ul>
+    <li>何ができるか：Claude Codeに85種の実践スキルと既知脆弱性パターンを組み込み診断</li>
+    <li>なぜ注目：バグバウンティやレッドチーム作業に特化した実用性の高いコマンド群を網羅</li>
+    <li>活用ポイント：Webアプリのセキュリティ自己診断、脆弱性報告書の自動起草と検証</li>
+  </ul>
+  <p>【詳細】Claude Codeを本格的なサイバーセキュリティ支援エージェントに変貌させる拡張パックです。680件以上の開示レポートパターンと24種の脆弱性クラスを内包し、インフラやアイデンティティ攻撃の調査、再現手順の整理、検証作業を自動化し、エンジニアのセキュリティ監査を強力にバックアップします。（145字）</p>
+  <p><a href="https://github.com/elementalsouls/Claude-BugHunter">⭐ GitHubで見る（総スター: 35,952 / 今週: 7,983 stars this week）</a></p>
+</details></div>
+</div>
+<div class="repo-card">
+  <div class="rank">#9</div>
+  <div class="repo-header">
+    <a href="https://github.com/kunkundi/crossdesk" target="_blank" rel="noopener" class="repo-name">kunkundi/crossdesk</a>
+    <div class="repo-meta">
+      <span class="lang"><span class="lang-dot" style="background:#f34b7d"></span>C++</span>
+      <span class="stars">⭐ 12,105</span>
+      <span class="weekly">📈 2,822 stars this week</span>
+    </div>
+  </div>
+  <p class="repo-desc">A lightweight, cross-platform remote desktop software with support for Web Client access | 一款支持 Web 客户端访问的轻量级跨平台远程桌面软件。</p>
+  <div class="summary-block"><details>
+  <summary><strong>#9 kunkundi/crossdesk — ブラウザからも操作可能な軽量リモートデスクトップ</strong></summary>
+  <ul>
+    <li>何ができるか：Webクライアント経由で別端末のデスクトップ画面を低遅延で遠隔操作</li>
+    <li>なぜ注目：C++実装の超軽量設計でマルチプラットフォーム対応かつ導入が極めて平易</li>
+    <li>活用ポイント：外出先からの自宅・社内開発環境へのアクセスやセキュアなリモートメンテ</li>
+  </ul>
+  <p>【詳細】専用クライアントのインストールなしに、ブラウザから即座にアクセス可能なオープンソースのリモートデスクトップ基盤です。C++で開発された軽量・低遅延なアーキテクチャが特徴で、自前サーバーで安全にホストでき、商用ツールの代替としてセキュアな遠隔開発・保守環境を構築できます。（139字）</p>
+  <p><a href="https://github.com/kunkundi/crossdesk">⭐ GitHubで見る（総スター: 12,105 / 今週: 2,822 stars this week）</a></p>
+</details></div>
+</div>
+<div class="repo-card">
+  <div class="rank">#10</div>
+  <div class="repo-header">
+    <a href="https://github.com/cathrynlavery/diagram-design" target="_blank" rel="noopener" class="repo-name">cathrynlavery/diagram-design</a>
+    <div class="repo-meta">
+      <span class="lang"><span class="lang-dot" style="background:#e34c26"></span>HTML</span>
+      <span class="stars">⭐ 79,970</span>
+      <span class="weekly">📈 4,658 stars this week</span>
+    </div>
+  </div>
+  <p class="repo-desc">Editorial diagram design for Claude Code, Codex, GitHub Copilot, Cursor, Factory Droid, Qoder, and Pi. 54 diagram types. Self-contained HTML + SVG. No shadows. No Mermaid slop.</p>
+  <div class="summary-block"><details>
+  <summary><strong>#10 cathrynlavery/diagram-design — AI生成コードに最適な洗練された図解テンプレート</strong></summary>
+  <ul>
+    <li>何ができるか：54種類の洗練されたダイアグラムを単一HTMLとインラインSVGで描画</li>
+    <li>なぜ注目：Mermaidの野暮ったさを排除し、CursorやClaude Codeで美しく破綻なく出力</li>
+    <li>活用ポイント：技術ドキュメント、アーキテクチャ設計図、提案資料の図解クオリティ向上</li>
+  </ul>
+  <p>【詳細】AIコーディング環境向けに設計されたエディトリアル品質の図解テンプレート集です。外部依存のないスタンドアロンなHTMLとSVGで構成されており、複雑なレンダラーを使わず確実に美しい図を出力できます。仕様書作成や技術記事の執筆において、プロ品質のビジュアルを瞬時に作成可能です。（141字）</p>
+  <p><a href="https://github.com/cathrynlavery/diagram-design">⭐ GitHubで見る（総スター: 79,970 / 今週: 4,658 stars this week）</a></p>
+</details></div>
+</div>
+</main>
+</body>
+</html>
