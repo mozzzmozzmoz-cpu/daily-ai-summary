@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GitHub Top 10 — 12月9日</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=DM+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0a; --surface: #141414; --border: #2a2a2a;
+    --text: #e8e8e8; --muted: #888; --accent: #ff4444;
+  }
+  @media (prefers-color-scheme: light) {
+    :root { --bg: #f5f5f5; --surface: #fff; --border: #e0e0e0; --text: #111; --muted: #666; }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font-family: 'DM Sans', system-ui, sans-serif; }
+  header {
+    border-bottom: 3px solid var(--accent); padding: 16px 24px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  header h1 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.7rem; font-weight: 800; letter-spacing: -0.02em;
+  }
+  header h1 span { color: var(--accent); }
+  .header-right { display: flex; align-items: center; gap: 12px; }
+  .date-badge {
+    font-size: 0.75rem; color: var(--muted);
+    padding: 4px 10px; border: 1px solid var(--border); border-radius: 4px;
+  }
+  .back-link { color: var(--muted); font-size: 0.85rem; text-decoration: none; }
+  .back-link:hover { color: var(--text); }
+  main { max-width: 800px; margin: 0 auto; padding: 24px; }
+  .repo-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 10px; padding: 20px; margin-bottom: 16px;
+    transition: border-color 0.15s;
+  }
+  .repo-card:hover { border-color: var(--accent); }
+  .rank {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 2.2rem; font-weight: 800; color: var(--accent);
+    line-height: 1; margin-bottom: 6px;
+  }
+  .repo-name {
+    font-size: 1.1rem; font-weight: 700;
+    color: var(--text); text-decoration: none;
+  }
+  .repo-name:hover { color: var(--accent); }
+  .repo-meta {
+    display: flex; gap: 14px; margin-top: 6px;
+    font-size: 0.8rem; color: var(--muted); align-items: center; flex-wrap: wrap;
+  }
+  .lang { display: flex; align-items: center; gap: 4px; }
+  .lang-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+  .stars { color: #f1c40f; }
+  .weekly { color: #2ecc71; font-weight: 600; }
+  .repo-desc { margin: 10px 0 0; font-size: 0.88rem; color: var(--muted); line-height: 1.5; }
+  .summary-block { margin-top: 14px; }
+  .summary-block details {}
+  .summary-block summary {
+    cursor: pointer; font-weight: 600; font-size: 0.9rem;
+    list-style: none; padding: 8px 0; display: flex; align-items: flex-start; gap: 6px;
+  }
+  .summary-block summary::-webkit-details-marker { display: none; }
+  .summary-block summary::before { content: "▶"; color: var(--accent); font-size: 0.65rem; margin-top: 3px; flex-shrink: 0; }
+  .summary-block details[open] summary::before { content: "▼"; }
+  .summary-block ul { margin: 8px 0 8px 20px; font-size: 0.87rem; line-height: 1.75; }
+  .summary-block ul li { margin-bottom: 4px; }
+  .summary-block p { font-size: 0.87rem; line-height: 1.7; margin-top: 8px; color: var(--muted); }
+  .summary-block a { color: var(--accent); text-decoration: none; }
+  .summary-block a:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+<header>
+  <h1>⭐ GitHub <span>Top 10</span></h1>
+  <div class="header-right">
+    <span class="date-badge">12月9日 週間</span>
+    <a href="../index.html" class="back-link">← Archive</a>
+  </div>
+</header>
+<main>
+
+<div class="repo-card">
+  <div class="rank">#1</div>
+  <div class="repo-header">
+    <a href="https://github.com/VoltAgent/awesome-design-md" target="_blank" rel="noopener" class="repo-name">VoltAgent/awesome-design-md</a>
+    <div class="repo-meta">
+      
+      <span class="stars">⭐ 137,703</span>
+      <span class="weekly">📈 7,273 stars this week</span>
+    </div>
+  </div>
+  <p class="repo-desc">A collection of DESIGN.md files analysis by popular brand design systems. Drop one into your project and let coding agents generate a matching UI.</p>
+  <div class="summary-block"><details>
+  <summary><strong>#1 VoltAgent/awesome-design-md — 有名ブランド風UIを作るAI用デザイン仕様集</strong></summary>
+  <ul>
+    <li>何ができるか：有名ブランド風のデザイン指示書（DESIGN.md）をAIコーディングツールに渡し、一貫したUIを自動生成する。</li>
+    <li>なぜ注目：v0やClaude CodeなどのAIエージェントに読み込ませるだけで、デザイン破綻のない高品質なフロントエンドを即座に出力可能。</li>
+    <li>活用ポイント：個人開発や受託案件でデザイン工数をかけずに、プロレベルの洗練されたUIプロトタイプを高速作成。</li>
+  </ul>
+  <p>【詳細】大手サービスのUIガイドラインをプロンプトエンジニアリング用にMarkdown化した定義集。AIエージェントにプロトタイプを作らせる際、デザインの崩れや統一感の欠如を防ぎ、プロ級のUIコンポーネントを即座に構築できます。</p>
+  <p><a href="https://github.com/VoltAgent/awesome-design-md">⭐ GitHubで見る（総スター: 137,703 / 今週: 7,273 stars this week）</a></p>
+</details></div>
+</div>
+<div class="repo-card">
+  <div class="rank">#2</div>
+  <div class="repo-header">
+    <a href="https://github.com/anthropics/formal-math" target="_blank" rel="noopener" class="repo-name">anthropics/formal-math</a>
+    <div class="repo-meta">
+      <span class="lang"><span class="lang-dot" style="background:#888888"></span>Lean</span>
+      <span class="stars">⭐ 2,331</span>
+      <span class="weekly">📈 804 stars this week</span>
+    </div>
+  </div>
+  
+  <div class="summary-block"><details>
+  <summary><strong>#2 anthropics/formal-math — Anthropic発のLean形式数学リサーチ</strong></summary>
+  <ul>
+    <li>何ができるか：定理証明支援系言語Leanを用いて、AIによる高度な数学的推論と厳密な形式証明を検証する。</li>
+    <li>なぜ注目：Anthropic公式が取り組む、フロンティアAIモデルの論理的厳密性とハルシネーション抑制に向けた先端基盤。</li>
+    <li>活用ポイント：スマートコントラクトや安全性重視の基底アルゴリズムにおける形式検証・自動証明技術の研究開発。</li>
+  </ul>
+  <p>【詳細】Anthropicが公開したLean言語ベースの形式数学リポジトリ。フロンティアAIが複雑な数式や証明をハルシネーションなく厳密に解くための研究基盤であり、今後の自律的な数学推論エージェントやアルゴリズム検証の発展に大きく寄与します。</p>
+  <p><a href="https://github.com/anthropics/formal-math">⭐ GitHubで見る（総スター: 2,331 / 今週: 804 stars this week）</a></p>
+</details></div>
+</div>
+<div class="repo-card">
+  <div class="rank">#3</div>
+  <div class="repo-header">
+    <a href="https://github.com/p-e-w/heretic" target="_blank" rel="noopener" class="repo-name">p-e-w/heretic</a>
+    <div class="repo-meta">
+      <span class="lang"><span class="lang-dot" style="background:#3572A5"></span>Python</span>
+      <span class="stars">⭐ 46,474</span>
+      <span class="weekly">📈 1,942 stars this week</span>
+    </div>
+  </div>
+  <p class="repo-desc">Training-free language model modification: Remove censorship, suppress slop, reduce sycophancy, and more</p>
+  <div class="summary-block"><details>
+  <summary><strong>#3 p-e-w/heretic — 学習不要でLLMの規制解除・迎合を補正</strong></summary>
+  <ul>
+    <li>何ができるか：追加トレーニングなしで、オープンウェイトLLMの過度な検閲解除や忖度（迎合）の抑制を行う。</li>
+    <li>なぜ注目：重みや活性化層を直接編集する手法により、膨大な計算リソースを使わず数分でモデルの挙動を書き換えられる。</li>
+    <li>活用ポイント：社内ローカルLLMで過剰なガードレールを外し、技術調査や専門業務に特化した素直なモデルへ即時最適化。</li>
+  </ul>
+  <p>【詳細】追加学習を一切行わず、モデルの重みや活性化層を直接調整して「不必要な回答拒否」や「過剰な媚び売り」を是正する画期的ツール。軽量に動作するため、リソースを抑えつつローカルLLMを目的通りに動かしたい開発者に最適です。</p>
+  <p><a href="https://github.com/p-e-w/heretic">⭐ GitHubで見る（総スター: 46,474 / 今週: 1,942 stars this week）</a></p>
+</details></div>
+</div>
+<div class="repo-card">
+  <div class="rank">#4</div>
+  <div class="repo-header">
+    <a href="https://github.com/jesdga95/basalt" target="_blank" rel="noopener" class="repo-name">jesdga95/basalt</a>
+    <div class="repo-meta">
+      <span class="lang"><span class="lang-dot" style="background:#f34b7d"></span>C++</span>
+      <span class="stars">⭐ 4,727</span>
+      <span class="weekly">📈 1,879 stars this week</span>
+    </div>
+  </div>
+  <p class="repo-desc">Local inference engine optimized for NVIDIA Blackwell</p>
+  <div class="summary-block"><details>
+  <summary><strong>#4 jesdga95/basalt — NVIDIA Blackwell最適化の推論基盤</strong></summary>
+  <ul>
+    <li>何ができるか：次世代GPU「NVIDIA Blackwell」の性能を限界まで引き出す、高速なローカルLLM推論エンジン。</li>
+    <li>なぜ注目：Blackwell固有のFP4精度やアーキテクチャ特性を活かした、C++ネイティブ実装による極限の低遅延・高スループット。</li>
+    <li>活用ポイント：最新GPUサーバーを用いたオンプレミス推論インフラの構築や、大規模API基盤のコスト削減。</li>
+  </ul>
+  <p>【詳細】NVIDIAの次世代チップ「Blackwell」のハードウェア特性をフル活用するよう設計された推論エンジン。FP4精度などの新機能を前提としたC++実装により、メモリ帯域を極限まで引き出し超大規模モデルのリアルタイム推論を高速化します。</p>
+  <p><a href="https://github.com/jesdga95/basalt">⭐ GitHubで見る（総スター: 4,727 / 今週: 1,879 stars this week）</a></p>
+</details></div>
+</div>
+<div class="repo-card">
+  <div class="rank">#5</div>
+  <div class="repo-header">
+    <a href="https://github.com/stablyai/orca" target="_blank" rel="noopener" class="repo-name">stablyai/orca</a>
+    <div class="repo-meta">
+      <span class="lang"><span class="lang-dot" style="background:#2b7489"></span>TypeScript</span>
+      <span class="stars">⭐ 167,348</span>
+      <span class="weekly">📈 17,137 stars this week</span>
+    </div>
+  </div>
+  <p class="repo-desc">Orca lets you run a fleet of bots with your own subscription (e.g. Claude Code, Grok, Agy, Codex). Available on desktop, mobile and remote runtime.</p>
+  <div class="summary-block"><details>
+  <summary><strong>#5 stablyai/orca — 複数AIモデルを並行運用する自律基盤</strong></summary>
+  <ul>
+    <li>何ができるか：手持ちの有料AIサブスク（Claude Code、Grokなど）を束ね、PC・スマホ・クラウドでボット群を稼働。</li>
+    <li>なぜ注目：追加のAPI課金を抑えつつ、既存アカウントを活用して複数のAIエージェントによるフリート（編成部隊）を編成可能。</li>
+    <li>活用ポイント：要件定義・実装・テストなど役割ごとにAIを割り当て、開発タスクをマルチエージェントで完全並行処理。</li>
+  </ul>
+  <p>【詳細】既存のAI有料サブスクリプションを接続し、複数のAIエージェントを自律的な艦隊（フリート）として並行稼働させる実行環境。デスクトップやモバイル間で連携し、タスクの分散処理や大規模な業務自動化を低コストで実現します。</p>
+  <p><a href="https://github.com/stablyai/orca">⭐ GitHubで見る（総スター: 167,348 / 今週: 17,137 stars this week）</a></p>
+</details></div>
+</div>
+<div class="repo-card">
+  <div class="rank">#6</div>
+  <div class="repo-header">
+    <a href="https://github.com/andrewyng/openworker" target="_blank" rel="noopener" class="repo-name">andrewyng/openworker</a>
+    <div class="repo-meta">
+      <span class="lang"><span class="lang-dot" style="background:#3572A5"></span>Python</span>
+      <span class="stars">⭐ 22,290</span>
+      <span class="weekly">📈 2,300 stars this week</span>
+    </div>
+  </div>
+  
+  <div class="summary-block"><details>
+  <summary><strong>#6 andrewyng/openworker — Andrew Ng氏主導の自律作業エージェント</strong></summary>
+  <ul>
+    <li>何ができるか：PC上のブラウジングや定型業務を人間に代わって自律遂行するオープンソースワーカー。</li>
+    <li>なぜ注目：AIの世界的権威Andrew Ng氏が手掛ける、実用性とコードの再現性にフォーカスしたエージェント実装。</li>
+    <li>活用ポイント：Webデータスクレイピング、ドキュメント整形、副業の単純作業ワークフローなどを自律型スクリプトで自動化。</li>
+  </ul>
+  <p>【詳細】AIの世界的権威Andrew Ng氏率いるチームが公開した自律ワーカー基盤。複雑なタスクを自動で細分化し、ツールを駆使して自律遂行する設計思想で、業務自動化やエージェント開発の新たな標準実装として期待されています。</p>
+  <p><a href="https://github.com/andrewyng/openworker">⭐ GitHubで見る（総スター: 22,290 / 今週: 2,300 stars this week）</a></p>
+</details></div>
+</div>
+<div class="repo-card">
+  <div class="rank">#7</div>
+  <div class="repo-header">
+    <a href="https://github.com/magnitudedev/magnitude" target="_blank" rel="noopener" class="repo-name">magnitudedev/magnitude</a>
+    <div class="repo-meta">
+      <span class="lang"><span class="lang-dot" style="background:#dea584"></span>Rust</span>
+      <span class="stars">⭐ 13,567</span>
+      <span class="weekly">📈 3,172 stars this week</span>
+    </div>
+  </div>
+  <p class="repo-desc">Open source inference engine that spreads models across your GPU, RAM, and SSD so they run on everyday Macs and PCs. Works on Apple Silicon, NVIDIA, AMD, Intel, or just a CPU.</p>
+  <div class="summary-block"><details>
+  <summary><strong>#7 magnitudedev/magnitude — GPU・RAM・SSDに分散実行する推論基盤</strong></summary>
+  <ul>
+    <li>何ができるか：超巨大LLMの重みをGPU、RAM、SSDへ階層分散し、一般的なMacやPCで動作させる。</li>
+    <li>なぜ注目：Rust製で極めて軽量。高価なVRAMが足りない環境でもNVMe SSDを活用して大型モデルをローカル実行。</li>
+    <li>活用ポイント：手持ちの個人PCやノートMacで70B以上の大規模モデルを動かし、ローカル開発環境を安価に構築。</li>
+  </ul>
+  <p>【詳細】Rustで開発された分散推論エンジン。GPUに収まらない巨大モデルの重みをRAMやNVMe SSDに賢くオフロードすることで、一般的なMacやWindows PCでも超大規模LLMを実用速度で動かすことを可能にしました。</p>
+  <p><a href="https://github.com/magnitudedev/magnitude">⭐ GitHubで見る（総スター: 13,567 / 今週: 3,172 stars this week）</a></p>
+</details></div>
+</div>
+<div class="repo-card">
+  <div class="rank">#8</div>
+  <div class="repo-header">
+    <a href="https://github.com/bitcoin/bitcoin" target="_blank" rel="noopener" class="repo-name">bitcoin/bitcoin</a>
+    <div class="repo-meta">
+      <span class="lang"><span class="lang-dot" style="background:#f34b7d"></span>C++</span>
+      <span class="stars">⭐ 92,234</span>
+      <span class="weekly">📈 1,486 stars this week</span>
+    </div>
+  </div>
+  <p class="repo-desc">Bitcoin Core integration/staging tree</p>
+  <div class="summary-block"><details>
+  <summary><strong>#8 bitcoin/bitcoin — 分散型通貨の標準「Bitcoin Core」</strong></summary>
+  <ul>
+    <li>何ができるか：ビットコインのフルノード立ち上げ、取引の検証、P2Pネットワークの維持、ウォレット管理。</li>
+    <li>なぜ注目：世界最大の分散型金融ネットワークを支え続ける参照実装であり、最高水準の堅牢性とセキュリティを誇る。</li>
+    <li>活用ポイント：暗号資産決済APIの自前運用、ブロックチェーンデータの分析、耐障害性P2Pプログラミングの学習。</li>
+  </ul>
+  <p>【詳細】暗号通貨ビットコインのプロトコルを参照実装する公式リポジトリ。分散型台帳の堅牢性を支えるP2Pネットワークや暗号処理の極致であり、決済基盤の自前構築やWeb3関連の受託開発、暗号技術の学習における不変のベースラインです。</p>
+  <p><a href="https://github.com/bitcoin/bitcoin">⭐ GitHubで見る（総スター: 92,234 / 今週: 1,486 stars this week）</a></p>
+</details></div>
+</div>
+<div class="repo-card">
+  <div class="rank">#9</div>
+  <div class="repo-header">
+    <a href="https://github.com/jundot/omlx" target="_blank" rel="noopener" class="repo-name">jundot/omlx</a>
+    <div class="repo-meta">
+      <span class="lang"><span class="lang-dot" style="background:#3572A5"></span>Python</span>
+      <span class="stars">⭐ 25,191</span>
+      <span class="weekly">📈 1,007 stars this week</span>
+    </div>
+  </div>
+  <p class="repo-desc">LLM inference server with continuous batching & SSD caching for Apple Silicon — managed from the macOS menu bar</p>
+  <div class="summary-block"><details>
+  <summary><strong>#9 jundot/omlx — Macメニューバー常駐のMLX推論サーバー</strong></summary>
+  <ul>
+    <li>何ができるか：Apple Siliconに特化したLLMサーバーを、macOSのメニューバーから手軽に常駐・管理する。</li>
+    <li>なぜ注目：Apple公式のMLXを活用し、継続的バッチ処理とSSDキャッシュでユニファイドメモリの限界を超えて高速動作。</li>
+    <li>活用ポイント：Mac miniやMacBookを開発専用のローカルLLMエンドポイントとして常時起動し、社内APIとして提供。</li>
+  </ul>
+  <p>【詳細】Apple Siliconに特化したMLXベースの推論サーバー。バックグラウンド常駐でmacOSのメニューバーから直感的に操作でき、継続的バッチ処理とSSDキャッシュによってMacのメモリ制限を緩和し軽快なAPI提供を実現します。</p>
+  <p><a href="https://github.com/jundot/omlx">⭐ GitHubで見る（総スター: 25,191 / 今週: 1,007 stars this week）</a></p>
+</details></div>
+</div>
+<div class="repo-card">
+  <div class="rank">#10</div>
+  <div class="repo-header">
+    <a href="https://github.com/mvanhorn/last30days-skill" target="_blank" rel="noopener" class="repo-name">mvanhorn/last30days-skill</a>
+    <div class="repo-meta">
+      <span class="lang"><span class="lang-dot" style="background:#3572A5"></span>Python</span>
+      <span class="stars">⭐ 82,513</span>
+      <span class="weekly">📈 3,692 stars this week</span>
+    </div>
+  </div>
+  <p class="repo-desc">The #1 agentic social search engine. AI agent skill that researches any topic across Reddit, X, YouTube, TikTok, HN, Polymarket & 15+ sources.</p>
+  <div class="summary-block"><details>
+  <summary><strong>#10 mvanhorn/last30days-skill — 主要SNSを横断調査するAIリサーチスキル</strong></summary>
+  <ul>
+    <li>何ができるか：Reddit、X、YouTube、TikTok、Polymarketなど15以上の媒体から直近30日の話題をAIが深層リサーチ。</li>
+    <li>なぜ注目：静的検索では追えない最新のリアルタイムな世論やトレンドをエージェントが一括集約して要約。</li>
+    <li>活用ポイント：新規プロダクトの競合・需要調査、副業でのSNSマーケティング分析、投資インサイトの自動抽出。</li>
+  </ul>
+  <p>【詳細】AIエージェントに主要SNSの直近30日の話題を自律検索・分析させるプラグイン。一次情報やユーザーの生の声、市場予測データを横断的に集約し、新規事業の市場調査やマーケティング業務の効率を飛躍的に向上させます。</p>
+  <p><a href="https://github.com/mvanhorn/last30days-skill">⭐ GitHubで見る（総スター: 82,513 / 今週: 3,692 stars this week）</a></p>
+</details></div>
+</div>
+</main>
+</body>
+</html>
