@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Digest — 2026-12-11</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root {
+  --bg:#0c0c0c; --sur:#141414; --rule:#232323;
+  --txt:#f0f0f0; --txt2:#888; --txt3:#444;
+  --lime:#ccff00; --lime2:#1a2200;
+  --c-3dai:#ff4444; --c-image:#bf5af2; --c-biz:#ff9f0a;
+  --c-japan:#0a84ff; --c-llm:#30d158; --c-news:#636366;
+}
+@media(prefers-color-scheme:light){
+  :root:not([data-theme=dark]){
+    --bg:#f0f0ee; --sur:#fff; --rule:#d8d8d5;
+    --txt:#111; --txt2:#666; --txt3:#aaa;
+    --lime:#5c7a00; --lime2:#edf5c0;
+  }
+}
+:root[data-theme=light]{
+  --bg:#f0f0ee; --sur:#fff; --rule:#d8d8d5;
+  --txt:#111; --txt2:#666; --txt3:#aaa;
+  --lime:#5c7a00; --lime2:#edf5c0;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{font-size:15px}
+body{font-family:'DM Sans',system-ui,sans-serif;background:var(--bg);color:var(--txt);min-height:100vh}
+a{color:var(--lime);text-decoration:none}
+a:hover{text-decoration:underline}
+ 
+/* header */
+header{background:var(--bg);border-bottom:1px solid var(--rule);position:sticky;top:0;z-index:100}
+.hdr-top{display:flex;align-items:center;gap:16px;justify-content:space-between;padding:12px 20px;max-width:1200px;margin:0 auto}
+.wordmark{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:1.5rem;letter-spacing:-.01em;text-transform:uppercase;color:var(--txt)}
+.wordmark span{color:var(--lime)}
+.hdr-meta{font-family:'IBM Plex Mono',monospace;font-size:.65rem;color:var(--txt3);letter-spacing:.08em;text-transform:uppercase}
+.theme-btn{background:transparent;border:1px solid var(--rule);color:var(--txt2);border-radius:4px;padding:5px 10px;font-size:.72rem;cursor:pointer}
+.theme-btn:hover{border-color:var(--txt2)}
+.filter-row{border-top:1px solid var(--rule);overflow-x:auto;scrollbar-width:none}
+.filter-row::-webkit-scrollbar{display:none}
+.filter-inner{display:flex;max-width:1200px;margin:0 auto;padding:0 20px}
+.ftab{flex-shrink:0;padding:9px 14px;font-size:.75rem;font-weight:500;color:var(--txt2);border-bottom:2px solid transparent;cursor:pointer;transition:color .15s,border-color .15s;white-space:nowrap;user-select:none}
+.ftab:hover{color:var(--txt)}
+.ftab.active{color:var(--txt);border-bottom-color:var(--lime)}
+ 
+/* page */
+.page{max-width:1200px;margin:0 auto;padding:0 20px 60px}
+.dateline{padding:28px 0 20px;display:flex;align-items:baseline;gap:16px;border-bottom:1px solid var(--rule)}
+.dl-main{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:2.6rem;text-transform:uppercase;letter-spacing:-.01em;line-height:1;color:var(--txt)}
+.dl-sub{font-family:'IBM Plex Mono',monospace;font-size:.68rem;color:var(--txt3);letter-spacing:.1em;text-transform:uppercase}
+.back-lnk{margin-left:auto;font-size:.78rem;color:var(--txt2);display:flex;align-items:center;gap:5px;flex-shrink:0}
+.back-lnk:hover{color:var(--lime);text-decoration:none}
+ 
+/* grid */
+.news-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--rule);margin-top:1px}
+.card{background:var(--bg);transition:background .15s}
+.card:hover{background:var(--sur)}
+.card.filtered{display:none}
+ 
+/* magazine sizing */
+.card[data-size=large]{grid-column:span 2;grid-row:span 2}
+.card[data-size=large] .card-img{aspect-ratio:4/3}
+.card[data-size=wide]{grid-column:span 2}
+.card[data-size=wide] .card-img{aspect-ratio:21/9}
+.card[data-size=small] .card-img{aspect-ratio:16/9}
+ 
+/* details / summary */
+details{height:100%;display:flex;flex-direction:column}
+details summary{list-style:none;cursor:pointer;height:100%;display:flex;flex-direction:column}
+details summary::-webkit-details-marker{display:none}
+ 
+/* card image */
+.card-img{width:100%;overflow:hidden;flex-shrink:0;position:relative}
+.card-real-img{width:100%;height:100%;object-fit:cover;display:block;position:absolute;inset:0}
+ 
+/* category gradients (fallback when no real image) */
+.card[data-cat=3dai]  .card-img{background:radial-gradient(ellipse 80% 80% at 30% 40%,#3d0a0a 0%,#0c0c0c 60%),radial-gradient(ellipse 50% 60% at 72% 65%,#6b1212 0%,transparent 50%)}
+.card[data-cat=image] .card-img{background:radial-gradient(ellipse 90% 70% at 20% 30%,#2d0d4f 0%,#0c0c0c 55%),radial-gradient(ellipse 50% 80% at 78% 60%,#4a1272 0%,transparent 50%)}
+.card[data-cat=biz]   .card-img{background:radial-gradient(ellipse 80% 80% at 40% 40%,#3d2200 0%,#0c0c0c 60%),radial-gradient(ellipse 60% 50% at 75% 65%,#6b3d00 0%,transparent 50%)}
+.card[data-cat=japan] .card-img{background:radial-gradient(ellipse 80% 70% at 30% 35%,#001a3d 0%,#0c0c0c 60%),radial-gradient(ellipse 60% 60% at 72% 70%,#003b7a 0%,transparent 45%)}
+.card[data-cat=llm]   .card-img{background:radial-gradient(ellipse 80% 80% at 25% 35%,#062610 0%,#0c0c0c 60%),radial-gradient(ellipse 60% 60% at 72% 65%,#0d4820 0%,transparent 50%)}
+.card[data-cat=news]  .card-img{background:radial-gradient(ellipse 80% 70% at 35% 40%,#1a1a1a 0%,#0c0c0c 60%),radial-gradient(ellipse 50% 50% at 70% 65%,#2e2e2e 0%,transparent 50%)}
+.card-img::after{content:'';position:absolute;width:40%;height:40%;top:20%;left:15%;border-radius:50%;filter:blur(28px);opacity:.5}
+.card[data-cat=3dai]  .card-img::after{background:#ff4444}
+.card[data-cat=image] .card-img::after{background:#bf5af2}
+.card[data-cat=biz]   .card-img::after{background:#ff9f0a}
+.card[data-cat=japan] .card-img::after{background:#0a84ff}
+.card[data-cat=llm]   .card-img::after{background:#30d158}
+.card[data-cat=news]  .card-img::after{background:#888}
+ 
+/* light mode gradients */
+:root[data-theme=light] .card[data-cat=3dai]  .card-img,
+:root[data-theme=light] .card[data-cat=image] .card-img,
+:root[data-theme=light] .card[data-cat=biz]   .card-img,
+:root[data-theme=light] .card[data-cat=japan] .card-img,
+:root[data-theme=light] .card[data-cat=llm]   .card-img,
+:root[data-theme=light] .card[data-cat=news]  .card-img{filter:brightness(2.5) saturate(.5)}
+ 
+/* card body (text section) */
+.card-body{padding:14px 16px 16px;flex:1;display:flex;flex-direction:column;gap:6px}
+.card[data-size=large] .card-body{padding:18px 20px 20px}
+.cat-tag{font-family:'IBM Plex Mono',monospace;font-size:.62rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase}
+.card[data-cat=3dai]  .cat-tag{color:var(--c-3dai)}
+.card[data-cat=image] .cat-tag{color:var(--c-image)}
+.card[data-cat=biz]   .cat-tag{color:var(--c-biz)}
+.card[data-cat=japan] .cat-tag{color:var(--c-japan)}
+.card[data-cat=llm]   .cat-tag{color:var(--c-llm)}
+.card[data-cat=news]  .cat-tag{color:var(--c-news)}
+.card-title{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:1.15rem;line-height:1.2;color:var(--txt);text-wrap:balance}
+.card[data-size=large] .card-title{font-size:1.9rem;line-height:1.1}
+.card[data-size=wide]  .card-title{font-size:1.4rem}
+.card:hover .card-title{color:var(--lime)}
+.expand-hint{margin-top:auto;font-size:.72rem;color:var(--txt3);display:flex;align-items:center;gap:3px}
+.chev{transition:transform .2s;display:inline-block}
+details[open] .chev{transform:rotate(90deg)}
+ 
+/* expanded body */
+.expand-body{border-top:1px solid var(--rule);padding:18px 16px 20px;background:var(--sur)}
+.card[data-size=large] .expand-body,.card[data-size=wide] .expand-body{padding:20px 20px 24px;display:grid;grid-template-columns:1fr 1fr;gap:0 32px}
+.expand-body ul{list-style:none;padding:0;display:flex;flex-direction:column;gap:8px;margin-bottom:14px}
+.expand-body li{display:flex;gap:8px;font-size:.85rem;line-height:1.55;color:var(--txt)}
+.expand-body li::before{content:counter(li);counter-increment:li;font-family:'IBM Plex Mono',monospace;font-size:.68rem;font-weight:500;color:var(--lime);flex-shrink:0;margin-top:2px;min-width:14px}
+.expand-body ul{counter-reset:li}
+.expand-body p{font-size:.85rem;line-height:1.65;color:var(--txt2);margin-bottom:12px}
+.expand-body a{color:var(--lime);font-weight:500;font-size:.82rem}
+.expand-body a:hover{text-decoration:underline}
+ 
+/* footer */
+.page-foot{font-size:.72rem;color:var(--txt3);margin-top:32px;text-align:center;font-family:'IBM Plex Mono',monospace}
+ 
+/* responsive */
+@media(max-width:900px){
+  .news-grid{grid-template-columns:repeat(2,1fr)}
+  .card[data-size=large]{grid-column:span 2}
+  .card[data-size=wide]{grid-column:span 2}
+  .card[data-size=large] .expand-body,.card[data-size=wide] .expand-body{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+  .news-grid{grid-template-columns:1fr}
+  .card[data-size=large],.card[data-size=wide]{grid-column:span 1;grid-row:span 1}
+  .dl-main{font-size:1.8rem}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="hdr-top">
+    <div class="wordmark">AI<span>.</span>DIGEST</div>
+    <div class="hdr-meta">毎朝 07:00 JST 自動配信</div>
+    <button class="theme-btn" onclick="(function(){var r=document.documentElement;r.setAttribute('data-theme',r.getAttribute('data-theme')==='light'?'dark':'light')})()">☀ / ☾</button>
+  </div>
+  <div class="filter-row">
+    <div class="filter-inner" id="fb">
+      <div class="ftab active" data-f="all">すべて</div>
+      <div class="ftab" data-f="3dai">🔴 3大AI</div>
+      <div class="ftab" data-f="image">🎨 画像・動画</div>
+      <div class="ftab" data-f="biz">💼 実務・副業</div>
+      <div class="ftab" data-f="japan">🇯🇵 日本のAI</div>
+      <div class="ftab" data-f="llm">🧠 LLM技術</div>
+      <div class="ftab" data-f="news">📰 一般ニュース</div>
+    </div>
+  </div>
+</header>
+<div class="page">
+  <div class="dateline">
+    <div><div class="dl-sub">2026-12-11</div><div class="dl-main">今日のAIニュース</div></div>
+    <div class="dl-sub" style="align-self:flex-end;margin-bottom:5px">10件</div>
+    <a href="index.html" class="back-lnk">‹ 一覧</a>
+  </div>
+  <div class="news-grid" id="grid">
+<article class="card" data-cat="news" data-size="large">
+  <details>
+    <summary>
+      <div class="card-img"></div>
+      <div class="card-body">
+        <div class="cat-tag">📰 一般AIニュース</div>
+        <div class="card-title">NVIDIA、半導体密輸対策でAIシステム所有権保持へ</div>
+        <div class="expand-hint">詳細 <span class="chev">›</span></div>
+      </div>
+    </summary>
+    <div class="expand-body">
+      <ul>
+    <li>要点1：NVIDIAのジェンスン・フアンCEOが米下院情報委員会で、地域クラウド向けAIシステムの所有権を自社で保持する新方針を表明。</li>
+    <li>要点2：先端半導体の不正転売や密輸ルートを封じ込め、米国の輸出規制遵守をハードウェア管理面から徹底。</li>
+    <li>要点3：海外クラウドプロバイダーの調達方式が買い切りからリース/サービス型へシフトする可能性があり投資動向に要注目。</li>
+  </ul>
+  <p>【詳細】米政府の輸出規制下で中国などへのAI半導体密輸懸念が高まる中、NVIDIAがハードウェアの管理責任を自ら負う異例のコンプライアンス強化策に踏み切った。従来のようにサーバーをクラウド事業者に直接販売するのではなく、所有権を手元に残すことで不正な転売や横流しを物理的に遮断する狙いがある。グローバルなサプライチェーン再編やAIインフラ投資の勢力図に大きな影響を与える動きとして注目される。</p>
+  <p><a href="https://www.theverge.com/tech/1054033/jensen-huang-nvidia-house-intelligence-hearing">📎 詳細を見る（出典：AI | The Verge）</a></p>
+    </div>
+  </details>
+</article>
+<article class="card" data-cat="news" data-size="small">
+  <details>
+    <summary>
+      <div class="card-img"></div>
+      <div class="card-body">
+        <div class="cat-tag">📰 一般AIニュース</div>
+        <div class="card-title">Apple HomeView、ChatGPTやClaude等の対話に対応</div>
+        <div class="expand-hint">詳細 <span class="chev">›</span></div>
+      </div>
+    </summary>
+    <div class="expand-body">
+      <ul>
+    <li>要点1：Appleがスマートディスプレイ「HomeView」のv27.3更新でChatGPTやGemini、Claude等の音声対話を解放。</li>
+    <li>要点2：独自AI「Apple Intelligence」に加え外部主要LLMを公式連携させ、スマートホームの利便性を飛躍。</li>
+    <li>要点3：各社LLMを家庭内インターフェースで併用可能となり、マルチモーダルAIを活用したアプリ開発・ビジネスが加速。</li>
+  </ul>
+  <p>【詳細】HomeView向け初の大規模アップデートとなるバージョン27.3により、対応するサードパーティの音声対話アプリが自動的にデバイス上に表示されるようになった。自社のSiriにとどまらずOpenAIやGoogle、Anthropicの主要モデルを統合することで、ユーザーは用途に応じたAIエージェントの使い分けが可能となる。家庭内ハブにおけるAIエコシステムの主導権争いが一段と加速する節目となった。</p>
+  <p><a href="https://www.theverge.com/tech/1054113/apple-homeview-software-version-27-3-update-ai-assistants">📎 詳細を見る（出典：AI | The Verge）</a></p>
+    </div>
+  </details>
+</article>
+<article class="card" data-cat="3dai" data-size="small">
+  <details>
+    <summary>
+      <div class="card-img"></div>
+      <div class="card-body">
+        <div class="cat-tag">🔴 3大AI</div>
+        <div class="card-title">OpenAI、SFの住宅建設支援に最大1億ドルの融資を提供</div>
+        <div class="expand-hint">詳細 <span class="chev">›</span></div>
+      </div>
+    </summary>
+    <div class="expand-body">
+      <ul>
+    <li>要点1：OpenAIがSF住宅アクセラレーター基金に対し最大1億ドル（約155億円）の融資枠を提供すると発表。</li>
+    <li>要点2：テック企業急成長に伴う地元住宅不足・高騰の批判に応え、停滞する建設プロジェクトの着工を直接支援。</li>
+    <li>要点3：テック拠点のCSR（企業の社会的責任）投資モデルとして、他巨大AI企業の地域還元策の指針となる。</li>
+  </ul>
+  <p>【詳細】サンフランシスコではAIブームに伴う富の集中と深刻な住宅難・価格高騰が社会問題化している。OpenAIの今回の融資は、資金難で停滞していた市内の手頃な住宅建設プロジェクトを迅速に着工させるための触媒資金として機能する。急速に巨大化するAIプラットフォーマーが地域社会との共存を模索する象徴的な施策であり、企業の社会的評価向上や地元規制当局との関係構築に向けた戦略的な一手といえる。</p>
+  <p><a href="https://openai.com/index/investing-in-san-francisco-housing">📎 詳細を見る（出典：OpenAI News）</a></p>
+    </div>
+  </details>
+</article>
+<article class="card" data-cat="news" data-size="wide">
+  <details>
+    <summary>
+      <div class="card-img"></div>
+      <div class="card-body">
+        <div class="cat-tag">📰 一般AIニュース</div>
+        <div class="card-title">Chamberlain、反発受けデータ無断AI学習規約を撤回</div>
+        <div class="expand-hint">詳細 <span class="chev">›</span></div>
+      </div>
+    </summary>
+    <div class="expand-body">
+      <ul>
+    <li>要点1：ガレージドア大手ChamberlainがMyQ規約の「全データ永久ライセンス・AI学習利用」条項を撤回。</li>
+    <li>要点2：ユーザーの猛反発を受けオプトイン形式への変更を決定、IoTデータ収集の透明性要求が浮き彫りに。</li>
+    <li>要点3：スマートホームや自社サービス利用規約の改定時におけるプライバシー設計・炎上リスク管理の重要事例。</li>
+  </ul>
+  <p>【詳細】ChamberlainとLiftmasterブランドのスマートガレージ製品において、2025年1月6日施行予定だった新規約でユーザーのカメラ映像等を含むデータを無期限かつ自由にAI学習へ転用できると規定され激しい批判を浴びた。これを受け同社は方針を覆し、AI学習へのデータ提供を同意制（オプトイン）へ修正した。IoT機器で収集される私生活データの商用利用に対する消費者の警戒感の強さを示す好例となった。</p>
+  <p><a href="https://www.theverge.com/ai-artificial-intelligence/1054318/chamberlain-myq-tos-jan-6-dec-10-revisions-opt-in-ai-training-intellectual-property">📎 詳細を見る（出典：AI | The Verge）</a></p>
+    </div>
+  </details>
+</article>
+<article class="card" data-cat="japan" data-size="small">
+  <details>
+    <summary>
+      <div class="card-img"></div>
+      <div class="card-body">
+        <div class="cat-tag">🇯🇵 日本のAI</div>
+        <div class="card-title">Google画像生成AI「Nano Banana 3」の応用例</div>
+        <div class="expand-hint">詳細 <span class="chev">›</span></div>
+      </div>
+    </summary>
+    <div class="expand-body">
+      <ul>
+    <li>要点1：Googleの画像生成モデル「Nano Banana 3」が多岐にわたるユースケースで高精度な描画性能を実証。</li>
+    <li>要点2：微小オブジェクトの破綻回避や多様なスタイル適応により、生成AIのクリエイティブ実用度が大幅に向上。</li>
+    <li>要点3：広告制作、デザインカンプ作成、SNSマーケティング向け画像生成の自動化・効率化に直結。</li>
+  </ul>
+  <p>【詳細】Googleの先進的な画像生成モデル「Nano Banana 3」が、驚くべき多様なユースケースへの対応力を見せて話題を集めている。従来の画像生成AIが苦手としていた細部の整合性や複雑なプロンプトへの正確な追従が大幅に改善され、商用デザインから個人創作まで幅広い領域で実用段階に入った。制作フローを劇的に短縮するツールとして、デザイナーやコンテンツ制作者のワークフロー変革を後押ししている。</p>
+  <p><a href="https://news.google.com/rss/articles/CBMiWEFVX3lxTE9VTm0tQXBOQm1KTnB3dEF5Z1FucFFSWUpzNnJJcEc4YXlobzlqYWFPRkhWQVNhRTVmQzhJTERDem8zV3pXS3otZHVCaEpuS3BZVXRpMzdqaEE?oc=5">📎 詳細を見る（出典："site:ascii.jp OR site:itmedia.co.jp OR site:mynavi.jp AI 生成AI LLM" - Google News）</a></p>
+    </div>
+  </details>
+</article>
+<article class="card" data-cat="biz" data-size="wide">
+  <details>
+    <summary>
+      <div class="card-img"><img class="card-real-img" src="https://www.kdnuggets.com/wp-content/uploads/kdn-which-small-local-llm-is-best-for-text-classification-feature.webp" alt="" loading="lazy"></div>
+      <div class="card-body">
+        <div class="cat-tag">💼 実務・副業・トレンド</div>
+        <div class="card-title">小型ローカルLLMの分類精度をOllama環境で徹底比較</div>
+        <div class="expand-hint">詳細 <span class="chev">›</span></div>
+      </div>
+    </summary>
+    <div class="expand-body">
+      <ul>
+    <li>要点1：Scikit-Ollamaを用い、Llama 3.2・Qwen 2.5・Phi-3のゼロ/少数ショット分類を比較検証。</li>
+    <li>要点2：精度、レイテンシ、失敗パターンの定量評価を通じ、軽量モデルの実業務適用可能性を提示。</li>
+    <li>要点3：外部APIコストをゼロに抑えた社内文書分類やセキュアなデータ処理パイプライン構築に直結。</li>
+  </ul>
+  <p>【詳細】クラウドAPIに依存せずオンプレミスや手元の端末で稼働する軽量ローカルLLMの実用性をScikit-Ollamaで検証したベンチマーク。テキスト分類タスクにおいて、各モデルのFew-shot性能やレイテンシのトレードオフ、特有の誤判定パターンが詳細に分析されている。機密データを社外に出せない金融・医療等の業務や、APIコストを削減したい開発者にとって、最適なローカルモデル選定の実践的な指標となる。</p>
+  <p><a href="https://www.kdnuggets.com/benchmarking-small-local-llms-for-text-classification-with-scikit-ollama">📎 詳細を見る（出典：KDnuggets）</a></p>
+    </div>
+  </details>
+</article>
+<article class="card" data-cat="biz" data-size="small">
+  <details>
+    <summary>
+      <div class="card-img"></div>
+      <div class="card-body">
+        <div class="cat-tag">💼 実務・副業・トレンド</div>
+        <div class="card-title">注目経済の破綻？AI生成「スロップ」無限スクロール問題</div>
+        <div class="expand-hint">詳細 <span class="chev">›</span></div>
+      </div>
+    </summary>
+    <div class="expand-body">
+      <ul>
+    <li>要点1：質の低いAI自動生成コンテンツ（スロップ）を無限スクロールさせる悪質なツールが登場し物議。</li>
+    <li>要点2：ユーザーの滞在時間を奪うアテンション・エコノミーの極限化と、ネット空間のゴミ化を問題視。</li>
+    <li>要点3：低品質コンテンツの氾濫に対し、検索エンジンやSNSのアルゴリズム規制強化を見据えた対策が必要。</li>
+  </ul>
+  <p>【詳細】AI生成技術を悪用し、中身のない低品質なコンテンツ（AI Slop）を無限に垂れ流してユーザーの可処分時間を奪うサービスが台頭し、ジャーナリズム界隈で強い警戒感が示されている。広告収入や閲覧数稼ぎのみを目的に最適化されたこれらのツールは、情報生態系の劣化を招く「アテンション経済の黙示録」と批判されている。プラットフォーム側の規制強化やSEO・コンテンツ評価基準の見直しが急務となっている。</p>
+  <p><a href="https://news.google.com/rss/articles/CBMiX0FVX3lxTE9Od1MzejI3Y0VZVzZJajVhVWlIZWVCVFFkVFI5M0pZOFNJckRBbWREOEloR1JWVVI0cDhlc0NtMXdnTlZZcEozM2thbG4tSlJiWkE2NGx3WFduTWMzTXo0?oc=5">📎 詳細を見る（出典："AI trend viral new tool launched" - Google News）</a></p>
+    </div>
+  </details>
+</article>
+<article class="card" data-cat="biz" data-size="small">
+  <details>
+    <summary>
+      <div class="card-img"></div>
+      <div class="card-body">
+        <div class="cat-tag">💼 実務・副業・トレンド</div>
+        <div class="card-title">AI無限生成ツールが炎上、ネット上で激しい荒らし抗議</div>
+        <div class="expand-hint">詳細 <span class="chev">›</span></div>
+      </div>
+    </summary>
+    <div class="expand-body">
+      <ul>
+    <li>要点1：新公開されたAIスクロール生成ツールに対し、SNS上でユーザーによる激しいトロール・抗議が勃発。</li>
+    <li>要点2：AIによる低俗・無意味なコンテンツ氾濫（スロップ）に対するネットユーザーの強い拒絶反応が顕在化。</li>
+    <li>要点3：AIを活用したバイラル施策において、ブランドイメージ毀損や反発リスクを回避する教訓に。</li>
+  </ul>
+  <p>【詳細】自動的に低品質なAIコンテンツを生成し続けるスクロールツールが公開された直後、ネットコミュニティから猛反発を受け、ツールへの意図的な妨害や荒らし投稿が殺到する事態となった。安易な生成AIコンテンツで耳目を集めようとする手法への嫌悪感が一般層にまで急速に広がっていることを示しており、マーケターや開発者はAI利用の透明性とユーザー感情への配慮を怠ると深刻な炎上を招くリスクを浮き彫りにした。</p>
+  <p><a href="https://news.google.com/rss/articles/CBMisAFBVV95cUxQR3ZUWkFMQXI0Ml9aYmk3R1BQYjJERmNUYlR2NjFwTzlQSTVSakhvVGJyaTB3c3NsMVdTODE2V01uOFpHc1E1djlaenFra0R1ZUhWYmY2TThZaWNsUENKbm9oZGVveEdvVEN6dnNiQUR5Q0ZCOXNJY2lTeU53dEd5a1FaUkxEMFZxMExMRERpbFlBbk5YQTA1MkNycGRzUkRTTkRFR2dueEU2aXl6bXVIOA?oc=5">📎 詳細を見る（出典："AI trend viral new tool launched" - Google News）</a></p>
+    </div>
+  </details>
+</article>
+<article class="card" data-cat="3dai" data-size="small">
+  <details>
+    <summary>
+      <div class="card-img"></div>
+      <div class="card-body">
+        <div class="cat-tag">🔴 3大AI</div>
+        <div class="card-title">OpenAI、世界人権デーに合わせ人権活動家向け指針を公表</div>
+        <div class="expand-hint">詳細 <span class="chev">›</span></div>
+      </div>
+    </summary>
+    <div class="expand-body">
+      <ul>
+    <li>要点1：12月10日の世界人権デーに合わせ、OpenAIが人権活動家向けの安全活用リソースを公開。</li>
+    <li>要点2：アカウント保護、データ管理、懸念通報の具体策を提示し、脆弱な立場にあるユーザーを支援。</li>
+    <li>要点3：NGOや機密情報を扱う専門職におけるAIツールの安全な運用・セキュリティ対策の標準手引き。</li>
+  </ul>
+  <p>【詳細】OpenAIは、監視や弾圧のリスクに晒されやすい人権擁護活動家を対象に、AIツールを安全に利用するための公式ガイドラインを整備した。アカウントの多要素認証や不正アクセス防止策、プロンプトに含まれる個人情報・機密データの適切な管理方法、悪用を発見した際の報告体制などを包括的に整理。AIが抑圧ではなく権利保護の強力な支援ツールとして機能することを目指した社会的イニシアチブの一環である。</p>
+  <p><a href="https://openai.com/index/honoring-human-rights-defenders">📎 詳細を見る（出典：OpenAI News）</a></p>
+    </div>
+  </details>
+</article>
+<article class="card" data-cat="3dai" data-size="small">
+  <details>
+    <summary>
+      <div class="card-img"></div>
+      <div class="card-body">
+        <div class="cat-tag">🔴 3大AI</div>
+        <div class="card-title">OpenAI、豪州向けプライバシー規約を追加し透明性向上</div>
+        <div class="expand-hint">詳細 <span class="chev">›</span></div>
+      </div>
+    </summary>
+    <div class="expand-body">
+      <ul>
+    <li>要点1：OpenAIが豪州居住者向けにアカウント管理やパーソナライズに用いる個人情報の取扱い規定を追加。</li>
+    <li>要点2：現地の厳格なプライバシー法規制に適合させ、モデル学習やサービス最適化のデータ利用を明文化。</li>
+    <li>要点3：海外展開時の地域別プライバシーコンプライアンス対策として法務・情報セキュリティ実務に有用。</li>
+  </ul>
+  <p>【詳細】オーストラリアの厳格なプライバシー関連法制への対応として、OpenAIは豪州ユーザーを対象とした追加のプライバシーポリシーを公表した。システムがユーザーアカウントの管理やサービスの個別最適化（パーソナライゼーション）を行う際に、具体的にどのような個人データを収集・処理するのかを明確に規定。各国・地域で高まるデータ主権やプライバシー保護の規制強化に対し、大手AI企業が適合を進める流れを示している。</p>
+  <p><a href="https://openai.com/policies/au-privacy-information">📎 詳細を見る（出典：OpenAI News）</a></p>
+    </div>
+  </details>
+</article>
+  </div>
+  <p class="page-foot">自動生成 by Gemini + GitHub Actions</p>
+</div>
+<script>
+document.getElementById('fb').addEventListener('click',function(e){
+  var t=e.target.closest('[data-f]');if(!t)return;
+  var f=t.dataset.f;
+  document.querySelectorAll('.ftab').forEach(function(x){x.classList.remove('active')});
+  t.classList.add('active');
+  document.querySelectorAll('.card').forEach(function(c){
+    c.classList.toggle('filtered',f!=='all'&&c.dataset.cat!==f);
+  });
+});
+</script>
+</body>
+</html>
