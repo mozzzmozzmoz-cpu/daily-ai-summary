@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GitHub Top 10 — 12月13日</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=DM+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0a; --surface: #141414; --border: #2a2a2a;
+    --text: #e8e8e8; --muted: #888; --accent: #ff4444;
+  }
+  @media (prefers-color-scheme: light) {
+    :root { --bg: #f5f5f5; --surface: #fff; --border: #e0e0e0; --text: #111; --muted: #666; }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font-family: 'DM Sans', system-ui, sans-serif; }
+  header {
+    border-bottom: 3px solid var(--accent); padding: 16px 24px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  header h1 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.7rem; font-weight: 800; letter-spacing: -0.02em;
+  }
+  header h1 span { color: var(--accent); }
+  .header-right { display: flex; align-items: center; gap: 12px; }
+  .date-badge {
+    font-size: 0.75rem; color: var(--muted);
+    padding: 4px 10px; border: 1px solid var(--border); border-radius: 4px;
+  }
+  .back-link { color: var(--muted); font-size: 0.85rem; text-decoration: none; }
+  .back-link:hover { color: var(--text); }
+  main { max-width: 800px; margin: 0 auto; padding: 24px; }
+  .repo-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 10px; padding: 20px; margin-bottom: 16px;
+    transition: border-color 0.15s;
+  }
+  .repo-card:hover { border-color: var(--accent); }
+  .rank {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 2.2rem; font-weight: 800; color: var(--accent);
+    line-height: 1; margin-bottom: 6px;
+  }
+  .repo-name {
+    font-size: 1.1rem; font-weight: 700;
+    color: var(--text); text-decoration: none;
+  }
+  .repo-name:hover { color: var(--accent); }
+  .repo-meta {
+    display: flex; gap: 14px; margin-top: 6px;
+    font-size: 0.8rem; color: var(--muted); align-items: center; flex-wrap: wrap;
+  }
+  .lang { display: flex; align-items: center; gap: 4px; }
+  .lang-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+  .stars { color: #f1c40f; }
+  .weekly { color: #2ecc71; font-weight: 600; }
+  .repo-desc { margin: 10px 0 0; font-size: 0.88rem; color: var(--muted); line-height: 1.5; }
+  .summary-block { margin-top: 14px; }
+  .summary-block details {}
+  .summary-block summary {
+    cursor: pointer; font-weight: 600; font-size: 0.9rem;
+    list-style: none; padding: 8px 0; display: flex; align-items: flex-start; gap: 6px;
+  }
+  .summary-block summary::-webkit-details-marker { display: none; }
+  .summary-block summary::before { content: "▶"; color: var(--accent); font-size: 0.65rem; margin-top: 3px; flex-shrink: 0; }
+  .summary-block details[open] summary::before { content: "▼"; }
+  .summary-block ul { margin: 8px 0 8px 20px; font-size: 0.87rem; line-height: 1.75; }
+  .summary-block ul li { margin-bottom: 4px; }
+  .summary-block p { font-size: 0.87rem; line-height: 1.7; margin-top: 8px; color: var(--muted); }
+  .summary-block a { color: var(--accent); text-decoration: none; }
+  .summary-block a:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+<header>
+  <h1>⭐ GitHub <span>Top 10</span></h1>
+  <div class="header-right">
+    <span class="date-badge">12月13日 週間</span>
+    <a href="../index.html" class="back-link">← Archive</a>
+  </div>
+</header>
+<main>
+
+<div class="repo-card">
+  <div class="rank">#1</div>
+  <div class="repo-header">
+    <a href="https://github.com/magnitudedev/magnitude" target="_blank" rel="noopener" class="repo-name">magnitudedev/magnitude</a>
+    <div class="repo-meta">
+      <span class="lang"><span class="lang-dot" style="background:#dea584"></span>Rust</span>
+      <span class="stars">⭐ 18,609</span>
+      <span class="weekly">📈 8,325 stars this week</span>
+    </div>
+  </div>
+  <p class="repo-desc">Open source inference engine that spreads models across your GPU, RAM, and SSD so they run on everyday Macs and PCs. Works on Apple Silicon, NVIDIA, AMD, Intel, or just a CPU.</p>
+  <div class="summary-block"><details>
+  <summary><strong>#1 magnitudedev/magnitude — GPU/RAM/SSD分散で巨大LLMを動かす推論エンジン</strong></summary>
+  <ul>
+    <li>何ができるか：GPU、RAM、SSDへモデル重みを階層分散し、一般的なMacやPCで大規模LLMをローカル実行。</li>
+    <li>なぜ注目：Rust製でメモリ階層を徹底活用し、Apple Siliconや各種GPU、CPU単体でも高速なオフロード推論を実現。</li>
+    <li>活用ポイント：高価なGPUクラウドを借りずに、手元のローカルマシンで70B超のモデルを検証・開発に活用可能。</li>
+  </ul>
+  <p>【詳細】一般的なPCではVRAM不足で動かない巨大LLMを、SSDとメインメモリ、GPUへ賢く分散配置して推論を可能にする画期的なRust製エンジンです。量子化や段階的キャッシングを駆使し、Apple Siliconや各種GPU、さらにはCPU単体でも実用的な速度を実現。手元のマシンリソースを限界まで引き出せます。</p>
+  <p><a href="https://github.com/magnitudedev/magnitude">⭐ GitHubで見る（総スター: 18,609 / 今週: 8,325 stars this week）</a></p>
+</details></div>
+</div>
+<div class="repo-card">
+  <div class="rank">#2</div>
+  <div class="repo-header">
+    <a href="https://github.com/jesdga95/basalt" target="_blank" rel="noopener" class="repo-name">jesdga95/basalt</a>
+    <div class="repo-meta">
+      <span class="lang"><span class="lang-dot" style="background:#f34b7d"></span>C++</span>
+      <span class="stars">⭐ 6,555</span>
+      <span class="weekly">📈 3,362 stars this week</span>
+    </div>
+  </div>
+  <p class="repo-desc">Local inference engine optimized for NVIDIA Blackwell</p>
+  <div class="summary-block"><details>
+  <summary><strong>#2 jesdga95/basalt — 最新NVIDIA Blackwell特化の超高速推論エンジン</strong></summary>
+  <ul>
+    <li>何ができるか：NVIDIAの新世代Blackwellアーキテクチャに特化し、ローカル環境で極限の推論速度を引き出す。</li>
+    <li>なぜ注目：C++実装によりBlackwellの最新Tensorコアやメモリ帯域幅を限界まで活かす低レイヤ最適化。</li>
+    <li>活用ポイント：最新GPUサーバーを導入した企業で、社内LLMサービスのレイテンシ半減やインフラコスト削減に直結。</li>
+  </ul>
+  <p>【詳細】次世代GPU「NVIDIA Blackwell」のハードウェア性能を限界まで引き出すためにC++でゼロから設計された推論エンジンです。最新のアーキテクチャに特化することで、オーバーヘッドを極限まで削ぎ落とし、圧倒的なスループットと超低レイテンシを実現。最先端のAI基盤運用において強力な選択肢となります。</p>
+  <p><a href="https://github.com/jesdga95/basalt">⭐ GitHubで見る（総スター: 6,555 / 今週: 3,362 stars this week）</a></p>
+</details></div>
+</div>
+<div class="repo-card">
+  <div class="rank">#3</div>
+  <div class="repo-header">
+    <a href="https://github.com/BitterSecurity/Decepticon" target="_blank" rel="noopener" class="repo-name">BitterSecurity/Decepticon</a>
+    <div class="repo-meta">
+      <span class="lang"><span class="lang-dot" style="background:#3572A5"></span>Python</span>
+      <span class="stars">⭐ 11,342</span>
+      <span class="weekly">📈 3,784 stars this week</span>
+    </div>
+  </div>
+  <p class="repo-desc">Autonomous Hacking Agent for Red Team</p>
+  <div class="summary-block"><details>
+  <summary><strong>#3 BitterSecurity/Decepticon — レッドチーム向け自律型セキュリティ侵入テストエージェント</strong></summary>
+  <ul>
+    <li>何ができるか：脆弱性スキャンからペネトレーションテストのシナリオ実行までをAIエージェントが自律遂行。</li>
+    <li>なぜ注目：単なるスクリプトではなく、推論しながら動的に標的環境へ攻撃経路を探索・実証する自律性。</li>
+    <li>活用ポイント：セキュリティ診断の内製化や、CI/CDパイプラインに組み込んだリリース前自動ペネトレーションテスト。</li>
+  </ul>
+  <p>【詳細】自律的に標的ネットワークの探索から脆弱性特定、攻撃経路の検証までを行うレッドチーム向けセキュリティ検証エージェントです。単一の静的テストツールとは異なり、状況に応じて動的に侵入シナリオを適応させるため、DevOpsパイプラインへの統合により本番リリース前の防御力検証を高度に自動化できます。</p>
+  <p><a href="https://github.com/BitterSecurity/Decepticon">⭐ GitHubで見る（総スター: 11,342 / 今週: 3,784 stars this week）</a></p>
+</details></div>
+</div>
+<div class="repo-card">
+  <div class="rank">#4</div>
+  <div class="repo-header">
+    <a href="https://github.com/langbot-app/LangBot" target="_blank" rel="noopener" class="repo-name">langbot-app/LangBot</a>
+    <div class="repo-meta">
+      <span class="lang"><span class="lang-dot" style="background:#3572A5"></span>Python</span>
+      <span class="stars">⭐ 24,205</span>
+      <span class="weekly">📈 4,248 stars this week</span>
+    </div>
+  </div>
+  <p class="repo-desc">AI agents that work in your chats - 让 AI 在对话里干活 / Workflow、Agent、知识库编排、插件系统 / Bots for Discord / Slack / LINE / Telegram / WeChat(企业微信, 企微智能机器人, 公众号) / 飞书 / 钉钉 / QQ / WhatsApp / Matrix e.g. Integrated with ChatGPT(GPT), DeepSeek, Dify, n8n, Langflow, Coze, Claude, Gemini, GLM, Ollama, SiliconFlow, Kimi, openclaw / hermes agent, Multica</p>
+  <div class="summary-block"><details>
+  <summary><strong>#4 langbot-app/LangBot — 各種チャットツールを統合するAIエージェント実行基盤</strong></summary>
+  <ul>
+    <li>何ができるか：SlackやDiscord、LINE等のチャットツールとDeepSeek/Claude等のLLMやDifyを連携。</li>
+    <li>なぜ注目：国内外の主要チャットツールおよび多様なワークフロー基盤（n8n, Dify等）を標準サポート。</li>
+    <li>活用ポイント：社内問い合わせ対応や業務自動化Botをノンコード・ローコードで素早く構築し業務効率化。</li>
+  </ul>
+  <p>【詳細】SlackやDiscord、LINEといった日常的に利用するチャットプラットフォーム上に、高度なAIエージェントを即座に配備できる統合基盤です。DeepSeekやClaudeなどのモデルに加え、Difyやn8nなどの外部ワークフローツールとの柔軟な連携が可能で、社内業務の自動化Botをスピーディに構築できます。</p>
+  <p><a href="https://github.com/langbot-app/LangBot">⭐ GitHubで見る（総スター: 24,205 / 今週: 4,248 stars this week）</a></p>
+</details></div>
+</div>
+<div class="repo-card">
+  <div class="rank">#5</div>
+  <div class="repo-header">
+    <a href="https://github.com/thesysdev/openui" target="_blank" rel="noopener" class="repo-name">thesysdev/openui</a>
+    <div class="repo-meta">
+      <span class="lang"><span class="lang-dot" style="background:#2b7489"></span>TypeScript</span>
+      <span class="stars">⭐ 23,244</span>
+      <span class="weekly">📈 5,302 stars this week</span>
+    </div>
+  </div>
+  <p class="repo-desc">The Open Standard for Generative UI</p>
+  <div class="summary-block"><details>
+  <summary><strong>#5 thesysdev/openui — 生成AI向け動的UIコンポーネントのオープン標準規格</strong></summary>
+  <ul>
+    <li>何ができるか：LLMの出力に応じてリアルタイムでインタラクティブなUIコンポーネントを安全に動的生成。</li>
+    <li>なぜ注目：テキストチャットの枠を超え、生成AIネイティブなリッチUI表現を統一仕様で標準化。</li>
+    <li>活用ポイント：チャットUIにフォームやグラフを即座に表示する次世代AIプロダクトやSaaSの開発を加速。</li>
+  </ul>
+  <p>【詳細】生成AIアプリケーションにおけるリッチで対話的なUIコンポーネントを動的にレンダリングするためのオープン標準規格です。従来のテキスト返答にとどまらず、モデルの推論結果に応じたフォームやグラフ、操作ボタンなどを安全かつ統一的にUIへ反映できるため、次世代のAI駆動型SaaS開発を強力に後押しします。</p>
+  <p><a href="https://github.com/thesysdev/openui">⭐ GitHubで見る（総スター: 23,244 / 今週: 5,302 stars this week）</a></p>
+</details></div>
+</div>
+<div class="repo-card">
+  <div class="rank">#6</div>
+  <div class="repo-header">
+    <a href="https://github.com/Niko1221/Strata" target="_blank" rel="noopener" class="repo-name">Niko1221/Strata</a>
+    <div class="repo-meta">
+      <span class="lang"><span class="lang-dot" style="background:#f34b7d"></span>C++</span>
+      <span class="stars">⭐ 61,947</span>
+      <span class="weekly">📈 9,798 stars this week</span>
+    </div>
+  </div>
+  <p class="repo-desc">Big AI models on any consumer hardware: one-click install for Windows / Linux / Mac. Strata inference engine supports all Intel, AMD, Nvidia and Apple hardware.</p>
+  <div class="summary-block"><details>
+  <summary><strong>#6 Niko1221/Strata — ワンクリックで家庭用PCに巨大AIを動かす推論エンジン</strong></summary>
+  <ul>
+    <li>何ができるか：Win/Mac/Linux問わず、ワンクリック導入で家庭用PC上にて大規模モデルを即座に実行。</li>
+    <li>なぜ注目：Intel/AMD/Nvidia/Appleハード全般を横断サポートし、環境構築の障壁を徹底的に排除した手軽さ。</li>
+    <li>活用ポイント：非エンジニアやクライアント環境へのローカルAI導入、開発環境の迅速な立ち上げに最適。</li>
+  </ul>
+  <p>【詳細】ハードウェアの違いを意識させず、あらゆる消費者向けPCで大規模AIモデルを即座に動かせるクロスプラットフォーム推論エンジンです。Intel、AMD、NVIDIA、Apple Siliconを完全網羅し、ワンクリックで環境構築が完了するため、初学者の検証から現場でのエッジAI導入まで幅広く活躍します。</p>
+  <p><a href="https://github.com/Niko1221/Strata">⭐ GitHubで見る（総スター: 61,947 / 今週: 9,798 stars this week）</a></p>
+</details></div>
+</div>
+<div class="repo-card">
+  <div class="rank">#7</div>
+  <div class="repo-header">
+    <a href="https://github.com/andrewyng/openworker" target="_blank" rel="noopener" class="repo-name">andrewyng/openworker</a>
+    <div class="repo-meta">
+      <span class="lang"><span class="lang-dot" style="background:#3572A5"></span>Python</span>
+      <span class="stars">⭐ 23,390</span>
+      <span class="weekly">📈 2,656 stars this week</span>
+    </div>
+  </div>
+  
+  <div class="summary-block"><details>
+  <summary><strong>#7 andrewyng/openworker — Andrew Ng氏発のタスク自律実行オープンワーカー基盤</strong></summary>
+  <ul>
+    <li>何ができるか：指定したタスクを自律的に分解・推論・ツール実行して完了させるAIワーカーフレームワーク。</li>
+    <li>なぜ注目：AI権威Andrew Ng氏率いるチームが提唱する、実践的で堅牢なエージェントワークフロー設計。</li>
+    <li>活用ポイント：日常のデータ収集やレポート作成など、定常タスクの自動化スクリプトをエージェント化して運用。</li>
+  </ul>
+  <p>【詳細】AIの世界的権威Andrew Ng氏が率いるチームによって公開された、自律型タスク自動化ワーカーの基盤フレームワークです。実用性を重視したエージェント設計を採用しており、複雑な多段階タスクの分解からツール呼び出し、自己検証までを堅牢に実行可能。日々の定型業務やリサーチの自動化基盤として注目されます。</p>
+  <p><a href="https://github.com/andrewyng/openworker">⭐ GitHubで見る（総スター: 23,390 / 今週: 2,656 stars this week）</a></p>
+</details></div>
+</div>
+<div class="repo-card">
+  <div class="rank">#8</div>
+  <div class="repo-header">
+    <a href="https://github.com/Infisical/infisical" target="_blank" rel="noopener" class="repo-name">Infisical/infisical</a>
+    <div class="repo-meta">
+      <span class="lang"><span class="lang-dot" style="background:#2b7489"></span>TypeScript</span>
+      <span class="stars">⭐ 33,942</span>
+      <span class="weekly">📈 2,254 stars this week</span>
+    </div>
+  </div>
+  <p class="repo-desc">Infisical is the open-source platform for securing secrets, certificates, access, and AI Agents.</p>
+  <div class="summary-block"><details>
+  <summary><strong>#8 Infisical/infisical — シークレット・証明書・AIエージェント鍵の統合管理基盤</strong></summary>
+  <ul>
+    <li>何ができるか：APIキー、環境変数、SSL証明書、AIエージェントの権限・アクセスキーを一元管理。</li>
+    <li>なぜ注目：HashiCorp Vaultの有力な代替として、特にAIエージェントやクラウドネイティブ開発に最適化。</li>
+    <li>活用ポイント：個人開発からチーム開発まで、ハードコード撲滅と安全なシークレット配布パイプラインの構築。</li>
+  </ul>
+  <p>【詳細】開発環境から本番環境まで、APIキーや証明書、そしてAIエージェントのアクセス権限をセキュアに一元管理できるオープンソースの管理プラットフォームです。直感的なUIと強力なCLIを備え、シークレットの流出リスクを防止。HashiCorp Vaultの軽量で現代的な代替として急速に支持を集めています。</p>
+  <p><a href="https://github.com/Infisical/infisical">⭐ GitHubで見る（総スター: 33,942 / 今週: 2,254 stars this week）</a></p>
+</details></div>
+</div>
+<div class="repo-card">
+  <div class="rank">#9</div>
+  <div class="repo-header">
+    <a href="https://github.com/stablyai/orca" target="_blank" rel="noopener" class="repo-name">stablyai/orca</a>
+    <div class="repo-meta">
+      <span class="lang"><span class="lang-dot" style="background:#2b7489"></span>TypeScript</span>
+      <span class="stars">⭐ 178,473</span>
+      <span class="weekly">📈 19,818 stars this week</span>
+    </div>
+  </div>
+  <p class="repo-desc">Orca lets you run a fleet of bots with your own subscription (e.g. Claude Code, Grok, Agy, Codex). Available on desktop, mobile and remote runtime.</p>
+  <div class="summary-block"><details>
+  <summary><strong>#9 stablyai/orca — 既存課金枠で複数のAIコーディングBotを群制御</strong></summary>
+  <ul>
+    <li>何ができるか：Claude Code等の既存サブスクを活用し、複数AIエージェントを束ねて並列稼働・タスク分散。</li>
+    <li>なぜ注目：デスクトップ・モバイル・リモートランタイムを問わず、自分用ボット艦隊を低コストに一元制御。</li>
+    <li>活用ポイント：複数タスクの並行処理やバックグラウンドでの自律コーディングにより、個人開発・副業を劇的加速。</li>
+  </ul>
+  <p>【詳細】Claude Codeなどの既存サブスクリプションをそのまま活用し、複数のコーディングエージェントを同時並行で群制御できるオーケストレーション基盤です。デスクトップやモバイル、リモート環境に対応し、大量のタスクを並列処理させることで、個人開発や副業における開発スピードを飛躍的に引き上げます。</p>
+  <p><a href="https://github.com/stablyai/orca">⭐ GitHubで見る（総スター: 178,473 / 今週: 19,818 stars this week）</a></p>
+</details></div>
+</div>
+<div class="repo-card">
+  <div class="rank">#10</div>
+  <div class="repo-header">
+    <a href="https://github.com/mksglu/context-mode" target="_blank" rel="noopener" class="repo-name">mksglu/context-mode</a>
+    <div class="repo-meta">
+      <span class="lang"><span class="lang-dot" style="background:#f1e05a"></span>JavaScript</span>
+      <span class="stars">⭐ 38,260</span>
+      <span class="weekly">📈 2,655 stars this week</span>
+    </div>
+  </div>
+  <p class="repo-desc">Free, local plugin that keeps tool output out of your coding agent's context window. Sandbox and SQLite FTS5 search, 99% fewer bytes in context. Works with Claude Code, Codex, Pi, OMP, OpenCode, Gemini CLI, Copilot CLI and 4 more agents. Zero telemetry.</p>
+  <div class="summary-block"><details>
+  <summary><strong>#10 mksglu/context-mode — コンテキスト消費を99%削減するCLIエージェント用プラグイン</strong></summary>
+  <ul>
+    <li>何ができるか：コーディングエージェントのツール出力をSQLite FTS5検索とサンドボックスで管理し文脈圧迫を防止。</li>
+    <li>なぜ注目：コンテキストウィンドウへの不要なバイト数を最大99%カットし、APIコスト削減と長時間の会話維持を実現。</li>
+    <li>活用ポイント：Claude CodeやCopilot CLI等のトークン消費を抑え、巨大リポジトリの解析・リファクタリングを効率化。</li>
+  </ul>
+  <p>【詳細】CLIコーディングエージェントの実行ログやツール出力がコンテキストを埋め尽くす問題を防ぐプラグインです。出力をSQLite FTS5でインデックス化し、必要な情報のみをエージェントに渡すことでコンテキスト消費を最大99%削減。トークン費用を大幅に抑えつつ、長大なセッションでのコード生成を維持できます。</p>
+  <p><a href="https://github.com/mksglu/context-mode">⭐ GitHubで見る（総スター: 38,260 / 今週: 2,655 stars this week）</a></p>
+</details></div>
+</div>
+</main>
+</body>
+</html>
