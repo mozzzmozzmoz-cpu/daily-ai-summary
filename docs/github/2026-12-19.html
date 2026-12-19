@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GitHub Top 10 — 12月19日</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=DM+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0a; --surface: #141414; --border: #2a2a2a;
+    --text: #e8e8e8; --muted: #888; --accent: #ff4444;
+  }
+  @media (prefers-color-scheme: light) {
+    :root { --bg: #f5f5f5; --surface: #fff; --border: #e0e0e0; --text: #111; --muted: #666; }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font-family: 'DM Sans', system-ui, sans-serif; }
+  header {
+    border-bottom: 3px solid var(--accent); padding: 16px 24px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  header h1 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.7rem; font-weight: 800; letter-spacing: -0.02em;
+  }
+  header h1 span { color: var(--accent); }
+  .header-right { display: flex; align-items: center; gap: 12px; }
+  .date-badge {
+    font-size: 0.75rem; color: var(--muted);
+    padding: 4px 10px; border: 1px solid var(--border); border-radius: 4px;
+  }
+  .back-link { color: var(--muted); font-size: 0.85rem; text-decoration: none; }
+  .back-link:hover { color: var(--text); }
+  main { max-width: 800px; margin: 0 auto; padding: 24px; }
+  .repo-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 10px; padding: 20px; margin-bottom: 16px;
+    transition: border-color 0.15s;
+  }
+  .repo-card:hover { border-color: var(--accent); }
+  .rank {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 2.2rem; font-weight: 800; color: var(--accent);
+    line-height: 1; margin-bottom: 6px;
+  }
+  .repo-name {
+    font-size: 1.1rem; font-weight: 700;
+    color: var(--text); text-decoration: none;
+  }
+  .repo-name:hover { color: var(--accent); }
+  .repo-meta {
+    display: flex; gap: 14px; margin-top: 6px;
+    font-size: 0.8rem; color: var(--muted); align-items: center; flex-wrap: wrap;
+  }
+  .lang { display: flex; align-items: center; gap: 4px; }
+  .lang-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+  .stars { color: #f1c40f; }
+  .weekly { color: #2ecc71; font-weight: 600; }
+  .repo-desc { margin: 10px 0 0; font-size: 0.88rem; color: var(--muted); line-height: 1.5; }
+  .summary-block { margin-top: 14px; }
+  .summary-block details {}
+  .summary-block summary {
+    cursor: pointer; font-weight: 600; font-size: 0.9rem;
+    list-style: none; padding: 8px 0; display: flex; align-items: flex-start; gap: 6px;
+  }
+  .summary-block summary::-webkit-details-marker { display: none; }
+  .summary-block summary::before { content: "▶"; color: var(--accent); font-size: 0.65rem; margin-top: 3px; flex-shrink: 0; }
+  .summary-block details[open] summary::before { content: "▼"; }
+  .summary-block ul { margin: 8px 0 8px 20px; font-size: 0.87rem; line-height: 1.75; }
+  .summary-block ul li { margin-bottom: 4px; }
+  .summary-block p { font-size: 0.87rem; line-height: 1.7; margin-top: 8px; color: var(--muted); }
+  .summary-block a { color: var(--accent); text-decoration: none; }
+  .summary-block a:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+<header>
+  <h1>⭐ GitHub <span>Top 10</span></h1>
+  <div class="header-right">
+    <span class="date-badge">12月19日 週間</span>
+    <a href="../index.html" class="back-link">← Archive</a>
+  </div>
+</header>
+<main>
+
+<div class="repo-card">
+  <div class="rank">#1</div>
+  <div class="repo-header">
+    <a href="https://github.com/BitterSecurity/Decepticon" target="_blank" rel="noopener" class="repo-name">BitterSecurity/Decepticon</a>
+    <div class="repo-meta">
+      <span class="lang"><span class="lang-dot" style="background:#3572A5"></span>Python</span>
+      <span class="stars">⭐ 19,990</span>
+      <span class="weekly">📈 8,898 stars this week</span>
+    </div>
+  </div>
+  <p class="repo-desc">Autonomous Hacking Agent for Red Team</p>
+  <div class="summary-block"><details>
+  <summary><strong>#1 BitterSecurity/Decepticon — 自律型レッドチーム向け侵入テストAIエージェント</strong>
+  <ul>
+    <li>何ができるか：ペネトレーションテストやセキュリティ診断を自動化する自律型AIエージェント。</li>
+    <li>なぜ注目：プロンプト注入や攻撃チェーン構築を自律判断し、脆弱性探索を自動遂行する点。</li>
+    <li>活用ポイント：社内システムのセキュリティ診断自動化や、脆弱性評価プロセスの効率化に最適。</li>
+  </ul>
+  <p>【詳細】攻撃者の思考を模倣してセキュリティ検証を行うレッドチーム特化のAIエージェントです。標的環境の偵察から脆弱性の特定、攻撃シナリオの実行までを自律的に進めるため、高度なセキュリティ検証を低コストで回すCI/CDパイプライン構築やセキュリティ監査の省力化に貢献します。</p>
+  <p><a href="https://github.com/BitterSecurity/Decepticon">⭐ GitHubで見る（総スター: 19,990 / 今週: 8,898）</a></p>
+</details></div>
+</div>
+<div class="repo-card">
+  <div class="rank">#2</div>
+  <div class="repo-header">
+    <a href="https://github.com/twobirdsfly/Hentai-Park" target="_blank" rel="noopener" class="repo-name">twobirdsfly/Hentai-Park</a>
+    <div class="repo-meta">
+      <span class="lang"><span class="lang-dot" style="background:#2b7489"></span>TypeScript</span>
+      <span class="stars">⭐ 19,885</span>
+      <span class="weekly">📈 12,361 stars this week</span>
+    </div>
+  </div>
+  <p class="repo-desc">跨平台成人内容聚合客户端：图集、视频、音声、小说与游戏资源，支持聚合搜索、排行榜、阅读播放、订阅追更、离线下载与隐私保护 | Cross-platform adult content client for images, videos, asmr, novels and game resources; unified search, rankings, reading, playback, subscriptions, offline downloads and privacy controls</p>
+  <div class="summary-block"><details>
+  <summary><strong>#2 twobirdsfly/Hentai-Park — 各種メディアを横断管理する統合コンテンツクライアント</strong>
+  <ul>
+    <li>何ができるか：動画、画像、音声、小説などのコンテンツを統合検索・閲覧・一括管理。</li>
+    <li>なぜ注目：TypeScriptによるクロスプラットフォーム設計とオフラインダウンロード機能。</li>
+    <li>活用ポイント：複数ソースのスクレイピングやメディアキャッシュ機構の実装参考になる。</li>
+  </ul>
+  <p>【詳細】複数ソースからのメディア取得・オフライン保存・プライバシー保護に特化した統合型クライアントです。堅牢なローカルキャッシュ管理やUI/UX設計、プラットフォームを問わないバイナリ配信のアーキテクチャは、大規模なメディア管理アプリを構築する際の参考技術として役立ちます。</p>
+  <p><a href="https://github.com/twobirdsfly/Hentai-Park">⭐ GitHubで見る（総スター: 19,885 / 今週: 12,361）</a></p>
+</details></div>
+</div>
+<div class="repo-card">
+  <div class="rank">#3</div>
+  <div class="repo-header">
+    <a href="https://github.com/mksglu/context-mode" target="_blank" rel="noopener" class="repo-name">mksglu/context-mode</a>
+    <div class="repo-meta">
+      <span class="lang"><span class="lang-dot" style="background:#f1e05a"></span>JavaScript</span>
+      <span class="stars">⭐ 42,516</span>
+      <span class="weekly">📈 6,346 stars this week</span>
+    </div>
+  </div>
+  <p class="repo-desc">Free, local plugin that keeps tool output out of your coding agent's context window. Sandbox and SQLite FTS5 search, 99% fewer bytes in context. Works with Claude Code, Codex, Pi, OMP, OpenCode, Gemini CLI, Copilot CLI and 4 more agents. Zero telemetry.</p>
+  <div class="summary-block"><details>
+  <summary><strong>#3 mksglu/context-mode — コーディングAIの文脈消費を激減させる軽量プラグイン</strong>
+  <ul>
+    <li>何ができるか：ツール出力結果をコンテキストから逃がし、LLMのトークン消費を最大99%削減。</li>
+    <li>なぜ注目：SQLite FTS5全文検索とサンドボックスを組み合わせ、完全ローカルで動作する設計。</li>
+    <li>活用ポイント：Claude Codeや各種CLIエージェントのAPIコスト削減と長文セッション維持に有用。</li>
+  </ul>
+  <p>【詳細】コーディングエージェントの最大のボトルネックである「コマンド出力によるトークン圧迫」を解消する画期的プラグインです。出力をローカルDBに隔離して検索可能にし、最小限の情報のみをモデルに渡すことで、コスト削減とコンテキスト溢れ防止を両立させています。</p>
+  <p><a href="https://github.com/mksglu/context-mode">⭐ GitHubで見る（総スター: 42,516 / 今週: 6,346）</a></p>
+</details></div>
+</div>
+<div class="repo-card">
+  <div class="rank">#4</div>
+  <div class="repo-header">
+    <a href="https://github.com/openai/plugins" target="_blank" rel="noopener" class="repo-name">openai/plugins</a>
+    <div class="repo-meta">
+      <span class="lang"><span class="lang-dot" style="background:#f1e05a"></span>JavaScript</span>
+      <span class="stars">⭐ 12,003</span>
+      <span class="weekly">📈 3,250 stars this week</span>
+    </div>
+  </div>
+  <p class="repo-desc">OpenAI Plugins</p>
+  <div class="summary-block"><details>
+  <summary><strong>#4 openai/plugins — OpenAI製プラグイン仕様とエコシステムの公式リポ</strong>
+  <ul>
+    <li>何ができるか：OpenAIエコシステムにおけるプラグイン定義やツール連携インターフェースの提供。</li>
+    <li>なぜ注目：外部APIと大規模言語モデルを標準規約で結ぶリファレンス実装の再注目。</li>
+    <li>活用ポイント：自社WebサービスをLLMやChatGPT連携機能へ対応させる際の標準仕様理解。</li>
+  </ul>
+  <p>【詳細】OpenAIが提供するプラグイン機能の公式ドキュメントおよび実装リポジトリです。LLMから外部APIを呼び出す標準的プロトコルの基本構造が学べ、自社サービスをAIエージェントの拡張機能として組み込むためのAPI設計やマニフェスト定義の仕様確認に必須です。</p>
+  <p><a href="https://github.com/openai/plugins">⭐ GitHubで見る（総スター: 12,003 / 今週: 3,250）</a></p>
+</details></div>
+</div>
+<div class="repo-card">
+  <div class="rank">#5</div>
+  <div class="repo-header">
+    <a href="https://github.com/langbot-app/LangBot" target="_blank" rel="noopener" class="repo-name">langbot-app/LangBot</a>
+    <div class="repo-meta">
+      <span class="lang"><span class="lang-dot" style="background:#3572A5"></span>Python</span>
+      <span class="stars">⭐ 25,837</span>
+      <span class="weekly">📈 3,197 stars this week</span>
+    </div>
+  </div>
+  <p class="repo-desc">AI agents that work in your chats - 让 AI 在对话里干活 / Workflow、Agent、Knowledge、Plugins / Bots for Discord / Slack / LINE / Telegram / WeChat(企业微信, 企微智能机器人, 公众号) / 飞书 / 钉钉 / QQ / WhatsApp / Matrix e.g. Integrated with ChatGPT(GPT Astra), DeepSeek, Dify, n8n, Langflow, Coze, Claude, Gemini, GLM, Ollama, SiliconFlow, Kimi, openclaw / hermes agent, Multica</p>
+  <div class="summary-block"><details>
+  <summary><strong>#5 langbot-app/LangBot — 多様なチャットツールとLLMを繋ぐ万能AIボット基盤</strong>
+  <ul>
+    <li>何ができるか：Slack、LINE、Discord、Teams等のチャットツールとDifyやDeepSeek等を接続。</li>
+    <li>なぜ注目：多種多様なLLM、ナレッジベース、チャットプロトコルを一元管理できる柔軟性。</li>
+    <li>活用ポイント：社内問い合わせ対応や自社サービスのチャットボットをノーコード感覚で迅速開発。</li>
+  </ul>
+  <p>【詳細】主要チャットアプリと最新AIモデル・ワークフロー（Dify、n8n等）をシームレスに結合するPython製エージェントハブです。複雑な認証やメッセージハンドリングを肩代わりするため、自社ナレッジを活用した高機能アシスタントを短時間で社内外へ配備できます。</p>
+  <p><a href="https://github.com/langbot-app/LangBot">⭐ GitHubで見る（総スター: 25,837 / 今週: 3,197）</a></p>
+</details></div>
+</div>
+<div class="repo-card">
+  <div class="rank">#6</div>
+  <div class="repo-header">
+    <a href="https://github.com/Ray-lea/Argus" target="_blank" rel="noopener" class="repo-name">Ray-lea/Argus</a>
+    <div class="repo-meta">
+      <span class="lang"><span class="lang-dot" style="background:#dea584"></span>Rust</span>
+      <span class="stars">⭐ 26,120</span>
+      <span class="weekly">📈 11,510 stars this week</span>
+    </div>
+  </div>
+  <p class="repo-desc">现代 Windows 任务管理器 · A modern task manager for Windows, built with Rust and GPUI Kit.</p>
+  <div class="summary-block"><details>
+  <summary><strong>#6 Ray-lea/Argus — RustとGPUIで作られたモダンなWindowsタスク管理</strong>
+  <ul>
+    <li>何ができるか：Windows向けのプロセス監視・ハードウェアリソース確認を美しく高速に実行。</li>
+    <li>なぜ注目：Zedエディタ由来の高性能GPU描画キット「GPUI」をRustで採用した軽快さ。</li>
+    <li>活用ポイント：RustによるWindows低レイヤーAPI操作や最新デスクトップUI開発の技術検証。</li>
+  </ul>
+  <p>【詳細】標準タスクマネージャーを刷新するモダンなWindows向けシステムモニターです。GPUアクセラレーションを活用した滑らかなグラフ描画と、Rustならではの省メモリ・高速性が強みで、次世代のネイティブデスクトップアプリ実装の見本として高い評価を得ています。</p>
+  <p><a href="https://github.com/Ray-lea/Argus">⭐ GitHubで見る（総スター: 26,120 / 今週: 11,510）</a></p>
+</details></div>
+</div>
+<div class="repo-card">
+  <div class="rank">#7</div>
+  <div class="repo-header">
+    <a href="https://github.com/zed-industries/gpui" target="_blank" rel="noopener" class="repo-name">zed-industries/gpui</a>
+    <div class="repo-meta">
+      <span class="lang"><span class="lang-dot" style="background:#dea584"></span>Rust</span>
+      <span class="stars">⭐ 7,766</span>
+      <span class="weekly">📈 2,593 stars this week</span>
+    </div>
+  </div>
+  <p class="repo-desc">A GPU-accelerated, open-source UI framework for Rust that combines immediate and retained modes. 🚀</p>
+  <div class="summary-block"><details>
+  <summary><strong>#7 zed-industries/gpui — GPU加速で超高速描画を実現するRust製UI基盤</strong>
+  <ul>
+    <li>何ができるか：Rustで60fps超の滑らかなネイティブデスクトップUIを構築できるフレームワーク。</li>
+    <li>なぜ注目：即時モードと保持モードの利点を融合し、超高速エディタZedの描画エンジンをOSS化。</li>
+    <li>活用ポイント：Electron代替として軽量かつ爆速なデスクトップツールの受託・自作開発に応用。</li>
+  </ul>
+  <p>【詳細】次世代エディタZedを支えるGPU駆動のUIツールキットです。従来のGUIフレームワークのオーバーヘッドを極限まで削ぎ落とし、ハードウェアの性能をフル活用した圧倒的レスポンスを提供します。高パフォーマンスを要求されるデスクトップ開発の本命です。</p>
+  <p><a href="https://github.com/zed-industries/gpui">⭐ GitHubで見る（総スター: 7,766 / 今週: 2,593）</a></p>
+</details></div>
+</div>
+<div class="repo-card">
+  <div class="rank">#8</div>
+  <div class="repo-header">
+    <a href="https://github.com/shanraisshan/claude-code-best-practice" target="_blank" rel="noopener" class="repo-name">shanraisshan/claude-code-best-practice</a>
+    <div class="repo-meta">
+      <span class="lang"><span class="lang-dot" style="background:#e34c26"></span>HTML</span>
+      <span class="stars">⭐ 73,586</span>
+      <span class="weekly">📈 3,360 stars this week</span>
+    </div>
+  </div>
+  <p class="repo-desc">from vibe coding to agentic engineering - practice makes claude perfect</p>
+  <div class="summary-block"><details>
+  <summary><strong>#8 shanraisshan/claude-code-best-practice — Claude Codeを極める開発者向け実践ベスト集</strong>
+  <ul>
+    <li>何ができるか：Anthropicの公式CLI「Claude Code」を実務で最大活用するための知見集。</li>
+    <li>なぜ注目：直感的な対話指示から自律型エンジニアリングへと昇華させる実践手法を網羅。</li>
+    <li>活用ポイント：日々のコーディング自動化、レビュー精度向上、プロンプト運用の標準化に直結。</li>
+  </ul>
+  <p>【詳細】CLI型AIエージェント「Claude Code」を実戦投入するためのベストプラクティスが体系化されたナレッジリポジトリです。文脈設計、タスク分割、テスト駆動開発との組み合わせなど、実務で生産性を最大化するための具体的な運用ノウハウが凝縮されています。</p>
+  <p><a href="https://github.com/shanraisshan/claude-code-best-practice">⭐ GitHubで見る（総スター: 73,586 / 今週: 3,360）</a></p>
+</details></div>
+</div>
+<div class="repo-card">
+  <div class="rank">#9</div>
+  <div class="repo-header">
+    <a href="https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2" target="_blank" rel="noopener" class="repo-name">PathOfBuildingCommunity/PathOfBuilding-PoE2</a>
+    <div class="repo-meta">
+      <span class="lang"><span class="lang-dot" style="background:#888888"></span>Lua</span>
+      <span class="stars">⭐ 2,335</span>
+      <span class="weekly">📈 293 stars this week</span>
+    </div>
+  </div>
+  
+  <div class="summary-block"><details>
+  <summary><strong>#9 PathOfBuildingCommunity/PathOfBuilding-PoE2 — PoE2専用のキャラ育成・ビルド計算オフラインツール</strong>
+  <ul>
+    <li>何ができるか：新作ハクスラ『Path of Exile 2』のスキルツリー、装備、DPSを詳細シミュレート。</li>
+    <li>なぜ注目：複雑怪奇なゲーム内計算式をLuaで忠実に再現したコミュニティ主導の定番設計。</li>
+    <li>活用ポイント：Luaによる複雑なデータモデリングや計算エンジン構築の設計パターンとして参考。</li>
+  </ul>
+  <p>【詳細】超大作ARPG「Path of Exile 2」のキャラクタービルド設計ツールです。大量のパッシブスキル、装備補正、計算ロジックをオフラインで瞬時にシミュレーションする仕組みは、複雑な数値計算アプリやデータ駆動型ツールの構築モデルとして秀逸です。</p>
+  <p><a href="https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2">⭐ GitHubで見る（総スター: 2,335 / 今週: 293）</a></p>
+</details></div>
+</div>
+<div class="repo-card">
+  <div class="rank">#10</div>
+  <div class="repo-header">
+    <a href="https://github.com/magnitudedev/magnitude" target="_blank" rel="noopener" class="repo-name">magnitudedev/magnitude</a>
+    <div class="repo-meta">
+      <span class="lang"><span class="lang-dot" style="background:#dea584"></span>Rust</span>
+      <span class="stars">⭐ 22,353</span>
+      <span class="weekly">📈 4,978 stars this week</span>
+    </div>
+  </div>
+  <p class="repo-desc">Open source inference engine that spreads models across your GPU, RAM, and SSD so they run on everyday Macs and PCs. Works on Apple Silicon, NVIDIA, AMD, Intel, or just a CPU.</p>
+  <div class="summary-block"><details>
+  <summary><strong>#10 magnitudedev/magnitude — SSDやRAMを併用し巨大会話を日常PCで動かす推論器</strong>
+  <ul>
+    <li>何ができるか：GPU、主記憶RAM、SSDにモデル重みを分散配置して日常PCで巨大LLMを実行。</li>
+    <li>なぜ注目：高価なVRAMが足りなくても、高速NVMe SSDを活用して大型モデルをローカル稼働可能。</li>
+    <li>活用ポイント：クラウド費用をかけず、一般的なMacや自作PCで大型オープンモデルの推論を検証。</li>
+  </ul>
+  <p>【詳細】ハードウェア制約を打破するRust製のオープンソース推論エンジンです。VRAMだけでなくメインメモリやNVMeストレージまで階層的にメモリ空間として扱い、一般消費者向け端末でも70B級のモデルを安価かつ手軽にローカル実行できるようにします。</p>
+  <p><a href="https://github.com/magnitudedev/magnitude">⭐ GitHubで見る（総スター: 22,353 / 今週: 4,978）</a></p>
+</details></div>
+</div>
+</main>
+</body>
+</html>

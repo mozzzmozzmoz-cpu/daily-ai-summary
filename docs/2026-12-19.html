@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Digest — 2026-12-19</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root {
+  --bg:#0c0c0c; --sur:#141414; --rule:#232323;
+  --txt:#f0f0f0; --txt2:#888; --txt3:#444;
+  --lime:#ccff00; --lime2:#1a2200;
+  --c-3dai:#ff4444; --c-image:#bf5af2; --c-biz:#ff9f0a;
+  --c-japan:#0a84ff; --c-llm:#30d158; --c-news:#636366;
+}
+@media(prefers-color-scheme:light){
+  :root:not([data-theme=dark]){
+    --bg:#f0f0ee; --sur:#fff; --rule:#d8d8d5;
+    --txt:#111; --txt2:#666; --txt3:#aaa;
+    --lime:#5c7a00; --lime2:#edf5c0;
+  }
+}
+:root[data-theme=light]{
+  --bg:#f0f0ee; --sur:#fff; --rule:#d8d8d5;
+  --txt:#111; --txt2:#666; --txt3:#aaa;
+  --lime:#5c7a00; --lime2:#edf5c0;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{font-size:15px}
+body{font-family:'DM Sans',system-ui,sans-serif;background:var(--bg);color:var(--txt);min-height:100vh}
+a{color:var(--lime);text-decoration:none}
+a:hover{text-decoration:underline}
+ 
+/* header */
+header{background:var(--bg);border-bottom:1px solid var(--rule);position:sticky;top:0;z-index:100}
+.hdr-top{display:flex;align-items:center;gap:16px;justify-content:space-between;padding:12px 20px;max-width:1200px;margin:0 auto}
+.wordmark{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:1.5rem;letter-spacing:-.01em;text-transform:uppercase;color:var(--txt)}
+.wordmark span{color:var(--lime)}
+.hdr-meta{font-family:'IBM Plex Mono',monospace;font-size:.65rem;color:var(--txt3);letter-spacing:.08em;text-transform:uppercase}
+.theme-btn{background:transparent;border:1px solid var(--rule);color:var(--txt2);border-radius:4px;padding:5px 10px;font-size:.72rem;cursor:pointer}
+.theme-btn:hover{border-color:var(--txt2)}
+.filter-row{border-top:1px solid var(--rule);overflow-x:auto;scrollbar-width:none}
+.filter-row::-webkit-scrollbar{display:none}
+.filter-inner{display:flex;max-width:1200px;margin:0 auto;padding:0 20px}
+.ftab{flex-shrink:0;padding:9px 14px;font-size:.75rem;font-weight:500;color:var(--txt2);border-bottom:2px solid transparent;cursor:pointer;transition:color .15s,border-color .15s;white-space:nowrap;user-select:none}
+.ftab:hover{color:var(--txt)}
+.ftab.active{color:var(--txt);border-bottom-color:var(--lime)}
+ 
+/* page */
+.page{max-width:1200px;margin:0 auto;padding:0 20px 60px}
+.dateline{padding:28px 0 20px;display:flex;align-items:baseline;gap:16px;border-bottom:1px solid var(--rule)}
+.dl-main{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:2.6rem;text-transform:uppercase;letter-spacing:-.01em;line-height:1;color:var(--txt)}
+.dl-sub{font-family:'IBM Plex Mono',monospace;font-size:.68rem;color:var(--txt3);letter-spacing:.1em;text-transform:uppercase}
+.back-lnk{margin-left:auto;font-size:.78rem;color:var(--txt2);display:flex;align-items:center;gap:5px;flex-shrink:0}
+.back-lnk:hover{color:var(--lime);text-decoration:none}
+ 
+/* grid */
+.news-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--rule);margin-top:1px}
+.card{background:var(--bg);transition:background .15s}
+.card:hover{background:var(--sur)}
+.card.filtered{display:none}
+ 
+/* magazine sizing */
+.card[data-size=large]{grid-column:span 2;grid-row:span 2}
+.card[data-size=large] .card-img{aspect-ratio:4/3}
+.card[data-size=wide]{grid-column:span 2}
+.card[data-size=wide] .card-img{aspect-ratio:21/9}
+.card[data-size=small] .card-img{aspect-ratio:16/9}
+ 
+/* details / summary */
+details{height:100%;display:flex;flex-direction:column}
+details summary{list-style:none;cursor:pointer;height:100%;display:flex;flex-direction:column}
+details summary::-webkit-details-marker{display:none}
+ 
+/* card image */
+.card-img{width:100%;overflow:hidden;flex-shrink:0;position:relative}
+.card-real-img{width:100%;height:100%;object-fit:cover;display:block;position:absolute;inset:0}
+ 
+/* category gradients (fallback when no real image) */
+.card[data-cat=3dai]  .card-img{background:radial-gradient(ellipse 80% 80% at 30% 40%,#3d0a0a 0%,#0c0c0c 60%),radial-gradient(ellipse 50% 60% at 72% 65%,#6b1212 0%,transparent 50%)}
+.card[data-cat=image] .card-img{background:radial-gradient(ellipse 90% 70% at 20% 30%,#2d0d4f 0%,#0c0c0c 55%),radial-gradient(ellipse 50% 80% at 78% 60%,#4a1272 0%,transparent 50%)}
+.card[data-cat=biz]   .card-img{background:radial-gradient(ellipse 80% 80% at 40% 40%,#3d2200 0%,#0c0c0c 60%),radial-gradient(ellipse 60% 50% at 75% 65%,#6b3d00 0%,transparent 50%)}
+.card[data-cat=japan] .card-img{background:radial-gradient(ellipse 80% 70% at 30% 35%,#001a3d 0%,#0c0c0c 60%),radial-gradient(ellipse 60% 60% at 72% 70%,#003b7a 0%,transparent 45%)}
+.card[data-cat=llm]   .card-img{background:radial-gradient(ellipse 80% 80% at 25% 35%,#062610 0%,#0c0c0c 60%),radial-gradient(ellipse 60% 60% at 72% 65%,#0d4820 0%,transparent 50%)}
+.card[data-cat=news]  .card-img{background:radial-gradient(ellipse 80% 70% at 35% 40%,#1a1a1a 0%,#0c0c0c 60%),radial-gradient(ellipse 50% 50% at 70% 65%,#2e2e2e 0%,transparent 50%)}
+.card-img::after{content:'';position:absolute;width:40%;height:40%;top:20%;left:15%;border-radius:50%;filter:blur(28px);opacity:.5}
+.card[data-cat=3dai]  .card-img::after{background:#ff4444}
+.card[data-cat=image] .card-img::after{background:#bf5af2}
+.card[data-cat=biz]   .card-img::after{background:#ff9f0a}
+.card[data-cat=japan] .card-img::after{background:#0a84ff}
+.card[data-cat=llm]   .card-img::after{background:#30d158}
+.card[data-cat=news]  .card-img::after{background:#888}
+ 
+/* light mode gradients */
+:root[data-theme=light] .card[data-cat=3dai]  .card-img,
+:root[data-theme=light] .card[data-cat=image] .card-img,
+:root[data-theme=light] .card[data-cat=biz]   .card-img,
+:root[data-theme=light] .card[data-cat=japan] .card-img,
+:root[data-theme=light] .card[data-cat=llm]   .card-img,
+:root[data-theme=light] .card[data-cat=news]  .card-img{filter:brightness(2.5) saturate(.5)}
+ 
+/* card body (text section) */
+.card-body{padding:14px 16px 16px;flex:1;display:flex;flex-direction:column;gap:6px}
+.card[data-size=large] .card-body{padding:18px 20px 20px}
+.cat-tag{font-family:'IBM Plex Mono',monospace;font-size:.62rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase}
+.card[data-cat=3dai]  .cat-tag{color:var(--c-3dai)}
+.card[data-cat=image] .cat-tag{color:var(--c-image)}
+.card[data-cat=biz]   .cat-tag{color:var(--c-biz)}
+.card[data-cat=japan] .cat-tag{color:var(--c-japan)}
+.card[data-cat=llm]   .cat-tag{color:var(--c-llm)}
+.card[data-cat=news]  .cat-tag{color:var(--c-news)}
+.card-title{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:1.15rem;line-height:1.2;color:var(--txt);text-wrap:balance}
+.card[data-size=large] .card-title{font-size:1.9rem;line-height:1.1}
+.card[data-size=wide]  .card-title{font-size:1.4rem}
+.card:hover .card-title{color:var(--lime)}
+.expand-hint{margin-top:auto;font-size:.72rem;color:var(--txt3);display:flex;align-items:center;gap:3px}
+.chev{transition:transform .2s;display:inline-block}
+details[open] .chev{transform:rotate(90deg)}
+ 
+/* expanded body */
+.expand-body{border-top:1px solid var(--rule);padding:18px 16px 20px;background:var(--sur)}
+.card[data-size=large] .expand-body,.card[data-size=wide] .expand-body{padding:20px 20px 24px;display:grid;grid-template-columns:1fr 1fr;gap:0 32px}
+.expand-body ul{list-style:none;padding:0;display:flex;flex-direction:column;gap:8px;margin-bottom:14px}
+.expand-body li{display:flex;gap:8px;font-size:.85rem;line-height:1.55;color:var(--txt)}
+.expand-body li::before{content:counter(li);counter-increment:li;font-family:'IBM Plex Mono',monospace;font-size:.68rem;font-weight:500;color:var(--lime);flex-shrink:0;margin-top:2px;min-width:14px}
+.expand-body ul{counter-reset:li}
+.expand-body p{font-size:.85rem;line-height:1.65;color:var(--txt2);margin-bottom:12px}
+.expand-body a{color:var(--lime);font-weight:500;font-size:.82rem}
+.expand-body a:hover{text-decoration:underline}
+ 
+/* footer */
+.page-foot{font-size:.72rem;color:var(--txt3);margin-top:32px;text-align:center;font-family:'IBM Plex Mono',monospace}
+ 
+/* responsive */
+@media(max-width:900px){
+  .news-grid{grid-template-columns:repeat(2,1fr)}
+  .card[data-size=large]{grid-column:span 2}
+  .card[data-size=wide]{grid-column:span 2}
+  .card[data-size=large] .expand-body,.card[data-size=wide] .expand-body{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+  .news-grid{grid-template-columns:1fr}
+  .card[data-size=large],.card[data-size=wide]{grid-column:span 1;grid-row:span 1}
+  .dl-main{font-size:1.8rem}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="hdr-top">
+    <div class="wordmark">AI<span>.</span>DIGEST</div>
+    <div class="hdr-meta">毎朝 07:00 JST 自動配信</div>
+    <button class="theme-btn" onclick="(function(){var r=document.documentElement;r.setAttribute('data-theme',r.getAttribute('data-theme')==='light'?'dark':'light')})()">☀ / ☾</button>
+  </div>
+  <div class="filter-row">
+    <div class="filter-inner" id="fb">
+      <div class="ftab active" data-f="all">すべて</div>
+      <div class="ftab" data-f="3dai">🔴 3大AI</div>
+      <div class="ftab" data-f="image">🎨 画像・動画</div>
+      <div class="ftab" data-f="biz">💼 実務・副業</div>
+      <div class="ftab" data-f="japan">🇯🇵 日本のAI</div>
+      <div class="ftab" data-f="llm">🧠 LLM技術</div>
+      <div class="ftab" data-f="news">📰 一般ニュース</div>
+    </div>
+  </div>
+</header>
+<div class="page">
+  <div class="dateline">
+    <div><div class="dl-sub">2026-12-19</div><div class="dl-main">今日のAIニュース</div></div>
+    <div class="dl-sub" style="align-self:flex-end;margin-bottom:5px">9件</div>
+    <a href="index.html" class="back-lnk">‹ 一覧</a>
+  </div>
+  <div class="news-grid" id="grid">
+<article class="card" data-cat="news" data-size="large">
+  <details>
+    <summary>
+      <div class="card-img"></div>
+      <div class="card-body">
+        <div class="cat-tag">📰 一般AIニュース</div>
+        <div class="card-title"></div>
+        <div class="expand-hint">詳細 <span class="chev">›</span></div>
+      </div>
+    </summary>
+    <div class="expand-body">
+      <details>
+  <summary><strong>🔴 3大AI OpenAIが全二重動画対応の「GPT-Live-1.2」発表</strong>
+  <ul>
+    <li>要点1：リアルタイムで映像を見ながら音声の送受信を同時に行う全二重通信を実現</li>
+    <li>要点2：ChatGPTおよびOpenAI APIを通じて開発者と一般向けに提供開始</li>
+    <li>要点3：リアルタイム遠隔サポートや現場作業支援アプリの開発に直結する</li>
+  </ul>
+  <p>【詳細】OpenAIはリアルタイム対話モデルの最新版「GPT-Live-1.2」を公開しました。従来のターン制会話とは異なり、ユーザーのカメラ映像を共有しながら遅延なく音声で双方向に対話できる全二重動画機能を搭載しています。これにより、視覚情報を踏まえた即時指示や自然な相槌が可能となり、遠隔診療支援、リアルタイム通訳、ロボティクス連携など幅広い産業用途での実装が加速すると期待されています。</p>
+  <p><a href="https://openai.com/index/introducing-gpt-live-1-2">📎 詳細を見る（出典：OpenAI News）</a></p>
+</details>
+    </div>
+  </details>
+</article>
+<article class="card" data-cat="news" data-size="small">
+  <details>
+    <summary>
+      <div class="card-img"></div>
+      <div class="card-body">
+        <div class="cat-tag">📰 一般AIニュース</div>
+        <div class="card-title"></div>
+        <div class="expand-hint">詳細 <span class="chev">›</span></div>
+      </div>
+    </summary>
+    <div class="expand-body">
+      <details>
+  <summary><strong>📰 一般AIニュース Anthropic、Claudeの生物学発見検証に1億ドル助成</strong>
+  <ul>
+    <li>要点1：Claudeエージェントが生成した数万件の生物学仮説の検証に最大1億ドルを提供</li>
+    <li>要点2：生成AIによる科学的仮説の創出と実世界での実験連携を促す大型枠組み</li>
+    <li>要点3：バイオテック系研究機関やスタートアップへの資金調達・共同研究の好機</li>
+  </ul>
+  <p>【詳細】Anthropicは、AIモデル「Claude」が自律的に導き出した数万件に及ぶ生物学的仮説や新発見の妥当性を評価するため、実世界で検証実験を行う科学者向けに最大1億ドルの研究助成金を拠出すると発表しました。AIが膨大な論文から導き出した独自の洞察を実験室で立証することで、創薬や疾患研究のスピードを劇的に引き上げる狙いがあり、科学研究におけるAI活用を次の実用化フェーズへ進める試みです。</p>
+  <p><a href="https://www.theverge.com/ai-artificial-intelligence/1059029/anthropic-claude-conjectures-biology-hypotheses">📎 詳細を見る（出典：AI | The Verge）</a></p>
+</details>
+    </div>
+  </details>
+</article>
+<article class="card" data-cat="news" data-size="small">
+  <details>
+    <summary>
+      <div class="card-img"></div>
+      <div class="card-body">
+        <div class="cat-tag">📰 一般AIニュース</div>
+        <div class="card-title"></div>
+        <div class="expand-hint">詳細 <span class="chev">›</span></div>
+      </div>
+    </summary>
+    <div class="expand-body">
+      <details>
+  <summary><strong>📰 一般AIニュース 米当局、AI人材・技術引き抜きに反トラスト法審査義務化</strong>
+  <ul>
+    <li>要点1：FTCと司法省がAI企業間の「逆アクハイア」を独占禁止法の報告対象に指定</li>
+    <li>要点2：買収審査を逃れるための人材移籍・ライセンス供与スキームに厳格な規制を適用</li>
+    <li>要点3：大手テックのAIスタートアップ投資や提携スキームの再編が不可避に</li>
+  </ul>
+  <p>【詳細】米連邦取引委員会（FTC）と米司法省（DOJ）は、大手テック企業がAIスタートアップの人材や技術のみを実質的に吸収する「逆アクハイア」について、反トラスト法に基づく事前届出・審査を義務付ける方針声明を発表しました。従来の企業買収手続きを迂回して市場支配力を強める手法への包囲網を強める狙いがあり、ビッグテックによる新興AI企業の囲い込みや資本提携戦略に大きな見直しを迫る転換点となります。</p>
+  <p><a href="https://www.theverge.com/policy/1059671/ftc-doj-reverse-acquihires-antitrust">📎 詳細を見る（出典：AI | The Verge）</a></p>
+</details>
+    </div>
+  </details>
+</article>
+<article class="card" data-cat="news" data-size="wide">
+  <details>
+    <summary>
+      <div class="card-img"><img class="card-real-img" src="https://www.kdnuggets.com/wp-content/uploads/Rosidi-Data-Scientist-Who-Never-Built-a-Model-1.png" alt="" loading="lazy"></div>
+      <div class="card-body">
+        <div class="cat-tag">📰 一般AIニュース</div>
+        <div class="card-title"></div>
+        <div class="expand-hint">詳細 <span class="chev">›</span></div>
+      </div>
+    </summary>
+    <div class="expand-body">
+      <details>
+  <summary><strong>🔴 3大AI OpenAI、ChatGPTの「Intelligent UI」技術構成を公開</strong>
+  <ul>
+    <li>要点1：新レスポンス形式、サーバーコンパイラ、クライアント基盤を統合構築</li>
+    <li>要点2：生成結果に応じたリッチな動的インターフェースの即時描画を実現</li>
+    <li>要点3：生成AIアプリにおけるUI/UX設計やフロントエンド基盤開発の参考になる</li>
+  </ul>
+  <p>【詳細】OpenAIは、ChatGPT内で対話内容に応じた動的インターフェースを生成する「Intelligent UI」の技術的裏側を解説しました。独自のレスポンスフォーマットの策定に加え、サーバー側コンパイラやクライアント側ランタイム、各プラットフォーム向けネイティブレンダラーを組み合わせることで、低遅延かつセキュアな動的UI描画を可能にしています。今後のAIアプリにおけるUI標準に影響を与えそうです。</p>
+  <p><a href="https://openai.com/index/how-we-built-intelligent-ui">📎 詳細を見る（出典：OpenAI News）</a></p>
+</details>
+    </div>
+  </details>
+</article>
+<article class="card" data-cat="news" data-size="small">
+  <details>
+    <summary>
+      <div class="card-img"><img class="card-real-img" src="https://www.kdnuggets.com/wp-content/uploads/kdn-chugani-cursor-vs-github-copilot-vs-windsurf-data-science-verdict-feature.png" alt="" loading="lazy"></div>
+      <div class="card-body">
+        <div class="cat-tag">📰 一般AIニュース</div>
+        <div class="card-title"></div>
+        <div class="expand-hint">詳細 <span class="chev">›</span></div>
+      </div>
+    </summary>
+    <div class="expand-body">
+      <details>
+  <summary><strong>📰 一般AIニュース ChatGPT音声操作「Skydive」がWindowsにも提供開始</strong>
+  <ul>
+    <li>要点1：macOS先行だったPC音声操作機能がWindowsデスクトップ版にも実装</li>
+    <li>要点2：Proプラン限定だったアクセス権を低価格プランユーザーへも試験開放</li>
+    <li>要点3：音声によるPC作業自動化やハンズフリー作業の効率化に活用可能</li>
+  </ul>
+  <p>【詳細】OpenAIは、デスクトップアプリからPCを音声制御できる「Skydive」モードをWindows版向けに提供開始しました。今週先行リリースされたmacOS版に続く展開で、月額200ドルのProプランだけでなく、より安価な有料プランのユーザーにも一時的に利用枠を拡大しています。画面上のコンテキストを把握しながら音声命令で作業を実行できるため、日常的なPC操作の省力化に大きく寄与します。</p>
+  <p><a href="https://www.theverge.com/ai-artificial-intelligence/1059712/openai-chatgpt-skydive-windows-voice-control">📎 詳細を見る（出典：AI | The Verge）</a></p>
+</details>
+    </div>
+  </details>
+</article>
+<article class="card" data-cat="news" data-size="wide">
+  <details>
+    <summary>
+      <div class="card-img"></div>
+      <div class="card-body">
+        <div class="cat-tag">📰 一般AIニュース</div>
+        <div class="card-title"></div>
+        <div class="expand-hint">詳細 <span class="chev">›</span></div>
+      </div>
+    </summary>
+    <div class="expand-body">
+      <details>
+  <summary><strong>🔴 3大AI OpenAI、AI自律研究における人間の監視能力測定法を発表</strong>
+  <ul>
+    <li>要点1：Codexが実験設計で行う判断と人間の追跡成功率を定量測定する枠組みを構築</li>
+    <li>要点2：完全自律型AI研究エージェントの暴走を防ぐセーフガード基盤として機能</li>
+    <li>要点3：エージェント運用時のガバナンス設計や監査フロー構築の指標に有用</li>
+  </ul>
+  <p>【詳細】OpenAIは、Codexなどの自律型AIエージェントが科学的実験を設計・実行するプロセスにおいて、人間の研究者がどの程度適切に判断を監視・把握できているかを測定する研究結果を公開しました。エージェントが自律的に複雑な判断を下す際、人間側の認識漏れがどの頻度で発生するかを定量評価することで、AI研究の安全性を担保しつつ、人間が効果的に統制を維持するための評価基準を提示しています。</p>
+  <p><a href="https://openai.com/index/human-oversight-of-ai-research">📎 詳細を見る（出典：OpenAI News）</a></p>
+</details>
+    </div>
+  </details>
+</article>
+<article class="card" data-cat="news" data-size="small">
+  <details>
+    <summary>
+      <div class="card-img"></div>
+      <div class="card-body">
+        <div class="cat-tag">📰 一般AIニュース</div>
+        <div class="card-title"></div>
+        <div class="expand-hint">詳細 <span class="chev">›</span></div>
+      </div>
+    </summary>
+    <div class="expand-body">
+      <details>
+  <summary><strong>💼 実務・副業・トレンド データサイエンス向けAI比較：Cursor・Copilot他</strong>
+  <ul>
+    <li>要点1：2026年最新の主要AIコーディング3ツール（Cursor等）を直接比較検証</li>
+    <li>要点2：分析用途におけるコンテキスト理解度やワークフロー効率化の差を明示</li>
+    <li>要点3：日常のデータ分析業務やモデル実装に最適な開発環境の選定基準となる</li>
+  </ul>
+  <p>【詳細】データサイエンス領域において利用が急拡大するAIコーディング支援ツール「Cursor」「GitHub Copilot」「Windsurf」の3種を実務観点から比較した検証記事です。ツールの選定ミスが開発効率に直結する現状を踏まえ、コード補完精度や大規模リポジトリのコンテキスト把握能力、デバッグ支援機能などを評価しており、データサイエンティストが自らの業務に最適な環境を判断する指針となります。</p>
+  <p><a href="https://www.kdnuggets.com/cursor-vs-github-copilot-vs-windsurf-for-data-science-heres-my-verdict">📎 詳細を見る（出典：KDnuggets）</a></p>
+</details>
+    </div>
+  </details>
+</article>
+<article class="card" data-cat="news" data-size="small">
+  <details>
+    <summary>
+      <div class="card-img"></div>
+      <div class="card-body">
+        <div class="cat-tag">📰 一般AIニュース</div>
+        <div class="card-title"></div>
+        <div class="expand-hint">詳細 <span class="chev">›</span></div>
+      </div>
+    </summary>
+    <div class="expand-body">
+      <details>
+  <summary><strong>💼 実務・副業・トレンド 独自AI資産を守る3大防御原則：モデル蒸留と改ざん対策</strong>
+  <ul>
+    <li>要点1：攻撃者によるモデル蒸留や重み・データ改ざんの手口とリスクを整理</li>
+    <li>要点2：可視性の確保、信頼制限、ガバナンス強化という3つの防御原則を提唱</li>
+    <li>要点3：自社保有の独自モデルやナレッジベースの知的財産保護に直結する実践策</li>
+  </ul>
+  <p>【詳細】企業が独自に構築した機械学習モデルやナレッジベースなどのAI中核資産を守るためのサイバーセキュリティ対策を解説した記事です。攻撃者がモデル蒸留を悪用して振る舞いを複製したり、学習データや重みを不正改ざんしたりする脅威に対し、「可視化」「ゼロトラスト的制限」「厳格なガバナンス」の3原則を適用することで、自社の競争優位性や知的財産を堅牢に保護するための具体的アプローチを提示しています。</p>
+  <p><a href="https://towardsdatascience.com/protecting-your-ai-crown-jewels-3-defense-principles/">📎 詳細を見る（出典：Towards Data Science）</a></p>
+</details>
+    </div>
+  </details>
+</article>
+<article class="card" data-cat="news" data-size="small">
+  <details>
+    <summary>
+      <div class="card-img"></div>
+      <div class="card-body">
+        <div class="cat-tag">📰 一般AIニュース</div>
+        <div class="card-title"></div>
+        <div class="expand-hint">詳細 <span class="chev">›</span></div>
+      </div>
+    </summary>
+    <div class="expand-body">
+      <details>
+  <summary><strong>💼 実務・副業・トレンド モデルを作らないデータ分析：SQLと統計で解くビジネス課題</strong>
+  <ul>
+    <li>要点1：複雑な機械学習モデルを作らずともSQLや基本統計で多くの課題を解決可能</li>
+    <li>要点2：過度なAI導入を避け、明確なビジネス指標と基礎分析への回帰を提唱</li>
+    <li>要点3：不要なモデル開発コストを削減し、迅速な意思決定を支援する実務指針</li>
+  </ul>
+  <p>【詳細】近年のAI・機械学習偏重のトレンドに対し、ビジネスの現場で発生する課題の多くは複雑な予測モデルを構築せずとも、適切なSQLクエリや記述統計、明確なKPI設定によって十分に解決できると説くコラムです。過剰なモデル開発による保守負担やリソース浪費を抑え、問題の本質を見極めてシンプルな手法で迅速にビジネス価値を生み出す、実務的かつ費用対効果の高いデータ活用アプローチの重要性を再認識させます。</p>
+  <p><a href="https://www.kdnuggets.com/the-data-scientist-who-never-built-a-model">📎 詳細を見る（出典：KDnuggets）</a></p>
+</details>
+    </div>
+  </details>
+</article>
+  </div>
+  <p class="page-foot">自動生成 by Gemini + GitHub Actions</p>
+</div>
+<script>
+document.getElementById('fb').addEventListener('click',function(e){
+  var t=e.target.closest('[data-f]');if(!t)return;
+  var f=t.dataset.f;
+  document.querySelectorAll('.ftab').forEach(function(x){x.classList.remove('active')});
+  t.classList.add('active');
+  document.querySelectorAll('.card').forEach(function(c){
+    c.classList.toggle('filtered',f!=='all'&&c.dataset.cat!==f);
+  });
+});
+</script>
+</body>
+</html>
