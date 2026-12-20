@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GitHub Top 10 — 12月20日</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=DM+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0a; --surface: #141414; --border: #2a2a2a;
+    --text: #e8e8e8; --muted: #888; --accent: #ff4444;
+  }
+  @media (prefers-color-scheme: light) {
+    :root { --bg: #f5f5f5; --surface: #fff; --border: #e0e0e0; --text: #111; --muted: #666; }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font-family: 'DM Sans', system-ui, sans-serif; }
+  header {
+    border-bottom: 3px solid var(--accent); padding: 16px 24px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  header h1 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.7rem; font-weight: 800; letter-spacing: -0.02em;
+  }
+  header h1 span { color: var(--accent); }
+  .header-right { display: flex; align-items: center; gap: 12px; }
+  .date-badge {
+    font-size: 0.75rem; color: var(--muted);
+    padding: 4px 10px; border: 1px solid var(--border); border-radius: 4px;
+  }
+  .back-link { color: var(--muted); font-size: 0.85rem; text-decoration: none; }
+  .back-link:hover { color: var(--text); }
+  main { max-width: 800px; margin: 0 auto; padding: 24px; }
+  .repo-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 10px; padding: 20px; margin-bottom: 16px;
+    transition: border-color 0.15s;
+  }
+  .repo-card:hover { border-color: var(--accent); }
+  .rank {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 2.2rem; font-weight: 800; color: var(--accent);
+    line-height: 1; margin-bottom: 6px;
+  }
+  .repo-name {
+    font-size: 1.1rem; font-weight: 700;
+    color: var(--text); text-decoration: none;
+  }
+  .repo-name:hover { color: var(--accent); }
+  .repo-meta {
+    display: flex; gap: 14px; margin-top: 6px;
+    font-size: 0.8rem; color: var(--muted); align-items: center; flex-wrap: wrap;
+  }
+  .lang { display: flex; align-items: center; gap: 4px; }
+  .lang-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+  .stars { color: #f1c40f; }
+  .weekly { color: #2ecc71; font-weight: 600; }
+  .repo-desc { margin: 10px 0 0; font-size: 0.88rem; color: var(--muted); line-height: 1.5; }
+  .summary-block { margin-top: 14px; }
+  .summary-block details {}
+  .summary-block summary {
+    cursor: pointer; font-weight: 600; font-size: 0.9rem;
+    list-style: none; padding: 8px 0; display: flex; align-items: flex-start; gap: 6px;
+  }
+  .summary-block summary::-webkit-details-marker { display: none; }
+  .summary-block summary::before { content: "▶"; color: var(--accent); font-size: 0.65rem; margin-top: 3px; flex-shrink: 0; }
+  .summary-block details[open] summary::before { content: "▼"; }
+  .summary-block ul { margin: 8px 0 8px 20px; font-size: 0.87rem; line-height: 1.75; }
+  .summary-block ul li { margin-bottom: 4px; }
+  .summary-block p { font-size: 0.87rem; line-height: 1.7; margin-top: 8px; color: var(--muted); }
+  .summary-block a { color: var(--accent); text-decoration: none; }
+  .summary-block a:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+<header>
+  <h1>⭐ GitHub <span>Top 10</span></h1>
+  <div class="header-right">
+    <span class="date-badge">12月20日 週間</span>
+    <a href="../index.html" class="back-link">← Archive</a>
+  </div>
+</header>
+<main>
+
+<div class="repo-card">
+  <div class="rank">#1</div>
+  <div class="repo-header">
+    <a href="https://github.com/BitterSecurity/Decepticon" target="_blank" rel="noopener" class="repo-name">BitterSecurity/Decepticon</a>
+    <div class="repo-meta">
+      <span class="lang"><span class="lang-dot" style="background:#3572A5"></span>Python</span>
+      <span class="stars">⭐ 20,567</span>
+      <span class="weekly">📈 9,188 stars this week</span>
+    </div>
+  </div>
+  <p class="repo-desc">Autonomous Hacking Agent for Red Team</p>
+  <div class="summary-block"><details>
+  <summary><strong>#1 BitterSecurity/Decepticon — 自律型レッドチーム演習AIエージェント</strong></summary>
+  <ul>
+    <li>何ができるか：ペネトレーションテストやセキュリティ診断を自律実行する攻撃エージェント機能</li>
+    <li>なぜ注目：高度な推論で多段階の侵入シナリオを完全自律で組み立て・検証できる点</li>
+    <li>活用ポイント：社内システムの脆弱性スキャン自動化やセキュリティ検証パイプラインの構築</li>
+  </ul>
+  <p>【詳細】レッドチーム演習を効率化するために開発された自律型ハッキングエージェントです。標的環境の偵察から脆弱性の特定、エクスプロイト検証までを自動化します。従来の人手によるペネトレーションテストの工数を削減し、継続的な攻撃シミュレーションによる防御体制の底上げに寄与します。</p>
+  <p><a href="https://github.com/BitterSecurity/Decepticon">⭐ GitHubで見る（総スター: 20,567 / 今週: 9,188）</a></p>
+</details></div>
+</div>
+<div class="repo-card">
+  <div class="rank">#2</div>
+  <div class="repo-header">
+    <a href="https://github.com/twobirdsfly/Hentai-Park" target="_blank" rel="noopener" class="repo-name">twobirdsfly/Hentai-Park</a>
+    <div class="repo-meta">
+      <span class="lang"><span class="lang-dot" style="background:#2b7489"></span>TypeScript</span>
+      <span class="stars">⭐ 20,423</span>
+      <span class="weekly">📈 11,441 stars this week</span>
+    </div>
+  </div>
+  <p class="repo-desc">跨平台成人内容聚合客户端：图集、视频、音声、小说与游戏资源，支持聚合搜索、排行榜、阅读播放、订阅追更、离线下载与隐私保护 | Cross-platform adult content client for images, videos, asmr, novels and game resources; unified search, rankings, reading, playback, subscriptions, offline downloads and privacy controls</p>
+  <div class="summary-block"><details>
+  <summary><strong>#2 twobirdsfly/Hentai-Park — クロスプラットフォーム対応の統合メディア管理基盤</strong></summary>
+  <ul>
+    <li>何ができるか：画像、動画、音声、小説などのコンテンツ統合検索・再生・オフライン管理</li>
+    <li>なぜ注目：TypeScriptベースで設計された洗練されたUIとプライバシー保護・暗号化機能</li>
+    <li>活用ポイント：マルチソース横断検索やローカルキャッシュ、メディアビューア実装の参考</li>
+  </ul>
+  <p>【詳細】複数ソースからのメディアリソースを一括で集約・検索・管理できるクロスプラットフォームアプリです。購読管理やオフラインダウンロード、高度なプライバシー保護機能を備えています。大規模なコンテンツ管理やリッチなメディア再生UIをTypeScriptで構築する際の実装サンプルとしても有用です。</p>
+  <p><a href="https://github.com/twobirdsfly/Hentai-Park">⭐ GitHubで見る（総スター: 20,423 / 今週: 11,441）</a></p>
+</details></div>
+</div>
+<div class="repo-card">
+  <div class="rank">#3</div>
+  <div class="repo-header">
+    <a href="https://github.com/openai/plugins" target="_blank" rel="noopener" class="repo-name">openai/plugins</a>
+    <div class="repo-meta">
+      <span class="lang"><span class="lang-dot" style="background:#f1e05a"></span>JavaScript</span>
+      <span class="stars">⭐ 12,272</span>
+      <span class="weekly">📈 3,634 stars this week</span>
+    </div>
+  </div>
+  <p class="repo-desc">OpenAI Plugins</p>
+  <div class="summary-block"><details>
+  <summary><strong>#3 openai/plugins — OpenAI公式エコシステム拡張プラグイン集</strong></summary>
+  <ul>
+    <li>何ができるか：ChatGPTなどのLLMと外部API・Webサービスを連携させる公式拡張機能群</li>
+    <li>なぜ注目：公式リポジトリの再活性化による次世代エージェント拡張仕様の標準リファレンス</li>
+    <li>活用ポイント：自社WebサービスのLLM連携インターフェース開発やAPI自動呼び出しの設計</li>
+  </ul>
+  <p>【詳細】OpenAI公式が提供するプラグインエコシステムのコードベースです。LLMが安全に外部APIを呼び出し、リアルタイム情報の取得やトランザクションを実行するためのスキーマと実装例が示されています。エージェント向けAPIインターフェース設計の標準パターンを学ぶための必読リソースです。</p>
+  <p><a href="https://github.com/openai/plugins">⭐ GitHubで見る（総スター: 12,272 / 今週: 3,634）</a></p>
+</details></div>
+</div>
+<div class="repo-card">
+  <div class="rank">#4</div>
+  <div class="repo-header">
+    <a href="https://github.com/mksglu/context-mode" target="_blank" rel="noopener" class="repo-name">mksglu/context-mode</a>
+    <div class="repo-meta">
+      <span class="lang"><span class="lang-dot" style="background:#f1e05a"></span>JavaScript</span>
+      <span class="stars">⭐ 42,902</span>
+      <span class="weekly">📈 5,515 stars this week</span>
+    </div>
+  </div>
+  <p class="repo-desc">Free, local plugin that keeps tool output out of your coding agent's context window. Sandbox and SQLite FTS5 search, 99% fewer bytes in context. Works with Claude Code, Codex, Pi, OMP, OpenCode, Gemini CLI, Copilot CLI and 4 more agents. Zero telemetry.</p>
+  <div class="summary-block"><details>
+  <summary><strong>#4 mksglu/context-mode — AIコンテキスト消費を99%削減するCLI</strong></summary>
+  <ul>
+    <li>何ができるか：ツールの実行ログをコンテキスト外に逃がし、SQLite FTS5等で必要部分のみ検索・注入</li>
+    <li>なぜ注目：Claude CodeやCodexなどのコンテキスト枯渇を防ぎ、トークンコストを劇的に圧縮</li>
+    <li>活用ポイント：コーディングエージェントの長大ログ圧縮によるLLM利用料削減と精度維持</li>
+  </ul>
+  <p>【詳細】コーディングエージェントのコンテキスト溢れを解決するプラグインです。サンドボックス実行とローカルSQLite FTS5全文検索を組み合わせることで、不要な出力を切り捨てコンテキスト消費量を最大99%削減します。GeminiやClaude CodeなどのCLI利用を大幅に高速化・低コスト化します。</p>
+  <p><a href="https://github.com/mksglu/context-mode">⭐ GitHubで見る（総スター: 42,902 / 今週: 5,515）</a></p>
+</details></div>
+</div>
+<div class="repo-card">
+  <div class="rank">#5</div>
+  <div class="repo-header">
+    <a href="https://github.com/shanraisshan/claude-code-best-practice" target="_blank" rel="noopener" class="repo-name">shanraisshan/claude-code-best-practice</a>
+    <div class="repo-meta">
+      <span class="lang"><span class="lang-dot" style="background:#e34c26"></span>HTML</span>
+      <span class="stars">⭐ 74,090</span>
+      <span class="weekly">📈 4,166 stars this week</span>
+    </div>
+  </div>
+  <p class="repo-desc">from vibe coding to agentic engineering - practice makes claude perfect</p>
+  <div class="summary-block"><details>
+  <summary><strong>#5 shanraisshan/claude-code-best-practice — Claude Codeを極める実践的開発ガイド</strong></summary>
+  <ul>
+    <li>何ができるか：バイブコーディングから本格的な自律エージェント開発へ移行するための実践知提供</li>
+    <li>なぜ注目：AnthropicのClaude Codeを現場運用する上での具体的プロンプト・設定ノウハウが集結</li>
+    <li>活用ポイント：個人開発や受託案件でのAI駆動開発プロセスの標準化と生産性爆上げ</li>
+  </ul>
+  <p>【詳細】直感的なコード生成（Vibe Coding）を超え、堅牢な「エージェンティック・エンジニアリング」を実践するための包括的ガイドです。Claude Codeの特性を最大限に引き出すコンテキスト管理やプロンプティング、ツール連携の知見が網羅されており、開発効率を格段に引き上げます。</p>
+  <p><a href="https://github.com/shanraisshan/claude-code-best-practice">⭐ GitHubで見る（総スター: 74,090 / 今週: 4,166）</a></p>
+</details></div>
+</div>
+<div class="repo-card">
+  <div class="rank">#6</div>
+  <div class="repo-header">
+    <a href="https://github.com/Ray-lea/Argus" target="_blank" rel="noopener" class="repo-name">Ray-lea/Argus</a>
+    <div class="repo-meta">
+      <span class="lang"><span class="lang-dot" style="background:#dea584"></span>Rust</span>
+      <span class="stars">⭐ 27,631</span>
+      <span class="weekly">📈 11,610 stars this week</span>
+    </div>
+  </div>
+  <p class="repo-desc">现代 Windows 任务管理器 · A modern task manager for Windows, built with Rust and GPUI Kit.</p>
+  <div class="summary-block"><details>
+  <summary><strong>#6 Ray-lea/Argus — Rust製で超高速な次世代Windowsタスクマネージャ</strong></summary>
+  <ul>
+    <li>何ができるか：Windowsプロセスのリアルタイム監視・詳細解析・制御を行うモダンUIアプリ</li>
+    <li>なぜ注目：RustとGPUIキットを採用し、極限の軽量動作と美しいGUIを両立している点</li>
+    <li>活用ポイント：RustによるモダンなデスクトップGUI開発の学習やシステム監視ツールの代替</li>
+  </ul>
+  <p>【詳細】Rustと高性能GUIフレームワークGPUIを用いて構築された、Windows向けの次世代タスクマネージャーです。OS標準ツールよりも低オーバーヘッドで動作し、詳細なリソース追跡を美麗かつ滑らかなUIで提供します。Rust製ネイティブアプリケーション開発の最高峰リファレンスです。</p>
+  <p><a href="https://github.com/Ray-lea/Argus">⭐ GitHubで見る（総スター: 27,631 / 今週: 11,610）</a></p>
+</details></div>
+</div>
+<div class="repo-card">
+  <div class="rank">#7</div>
+  <div class="repo-header">
+    <a href="https://github.com/langbot-app/LangBot" target="_blank" rel="noopener" class="repo-name">langbot-app/LangBot</a>
+    <div class="repo-meta">
+      <span class="lang"><span class="lang-dot" style="background:#3572A5"></span>Python</span>
+      <span class="stars">⭐ 26,087</span>
+      <span class="weekly">📈 2,531 stars this week</span>
+    </div>
+  </div>
+  <p class="repo-desc">AI agents that work in your chats - 让 AI 在对话里干活 / Workflow、Agent、Knowledge、Plugins / Bots for Discord / Slack / LINE / Telegram / WeChat(企业微信, 企微智能机器人, 公众号) / 飞书 / 钉钉 / QQ / WhatsApp / Matrix e.g. Integrated with ChatGPT(GPT Astra), DeepSeek, Dify, n8n, Langflow, Coze, Claude, Gemini, GLM, Ollama, SiliconFlow, Kimi, openclaw / hermes agent, Multica</p>
+  <div class="summary-block"><details>
+  <summary><strong>#7 langbot-app/LangBot — チャットアプリをAI自動化ハブにする統合ボット基盤</strong></summary>
+  <ul>
+    <li>何ができるか：DiscordやSlack、LINE、Teams等と多種多様なLLM・ワークフローを即時接続</li>
+    <li>なぜ注目：Dify、n8n、DeepSeek、Claudeなど主要なAI基盤・自動化ツールを全方位サポート</li>
+    <li>活用ポイント：社内問い合わせ自動化、業務チャットボットの迅速な立ち上げとマルチLLM運用</li>
+  </ul>
+  <p>【詳細】主要チャットプラットフォーム上に自律型AIエージェントをデプロイできるフレームワークです。ナレッジ連携（RAG）やワークフロー統合（Dify/n8n）をノーコード・ローコードで接続可能。社内外のコミュニケーション基盤を即座にインテリジェントな業務自動化ハブへ変貌させます。</p>
+  <p><a href="https://github.com/langbot-app/LangBot">⭐ GitHubで見る（総スター: 26,087 / 今週: 2,531）</a></p>
+</details></div>
+</div>
+<div class="repo-card">
+  <div class="rank">#8</div>
+  <div class="repo-header">
+    <a href="https://github.com/magnitudedev/magnitude" target="_blank" rel="noopener" class="repo-name">magnitudedev/magnitude</a>
+    <div class="repo-meta">
+      <span class="lang"><span class="lang-dot" style="background:#dea584"></span>Rust</span>
+      <span class="stars">⭐ 22,934</span>
+      <span class="weekly">📈 4,755 stars this week</span>
+    </div>
+  </div>
+  <p class="repo-desc">Open source inference engine that spreads models across your GPU, RAM, and SSD so they run on everyday Macs and PCs. Works on Apple Silicon, NVIDIA, AMD, Intel, or just a CPU.</p>
+  <div class="summary-block"><details>
+  <summary><strong>#8 magnitudedev/magnitude — GPU/RAM/SSDにLLMを分散配置する推論器</strong></summary>
+  <ul>
+    <li>何ができるか：巨大なAIモデルをVRAM・メインメモリ・SSDへ動的分散配置し、一般PCで実行</li>
+    <li>なぜ注目：VRAM不足のマシンでも超巨大LLMを安定してローカル動作させられるRust製エンジン</li>
+    <li>活用ポイント：高価なGPUクラスタ不要で、ローカル環境での大規模LLM評価・推論API運用</li>
+  </ul>
+  <p>【詳細】ローカル環境のリソース制約を打破するオープンソース推論エンジンです。VRAM、メインRAM、SSDの多層階層メモリにモデルパラメータを賢くオフロードすることで、MacBookや一般的なデスクトップPCでも大規模モデルの推論を可能にし、エッジAIの参入障壁を劇的に下げます。</p>
+  <p><a href="https://github.com/magnitudedev/magnitude">⭐ GitHubで見る（総スター: 22,934 / 今週: 4,755）</a></p>
+</details></div>
+</div>
+<div class="repo-card">
+  <div class="rank">#9</div>
+  <div class="repo-header">
+    <a href="https://github.com/NousResearch/hermes-agent" target="_blank" rel="noopener" class="repo-name">NousResearch/hermes-agent</a>
+    <div class="repo-meta">
+      <span class="lang"><span class="lang-dot" style="background:#3572A5"></span>Python</span>
+      <span class="stars">⭐ 274,588</span>
+      <span class="weekly">📈 3,944 stars this week</span>
+    </div>
+  </div>
+  <p class="repo-desc">The agent that grows with you</p>
+  <div class="summary-block"><details>
+  <summary><strong>#9 NousResearch/hermes-agent — ユーザーと共に学習・進化する自律型AIエージェント</strong></summary>
+  <ul>
+    <li>何ができるか：ツール利用、長期記憶の蓄積、対話を通じたタスク自動実行エージェント基盤</li>
+    <li>なぜ注目：評価の高いオープンモデル「Hermes」シリーズを最適化した、継続学習型の自律設計</li>
+    <li>活用ポイント：パーソナルAIアシスタントの構築や、長期運用に適した社内業務自動化エージェント</li>
+  </ul>
+  <p>【詳細】オープンソースAIの先端を行くNousResearchが手掛ける自律エージェントです。ユーザーとのインタラクションを通じて文脈や好みを記憶し、能力を適応させていく仕組みを持っています。オープンウェイトモデルで商用クローズドAIに匹敵する高度なエージェント運用を実現します。</p>
+  <p><a href="https://github.com/NousResearch/hermes-agent">⭐ GitHubで見る（総スター: 274,588 / 今週: 3,944）</a></p>
+</details></div>
+</div>
+<div class="repo-card">
+  <div class="rank">#10</div>
+  <div class="repo-header">
+    <a href="https://github.com/shiyu-coder/Kronos" target="_blank" rel="noopener" class="repo-name">shiyu-coder/Kronos</a>
+    <div class="repo-meta">
+      <span class="lang"><span class="lang-dot" style="background:#3572A5"></span>Python</span>
+      <span class="stars">⭐ 50,302</span>
+      <span class="weekly">📈 1,443 stars this week</span>
+    </div>
+  </div>
+  <p class="repo-desc">Kronos: A Foundation Model for the Language of Financial Markets</p>
+  <div class="summary-block"><details>
+  <summary><strong>#10 shiyu-coder/Kronos — 金融市場の時系列データを解読する基底モデル</strong></summary>
+  <ul>
+    <li>何ができるか：株価や板情報、市場指標などの金融データを専用トークン化し高精度予測・解析</li>
+    <li>なぜ注目：自然言語ではなく「金融市場の言語」を直接学習させたドメイン特化型ファウンデーションモデル</li>
+    <li>活用ポイント：アルゴリズムトレード戦略の検証、リスク管理の自動化、クオンツ分析支援</li>
+  </ul>
+  <p>【詳細】金融市場データ向けにゼロから設計された基底モデル（Foundation Model）です。ノイズの多い市場の時系列シグナルを独自のトークン表現にマッピングし、価格動向の予測や異常検知を可能にします。クオンツリサーチや金融自動化エンジニアにとって強力なバックボーンとなります。</p>
+  <p><a href="https://github.com/shiyu-coder/Kronos">⭐ GitHubで見る（総スター: 50,302 / 今週: 1,443）</a></p>
+</details></div>
+</div>
+</main>
+</body>
+</html>
