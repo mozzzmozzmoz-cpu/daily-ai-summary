@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GitHub Top 10 — 12月23日</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=DM+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0a; --surface: #141414; --border: #2a2a2a;
+    --text: #e8e8e8; --muted: #888; --accent: #ff4444;
+  }
+  @media (prefers-color-scheme: light) {
+    :root { --bg: #f5f5f5; --surface: #fff; --border: #e0e0e0; --text: #111; --muted: #666; }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font-family: 'DM Sans', system-ui, sans-serif; }
+  header {
+    border-bottom: 3px solid var(--accent); padding: 16px 24px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  header h1 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.7rem; font-weight: 800; letter-spacing: -0.02em;
+  }
+  header h1 span { color: var(--accent); }
+  .header-right { display: flex; align-items: center; gap: 12px; }
+  .date-badge {
+    font-size: 0.75rem; color: var(--muted);
+    padding: 4px 10px; border: 1px solid var(--border); border-radius: 4px;
+  }
+  .back-link { color: var(--muted); font-size: 0.85rem; text-decoration: none; }
+  .back-link:hover { color: var(--text); }
+  main { max-width: 800px; margin: 0 auto; padding: 24px; }
+  .repo-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 10px; padding: 20px; margin-bottom: 16px;
+    transition: border-color 0.15s;
+  }
+  .repo-card:hover { border-color: var(--accent); }
+  .rank {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 2.2rem; font-weight: 800; color: var(--accent);
+    line-height: 1; margin-bottom: 6px;
+  }
+  .repo-name {
+    font-size: 1.1rem; font-weight: 700;
+    color: var(--text); text-decoration: none;
+  }
+  .repo-name:hover { color: var(--accent); }
+  .repo-meta {
+    display: flex; gap: 14px; margin-top: 6px;
+    font-size: 0.8rem; color: var(--muted); align-items: center; flex-wrap: wrap;
+  }
+  .lang { display: flex; align-items: center; gap: 4px; }
+  .lang-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+  .stars { color: #f1c40f; }
+  .weekly { color: #2ecc71; font-weight: 600; }
+  .repo-desc { margin: 10px 0 0; font-size: 0.88rem; color: var(--muted); line-height: 1.5; }
+  .summary-block { margin-top: 14px; }
+  .summary-block details {}
+  .summary-block summary {
+    cursor: pointer; font-weight: 600; font-size: 0.9rem;
+    list-style: none; padding: 8px 0; display: flex; align-items: flex-start; gap: 6px;
+  }
+  .summary-block summary::-webkit-details-marker { display: none; }
+  .summary-block summary::before { content: "▶"; color: var(--accent); font-size: 0.65rem; margin-top: 3px; flex-shrink: 0; }
+  .summary-block details[open] summary::before { content: "▼"; }
+  .summary-block ul { margin: 8px 0 8px 20px; font-size: 0.87rem; line-height: 1.75; }
+  .summary-block ul li { margin-bottom: 4px; }
+  .summary-block p { font-size: 0.87rem; line-height: 1.7; margin-top: 8px; color: var(--muted); }
+  .summary-block a { color: var(--accent); text-decoration: none; }
+  .summary-block a:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+<header>
+  <h1>⭐ GitHub <span>Top 10</span></h1>
+  <div class="header-right">
+    <span class="date-badge">12月23日 週間</span>
+    <a href="../index.html" class="back-link">← Archive</a>
+  </div>
+</header>
+<main>
+
+<div class="repo-card">
+  <div class="rank">#1</div>
+  <div class="repo-header">
+    <a href="https://github.com/Leonxlnx/cinetic" target="_blank" rel="noopener" class="repo-name">Leonxlnx/cinetic</a>
+    <div class="repo-meta">
+      <span class="lang"><span class="lang-dot" style="background:#2b7489"></span>TypeScript</span>
+      <span class="stars">⭐ 10,487</span>
+      <span class="weekly">📈 8,028 stars this week</span>
+    </div>
+  </div>
+  <p class="repo-desc">Cinematic launch films and motion design from code, directed by your coding agent.</p>
+  <div class="summary-block"><details>
+  <summary><strong>#1 Leonxlnx/cinetic — コードから高品質な製品動画を生成するAIツール</strong></summary>
+  <ul>
+    <li>何ができるか：コード記述とAIエージェントの指示により、映画のようなプロダクトPVやモーション動画を自動生成。</li>
+    <li>なぜ注目：動画編集GUIを使わずTypeScriptとプロンプトでカメラワークや演出を制御できる点。</li>
+    <li>活用ポイント：SaaSのリリース告知やSNS用プロモーション動画の制作コストを劇的に削減・自動化。</li>
+  </ul>
+  <p>【詳細】Cineticは、開発者が使い慣れたコードベースのアプローチでシネマティックな動画制作を可能にするフレームワークです。コーディングエージェントと連携してシーン構成やモーションを構築できるため、デザインスキルがなくても高品質な製品ローンチ映像を迅速に量産できます。（135字）</p>
+  <p><a href="https://github.com/Leonxlnx/cinetic">⭐ GitHubで見る（総スター: 10,487 / 今週: 8,028）</a></p>
+</details></div>
+</div>
+<div class="repo-card">
+  <div class="rank">#2</div>
+  <div class="repo-header">
+    <a href="https://github.com/openai/plugins" target="_blank" rel="noopener" class="repo-name">openai/plugins</a>
+    <div class="repo-meta">
+      <span class="lang"><span class="lang-dot" style="background:#f1e05a"></span>JavaScript</span>
+      <span class="stars">⭐ 12,798</span>
+      <span class="weekly">📈 3,920 stars this week</span>
+    </div>
+  </div>
+  <p class="repo-desc">OpenAI Plugins</p>
+  <div class="summary-block"><details>
+  <summary><strong>#2 openai/plugins — ChatGPTプラグイン開発の公式サンプルと仕様</strong></summary>
+  <ul>
+    <li>何ができるか：外部APIとChatGPTを連携させるプラグイン開発の規格・実装例を参照・利用可能。</li>
+    <li>なぜ注目：OpenAI公式によるリファレンス実装であり、LLMのツール利用アーキテクチャの原点を学べる。</li>
+    <li>活用ポイント：社内システムや自社APIをLLMエージェントへ接続する際の設計パターンとして活用。</li>
+  </ul>
+  <p>【詳細】OpenAIが提供する公式プラグインリポジトリです。認証フローやOpenAPI仕様に基づいたスキーマ定義など、LLMが外部ツールを自律的に呼び出すための実践的なサンプルが揃っており、エージェント連携システムのプロトタイピングや仕様策定の参考に最適です。（130字）</p>
+  <p><a href="https://github.com/openai/plugins">⭐ GitHubで見る（総スター: 12,798 / 今週: 3,920）</a></p>
+</details></div>
+</div>
+<div class="repo-card">
+  <div class="rank">#3</div>
+  <div class="repo-header">
+    <a href="https://github.com/shanraisshan/claude-code-best-practice" target="_blank" rel="noopener" class="repo-name">shanraisshan/claude-code-best-practice</a>
+    <div class="repo-meta">
+      <span class="lang"><span class="lang-dot" style="background:#e34c26"></span>HTML</span>
+      <span class="stars">⭐ 75,189</span>
+      <span class="weekly">📈 5,211 stars this week</span>
+    </div>
+  </div>
+  <p class="repo-desc">from vibe coding to agentic engineering - practice makes claude perfect</p>
+  <div class="summary-block"><details>
+  <summary><strong>#3 shanraisshan/claude-code-best-practice — Claude Codeを極める実践ベストプラクティス集</strong></summary>
+  <ul>
+    <li>何ができるか：AnthropicのCLIツール「Claude Code」の効果的なワークフローやプロンプト設計を学習。</li>
+    <li>なぜ注目：感覚的なコーディングから本格的な自律型エンジニアリングへ昇華させる体系的ノウハウが凝縮。</li>
+    <li>活用ポイント：日々の開発自動化やリファクタリング、大規模コードベースでのAI活用精度向上に応用。</li>
+  </ul>
+  <p>【詳細】話題のClaude Codeを最大限に活かすための実践ガイドです。単なるコード補完にとどまらず、エージェントとしてのタスク委任、コンテキスト管理、安全な実行環境構築まで網羅されており、開発チーム全体の生産性を一段階引き上げる知見が得られます。（128字）</p>
+  <p><a href="https://github.com/shanraisshan/claude-code-best-practice">⭐ GitHubで見る（総スター: 75,189 / 今週: 5,211）</a></p>
+</details></div>
+</div>
+<div class="repo-card">
+  <div class="rank">#4</div>
+  <div class="repo-header">
+    <a href="https://github.com/BitterSecurity/Decepticon" target="_blank" rel="noopener" class="repo-name">BitterSecurity/Decepticon</a>
+    <div class="repo-meta">
+      <span class="lang"><span class="lang-dot" style="background:#3572A5"></span>Python</span>
+      <span class="stars">⭐ 22,682</span>
+      <span class="weekly">📈 7,614 stars this week</span>
+    </div>
+  </div>
+  <p class="repo-desc">Autonomous Hacking Agent for Red Team</p>
+  <div class="summary-block"><details>
+  <summary><strong>#4 BitterSecurity/Decepticon — レッドチーム向け自律型セキュリティ侵入テストAI</strong></summary>
+  <ul>
+    <li>何ができるか：標的システムに対するペネトレーションテストや脆弱性探索を自律的に実行。</li>
+    <li>なぜ注目：偵察から攻撃シナリオ構築、エクスプロイト検証までをエージェントが高度に自動化。</li>
+    <li>活用ポイント：企業のセキュリティ監査や脆弱性診断の工数削減、継続的なセキュリティ検証の自動化。</li>
+  </ul>
+  <p>【詳細】Decepticonは、レッドチーム業務を支援するために開発された自律型ハッキングエージェントです。LLMの推論能力を活かして動的に攻撃手法を切り替え、侵入経路を検証します。防衛側エンジニアにとっても実践的な脅威モデリングと対策強化に役立ちます。（130字）</p>
+  <p><a href="https://github.com/BitterSecurity/Decepticon">⭐ GitHubで見る（総スター: 22,682 / 今週: 7,614）</a></p>
+</details></div>
+</div>
+<div class="repo-card">
+  <div class="rank">#5</div>
+  <div class="repo-header">
+    <a href="https://github.com/deepseek-ai/3FS" target="_blank" rel="noopener" class="repo-name">deepseek-ai/3FS</a>
+    <div class="repo-meta">
+      <span class="lang"><span class="lang-dot" style="background:#f34b7d"></span>C++</span>
+      <span class="stars">⭐ 12,155</span>
+      <span class="weekly">📈 1,383 stars this week</span>
+    </div>
+  </div>
+  <p class="repo-desc">A high-performance distributed file system designed to address the challenges of AI training and inference workloads.</p>
+  <div class="summary-block"><details>
+  <summary><strong>#5 deepseek-ai/3FS — AI学習・推論特化の超高速分散ファイル基盤</strong></summary>
+  <ul>
+    <li>何ができるか：大規模AIモデルのトレーニングと推論における超高スループットなI/O要求を処理。</li>
+    <li>なぜ注目：DeepSeekが自社インフラで実証した、ボトルネックを排除する先進的C++実装。</li>
+    <li>活用ポイント：オンプレミスやクラウドで大規模分散GPUクラスタを構築・運用する基盤として導入。</li>
+  </ul>
+  <p>【詳細】Fire-Flyer File System（3FS）は、AIワークロードの厳しいストレージ要件に応える分散ファイルシステムです。SSDの並列性能と高速ネットワークを限界まで引き出し、チェックポイント保存やデータローディングの待ち時間を大幅に削減します。（130字）</p>
+  <p><a href="https://github.com/deepseek-ai/3FS">⭐ GitHubで見る（総スター: 12,155 / 今週: 1,383）</a></p>
+</details></div>
+</div>
+<div class="repo-card">
+  <div class="rank">#6</div>
+  <div class="repo-header">
+    <a href="https://github.com/danieldaeschle/rusty-teams" target="_blank" rel="noopener" class="repo-name">danieldaeschle/rusty-teams</a>
+    <div class="repo-meta">
+      <span class="lang"><span class="lang-dot" style="background:#dea584"></span>Rust</span>
+      <span class="stars">⭐ 3,778</span>
+      <span class="weekly">📈 2,253 stars this week</span>
+    </div>
+  </div>
+  <p class="repo-desc">A fast, native Microsoft Teams chat client.</p>
+  <div class="summary-block"><details>
+  <summary><strong>#6 danieldaeschle/rusty-teams — Rust製の超軽量・高速なTeamsクライアント</strong></summary>
+  <ul>
+    <li>何ができるか：リソース消費の大きい公式クライアントに代わり、超軽量にMicrosoft Teamsチャットを利用。</li>
+    <li>なぜ注目：Electronを排除し、Rustによるネイティブ実装で起動速度と省メモリ性能を極限まで追求。</li>
+    <li>活用ポイント：低スペック端末や複数アプリ起動時のPC負荷軽減、快適な業務コミュニケーションの実現。</li>
+  </ul>
+  <p>【詳細】重厚になりがちな公式Teamsアプリの代替を目指すネイティブクライアントです。無駄なオーバーヘッドを削ぎ落とし、チャット体験の軽快さを最重要視しています。開発マシンのメモリを節約したいエンジニアにとって魅力的な選択肢となります。（124字）</p>
+  <p><a href="https://github.com/danieldaeschle/rusty-teams">⭐ GitHubで見る（総スター: 3,778 / 今週: 2,253）</a></p>
+</details></div>
+</div>
+<div class="repo-card">
+  <div class="rank">#7</div>
+  <div class="repo-header">
+    <a href="https://github.com/Ray-lea/Argus" target="_blank" rel="noopener" class="repo-name">Ray-lea/Argus</a>
+    <div class="repo-meta">
+      <span class="lang"><span class="lang-dot" style="background:#dea584"></span>Rust</span>
+      <span class="stars">⭐ 32,976</span>
+      <span class="weekly">📈 11,708 stars this week</span>
+    </div>
+  </div>
+  <p class="repo-desc">现代 Windows 任务管理器 · A modern task manager for Windows, built with Rust and GPUI Kit.</p>
+  <div class="summary-block"><details>
+  <summary><strong>#7 Ray-lea/Argus — RustとGPUIで構築されたモダンタスクマネージャ</strong></summary>
+  <ul>
+    <li>何ができるか：Windows環境のプロセス監視、リソース使用状況の確認を高レスポンスで実行。</li>
+    <li>なぜ注目：Zedエディタでも使われるGPUI KitをRustから採用し、美麗なUIと爆速描画を両立。</li>
+    <li>活用ポイント：開発環境のプロファイリングや、モダンGUIアプリケーション設計のリファレンスに。</li>
+  </ul>
+  <p>【詳細】Argusは、標準のWindowsタスクマネージャーをより洗練されたUIと高速な動作で置き換えるツールです。GPUアクセラレーションを効かせた滑らかな描画と、Rustならではの堅牢なシステム情報取得処理が特徴で、GUI開発の教材としても優れています。（133字）</p>
+  <p><a href="https://github.com/Ray-lea/Argus">⭐ GitHubで見る（総スター: 32,976 / 今週: 11,708）</a></p>
+</details></div>
+</div>
+<div class="repo-card">
+  <div class="rank">#8</div>
+  <div class="repo-header">
+    <a href="https://github.com/google-gemini/gemini-skills" target="_blank" rel="noopener" class="repo-name">google-gemini/gemini-skills</a>
+    <div class="repo-meta">
+      <span class="lang"><span class="lang-dot" style="background:#3572A5"></span>Python</span>
+      <span class="stars">⭐ 7,768</span>
+      <span class="weekly">📈 2,379 stars this week</span>
+    </div>
+  </div>
+  <p class="repo-desc">Skills for the Gemini API, SDK and model/agent interactions</p>
+  <div class="summary-block"><details>
+  <summary><strong>#8 google-gemini/gemini-skills — Geminiエージェント機能を拡張する公式スキル集</strong></summary>
+  <ul>
+    <li>何ができるか：Google Gemini APIおよびSDKを用いたエージェント向けカスタム機能・ツールを迅速に実装。</li>
+    <li>なぜ注目：Google公式が主導する、Geminiエコシステムでの実用的な拡張モジュール群。</li>
+    <li>活用ポイント：自作チャットボットや社内自動化ワークフローへの特定機能追加、SDK活用スキルの習得。</li>
+  </ul>
+  <p>【詳細】Geminiモデルと連携して外部操作や推論タスクを補助するためのスキル実装集です。Function Callingなどを簡潔に扱える仕組みが整っており、Geminiを活用したAIエージェント開発を大幅に効率化できます。公式ならではの信頼性の高さも魅力です。（132字）</p>
+  <p><a href="https://github.com/google-gemini/gemini-skills">⭐ GitHubで見る（総スター: 7,768 / 今週: 2,379）</a></p>
+</details></div>
+</div>
+<div class="repo-card">
+  <div class="rank">#9</div>
+  <div class="repo-header">
+    <a href="https://github.com/twobirdsfly/Hentai-Park" target="_blank" rel="noopener" class="repo-name">twobirdsfly/Hentai-Park</a>
+    <div class="repo-meta">
+      <span class="lang"><span class="lang-dot" style="background:#2b7489"></span>TypeScript</span>
+      <span class="stars">⭐ 24,391</span>
+      <span class="weekly">📈 7,768 stars this week</span>
+    </div>
+  </div>
+  <p class="repo-desc">跨平台成人内容聚合客户端：图集、视频、音声、小说与游戏资源，支持聚合搜索、排行榜、阅读播放、订阅追更、离线下载与隐私保护 | Cross-platform adult content client for images, videos, asmr, novels and game resources; unified search, rankings, reading, playback, subscriptions, offline downloads and privacy controls</p>
+  <div class="summary-block"><details>
+  <summary><strong>#9 twobirdsfly/Hentai-Park — マルチメディア対応のコンテンツ統合クライアント</strong></summary>
+  <ul>
+    <li>何ができるか：画像、動画、音声、小説などの複数ソースを一元検索・閲覧・オフライン管理。</li>
+    <li>なぜ注目：クロスプラットフォーム対応に加え、徹底したプライバシー保護や購読管理機能を実装。</li>
+    <li>活用ポイント：大量のメディアファイルをローカルで安全かつ効率的に整理・管理する手法の研究。</li>
+  </ul>
+  <p>【詳細】多様なメディアコンテンツを統合的に扱えるTypeScript製の多機能デスクトップクライアントです。統一された検索・ランキング表示に加え、バックグラウンドでのオフライン保存や追新購読、閲覧履歴の暗号化など、実用的なメディア管理機能が網羅されています。（131字）</p>
+  <p><a href="https://github.com/twobirdsfly/Hentai-Park">⭐ GitHubで見る（総スター: 24,391 / 今週: 7,768）</a></p>
+</details></div>
+</div>
+<div class="repo-card">
+  <div class="rank">#10</div>
+  <div class="repo-header">
+    <a href="https://github.com/fastrepl/anarlog" target="_blank" rel="noopener" class="repo-name">fastrepl/anarlog</a>
+    <div class="repo-meta">
+      <span class="lang"><span class="lang-dot" style="background:#dea584"></span>Rust</span>
+      <span class="stars">⭐ 13,284</span>
+      <span class="weekly">📈 2,823 stars this week</span>
+    </div>
+  </div>
+  <p class="repo-desc">Open-source, local-first AI notepad for private meetings. Bot-free, local SQLite, BYOK & native Rust/GPUI alternative to Granola.</p>
+  <div class="summary-block"><details>
+  <summary><strong>#10 fastrepl/anarlog — ローカル完結型で安全なRust製AI議事録ノート</strong></summary>
+  <ul>
+    <li>何ができるか：外部ボットを会議に参加させず、ローカル環境でセキュアに音声をテキスト化・議事録生成。</li>
+    <li>なぜ注目：ローカルSQLiteと自前APIキー方式（BYOK）を採用し、機密情報を完全にローカル保持。</li>
+    <li>活用ポイント：社外秘ミーティングの自動要約、情報漏洩リスクをゼロに抑えた社内AI運用の実現。</li>
+  </ul>
+  <p>【詳細】Granolaのセキュアな代替となるオープンソースのAI議事録アプリです。RustとGPUIによるネイティブな高速動作に加え、プライバシーを最優先にした設計となっており、機密性の高い商談や社内会議の記録・要約自動化に最適なツールです。（124字）</p>
+  <p><a href="https://github.com/fastrepl/anarlog">⭐ GitHubで見る（総スター: 13,284 / 今週: 2,823）</a></p>
+</details></div>
+</div>
+</main>
+</body>
+</html>
