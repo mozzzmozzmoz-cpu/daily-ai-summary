@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GitHub Top 10 — 12月25日</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=DM+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0a; --surface: #141414; --border: #2a2a2a;
+    --text: #e8e8e8; --muted: #888; --accent: #ff4444;
+  }
+  @media (prefers-color-scheme: light) {
+    :root { --bg: #f5f5f5; --surface: #fff; --border: #e0e0e0; --text: #111; --muted: #666; }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font-family: 'DM Sans', system-ui, sans-serif; }
+  header {
+    border-bottom: 3px solid var(--accent); padding: 16px 24px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  header h1 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.7rem; font-weight: 800; letter-spacing: -0.02em;
+  }
+  header h1 span { color: var(--accent); }
+  .header-right { display: flex; align-items: center; gap: 12px; }
+  .date-badge {
+    font-size: 0.75rem; color: var(--muted);
+    padding: 4px 10px; border: 1px solid var(--border); border-radius: 4px;
+  }
+  .back-link { color: var(--muted); font-size: 0.85rem; text-decoration: none; }
+  .back-link:hover { color: var(--text); }
+  main { max-width: 800px; margin: 0 auto; padding: 24px; }
+  .repo-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 10px; padding: 20px; margin-bottom: 16px;
+    transition: border-color 0.15s;
+  }
+  .repo-card:hover { border-color: var(--accent); }
+  .rank {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 2.2rem; font-weight: 800; color: var(--accent);
+    line-height: 1; margin-bottom: 6px;
+  }
+  .repo-name {
+    font-size: 1.1rem; font-weight: 700;
+    color: var(--text); text-decoration: none;
+  }
+  .repo-name:hover { color: var(--accent); }
+  .repo-meta {
+    display: flex; gap: 14px; margin-top: 6px;
+    font-size: 0.8rem; color: var(--muted); align-items: center; flex-wrap: wrap;
+  }
+  .lang { display: flex; align-items: center; gap: 4px; }
+  .lang-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+  .stars { color: #f1c40f; }
+  .weekly { color: #2ecc71; font-weight: 600; }
+  .repo-desc { margin: 10px 0 0; font-size: 0.88rem; color: var(--muted); line-height: 1.5; }
+  .summary-block { margin-top: 14px; }
+  .summary-block details {}
+  .summary-block summary {
+    cursor: pointer; font-weight: 600; font-size: 0.9rem;
+    list-style: none; padding: 8px 0; display: flex; align-items: flex-start; gap: 6px;
+  }
+  .summary-block summary::-webkit-details-marker { display: none; }
+  .summary-block summary::before { content: "▶"; color: var(--accent); font-size: 0.65rem; margin-top: 3px; flex-shrink: 0; }
+  .summary-block details[open] summary::before { content: "▼"; }
+  .summary-block ul { margin: 8px 0 8px 20px; font-size: 0.87rem; line-height: 1.75; }
+  .summary-block ul li { margin-bottom: 4px; }
+  .summary-block p { font-size: 0.87rem; line-height: 1.7; margin-top: 8px; color: var(--muted); }
+  .summary-block a { color: var(--accent); text-decoration: none; }
+  .summary-block a:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+<header>
+  <h1>⭐ GitHub <span>Top 10</span></h1>
+  <div class="header-right">
+    <span class="date-badge">12月25日 週間</span>
+    <a href="../index.html" class="back-link">← Archive</a>
+  </div>
+</header>
+<main>
+
+<div class="repo-card">
+  <div class="rank">#1</div>
+  <div class="repo-header">
+    <a href="https://github.com/Leonxlnx/cinetic" target="_blank" rel="noopener" class="repo-name">Leonxlnx/cinetic</a>
+    <div class="repo-meta">
+      <span class="lang"><span class="lang-dot" style="background:#2b7489"></span>TypeScript</span>
+      <span class="stars">⭐ 12,350</span>
+      <span class="weekly">📈 9,476 stars this week</span>
+    </div>
+  </div>
+  <p class="repo-desc">Cinematic launch films and motion design from code, directed by your coding agent.</p>
+  <div class="summary-block"><details>
+  <summary><strong>#1 Leonxlnx/cinetic — AIがコードから製品映像を作る動画生成ツール</strong>
+  <ul>
+    <li>何ができるか：コード記述とAI指示のみでプロ品質の製品発表動画やモーションデザインを自動レンダリング</li>
+    <li>なぜ注目：コーディングエージェント主導でカメラワークや演出を制御し、動画編集ソフトなしで制作完結</li>
+    <li>活用ポイント：個人開発プロダクトのプロモーション動画作成やSNS向けローンチ動画の内製化・コスト削減</li>
+  </ul>
+  <p>【詳細】Web標準技術やコードベースの定義を利用し、AIエージェントがディレクターとなってシネマティックな製品PVを出力します。デザイン資産から自動でモーショングラフィックスを構築できるため、高額な動画外注費をかけずにハイクオリティな製品ローンチを実現したいエンジニアに最適です。（138字）</p>
+  <p><a href="https://github.com/Leonxlnx/cinetic">⭐ GitHubで見る（総スター: 12,350 / 今週: 9,476）</a></p>
+</details></div>
+</div>
+<div class="repo-card">
+  <div class="rank">#2</div>
+  <div class="repo-header">
+    <a href="https://github.com/deepseek-ai/3FS" target="_blank" rel="noopener" class="repo-name">deepseek-ai/3FS</a>
+    <div class="repo-meta">
+      <span class="lang"><span class="lang-dot" style="background:#f34b7d"></span>C++</span>
+      <span class="stars">⭐ 12,704</span>
+      <span class="weekly">📈 2,094 stars this week</span>
+    </div>
+  </div>
+  <p class="repo-desc">A high-performance distributed file system designed to address the challenges of AI training and inference workloads.</p>
+  <div class="summary-block"><details>
+  <summary><strong>#2 deepseek-ai/3FS — AI学習と推論を極限まで加速する超高速分散FS</strong>
+  <ul>
+    <li>何ができるか：大規模AIモデルの学習・推論ワークロードに特化した高スループット分散ファイルシステム</li>
+    <li>なぜ注目：DeepSeekが自社の大規模インフラ向けに設計・最適化し、高いI/O効率と低遅延を実現</li>
+    <li>活用ポイント：オンプレミスやプライベートクラウドでのLLM事前学習・ファインチューニングのパイプライン最適化</li>
+  </ul>
+  <p>【詳細】AI特有の大量データ読み込みや頻繁なチェックポイント保存によるI/Oボトルネックを解消するためにC++で実装された分散ストレージです。ハードウェア性能を最大限引き出すアーキテクチャが採用されており、クラスタ全体のGPU稼働率向上に直結する基盤として注目を集めています。（138字）</p>
+  <p><a href="https://github.com/deepseek-ai/3FS">⭐ GitHubで見る（総スター: 12,704 / 今週: 2,094）</a></p>
+</details></div>
+</div>
+<div class="repo-card">
+  <div class="rank">#3</div>
+  <div class="repo-header">
+    <a href="https://github.com/fastrepl/anarlog" target="_blank" rel="noopener" class="repo-name">fastrepl/anarlog</a>
+    <div class="repo-meta">
+      <span class="lang"><span class="lang-dot" style="background:#dea584"></span>Rust</span>
+      <span class="stars">⭐ 14,201</span>
+      <span class="weekly">📈 3,757 stars this week</span>
+    </div>
+  </div>
+  <p class="repo-desc">Open-source, local-first AI notepad for private meetings. Bot-free, local SQLite, BYOK & native Rust/GPUI alternative to Granola.</p>
+  <div class="summary-block"><details>
+  <summary><strong>#3 fastrepl/anarlog — 会議ボット不要・完全ローカルのRust製AI議事録</strong>
+  <ul>
+    <li>何ができるか：会議の録音・文字起こし・要約をすべてローカル環境で処理するプライベートAIノート</li>
+    <li>なぜ注目：外部ボットの参加が不要でSQLite＋Rust/GPUIによる超軽量動作、BYOK対応で情報漏洩を防止</li>
+    <li>活用ポイント：機密性の高い商談や社内ミーティングの議事録自動作成、個人タスク抽出の効率化</li>
+  </ul>
+  <p>【詳細】Granolaの代替として設計されたローカルファーストな会議アシスタントです。通話アプリに外部ボットを招待することなくPCの音声を直接キャプチャし、手元で安全に管理・要約します。高速描画フレームワークGPUI採用による軽快なUIと、厳格なデータ主権の維持を両立しています。（136字）</p>
+  <p><a href="https://github.com/fastrepl/anarlog">⭐ GitHubで見る（総スター: 14,201 / 今週: 3,757）</a></p>
+</details></div>
+</div>
+<div class="repo-card">
+  <div class="rank">#4</div>
+  <div class="repo-header">
+    <a href="https://github.com/shanraisshan/claude-code-best-practice" target="_blank" rel="noopener" class="repo-name">shanraisshan/claude-code-best-practice</a>
+    <div class="repo-meta">
+      <span class="lang"><span class="lang-dot" style="background:#e34c26"></span>HTML</span>
+      <span class="stars">⭐ 75,695</span>
+      <span class="weekly">📈 3,798 stars this week</span>
+    </div>
+  </div>
+  <p class="repo-desc">from vibe coding to agentic engineering - practice makes claude perfect</p>
+  <div class="summary-block"><details>
+  <summary><strong>#4 shanraisshan/claude-code-best-practice — Claude Code実践ノウハウ集</strong>
+  <ul>
+    <li>何ができるか：Anthropicの公式CLI「Claude Code」を最大限活用するための体系的な実践ガイド</li>
+    <li>なぜ注目：単なるコード補完を超え、自律型エンジニアリングエージェントとして活用する具体手順を網羅</li>
+    <li>活用ポイント：設計から実装・テストまでの自律化ワークフロー構築、チーム開発でのプロンプト統一</li>
+  </ul>
+  <p>【詳細】話題のClaude Codeを用いた開発を「バイブスコーディング」から「本格的エージェント工学」へ昇華させるための実践知が凝縮されています。コンテキスト管理や的確なプロンプト設計、自律実行時のエラー制御など、日々の開発速度を爆発的に高めるノウハウが体系化されています。（134字）</p>
+  <p><a href="https://github.com/shanraisshan/claude-code-best-practice">⭐ GitHubで見る（総スター: 75,695 / 今週: 3,798）</a></p>
+</details></div>
+</div>
+<div class="repo-card">
+  <div class="rank">#5</div>
+  <div class="repo-header">
+    <a href="https://github.com/kalil0321/reverse-api-engineer" target="_blank" rel="noopener" class="repo-name">kalil0321/reverse-api-engineer</a>
+    <div class="repo-meta">
+      <span class="lang"><span class="lang-dot" style="background:#3572A5"></span>Python</span>
+      <span class="stars">⭐ 10,086</span>
+      <span class="weekly">📈 3,416 stars this week</span>
+    </div>
+  </div>
+  <p class="repo-desc">Reverse engineer any website into a typed API client. Works with Claude Code, Codex, Cursor and OpenCode.</p>
+  <div class="summary-block"><details>
+  <summary><strong>#5 kalil0321/reverse-api-engineer — 既存サイトから型付きAPIを自動抽出</strong>
+  <ul>
+    <li>何ができるか：任意のWebサイトの通信をリバースエンジニアリングし、型安全なAPIクライアントを自動生成</li>
+    <li>なぜ注目：Claude CodeやCursor等のコーディングAIと連携し、非公開APIのスキーマを瞬時にコード化</li>
+    <li>活用ポイント：スクレイピングが困難なサイトからの自動データ収集、非公式連携ツールの高速プロトタイピング</li>
+  </ul>
+  <p>【詳細】ブラウザ通信をキャプチャ・解析し、TypeScriptなどの型付きAPIコードへと自動変換するPythonツールです。API仕様書が存在しないサービスでも、AIエージェントに解析させることで手戻りなく堅牢な連携コードを生成できるため、副業開発や自動化案件で絶大な威力を発揮します。（139字）</p>
+  <p><a href="https://github.com/kalil0321/reverse-api-engineer">⭐ GitHubで見る（総スター: 10,086 / 今週: 3,416）</a></p>
+</details></div>
+</div>
+<div class="repo-card">
+  <div class="rank">#6</div>
+  <div class="repo-header">
+    <a href="https://github.com/google-gemini/gemini-skills" target="_blank" rel="noopener" class="repo-name">google-gemini/gemini-skills</a>
+    <div class="repo-meta">
+      <span class="lang"><span class="lang-dot" style="background:#3572A5"></span>Python</span>
+      <span class="stars">⭐ 8,059</span>
+      <span class="weekly">📈 2,406 stars this week</span>
+    </div>
+  </div>
+  <p class="repo-desc">Skills for the Gemini API, SDK and model/agent interactions</p>
+  <div class="summary-block"><details>
+  <summary><strong>#6 google-gemini/gemini-skills — Gemini公式の機能拡張スキルコレクション</strong>
+  <ul>
+    <li>何ができるか：Gemini APIおよびSDKと連携するAIエージェント向けの拡張ツール・スキル機能群</li>
+    <li>なぜ注目：Google公式リポジトリによる高品質な実装例で、モデル対話やエージェント連携を標準化</li>
+    <li>活用ポイント：社内システムや外部SaaSとGeminiを接続する自作エージェントの迅速な構築・運用</li>
+  </ul>
+  <p>【詳細】Geminiの大規模マルチモーダルモデルが現実のシステムと対話しタスクを遂行するための「スキル」を集約したリポジトリです。構造化されたツール呼び出しやコンテキスト注入の実装パターンが示されており、エンタープライズ向けの堅牢なGeminiエージェントを構築する基盤になります。（137字）</p>
+  <p><a href="https://github.com/google-gemini/gemini-skills">⭐ GitHubで見る（総スター: 8,059 / 今週: 2,406）</a></p>
+</details></div>
+</div>
+<div class="repo-card">
+  <div class="rank">#7</div>
+  <div class="repo-header">
+    <a href="https://github.com/openai/plugins" target="_blank" rel="noopener" class="repo-name">openai/plugins</a>
+    <div class="repo-meta">
+      <span class="lang"><span class="lang-dot" style="background:#f1e05a"></span>JavaScript</span>
+      <span class="stars">⭐ 13,078</span>
+      <span class="weekly">📈 2,416 stars this week</span>
+    </div>
+  </div>
+  <p class="repo-desc">OpenAI Plugins</p>
+  <div class="summary-block"><details>
+  <summary><strong>#7 openai/plugins — OpenAI公式ChatGPTプラグイン開発リソース</strong>
+  <ul>
+    <li>何ができるか：ChatGPTを外部サービスと双方向接続するプラグインの開発仕様・サンプル実装</li>
+    <li>なぜ注目：OpenAIの公式リポジトリであり、エージェントが外部APIを安全に呼び出す標準規約を提示</li>
+    <li>活用ポイント：自社サービスやAPIをLLMエコシステムに組み込むためのインターフェース設計</li>
+  </ul>
+  <p>【詳細】ChatGPTが外部APIと通信して最新情報の取得やアクション代行を行うための公式サンプル集です。マニフェスト定義やOpenAPI仕様との連動手法が詳しく示されており、現在主流となりつつある各種エージェントプロトコルやMCP設計の基礎理解にも欠かせない重要資産です。（135字）</p>
+  <p><a href="https://github.com/openai/plugins">⭐ GitHubで見る（総スター: 13,078 / 今週: 2,416）</a></p>
+</details></div>
+</div>
+<div class="repo-card">
+  <div class="rank">#8</div>
+  <div class="repo-header">
+    <a href="https://github.com/Ray-lea/Argus" target="_blank" rel="noopener" class="repo-name">Ray-lea/Argus</a>
+    <div class="repo-meta">
+      <span class="lang"><span class="lang-dot" style="background:#dea584"></span>Rust</span>
+      <span class="stars">⭐ 36,198</span>
+      <span class="weekly">📈 11,887 stars this week</span>
+    </div>
+  </div>
+  <p class="repo-desc">现代 Windows 任务管理器 · A modern task manager for Windows, built with Rust and GPUI Kit.</p>
+  <div class="summary-block"><details>
+  <summary><strong>#8 Ray-lea/Argus — RustとGPUIで爆速動作する次世代タスクマネージャー</strong>
+  <ul>
+    <li>何ができるか：Windowsのプロセス、リソース使用量、サービスをリアルタイムで監視・管理</li>
+    <li>なぜ注目：RustとZedエディタ発のUIフレームワーク「GPUI」を採用し、極めて低い負荷と美麗UIを実現</li>
+    <li>活用ポイント：重い開発環境でのリソース枯渇監視、ネイティブデスクトップアプリ開発の技術的リファレンス</li>
+  </ul>
+  <p>【詳細】Windows標準のタスクマネージャーに代わる超軽量・高速なオープンソースツールです。GPUI Kitを活用した滑らかな描画とRustならではの安全・高パフォーマンスなシステム連携が特徴で、細かなプロセス追跡を直感的なモダンUIで行えるため、日常の開発マシン管理が快適になります。（138字）</p>
+  <p><a href="https://github.com/Ray-lea/Argus">⭐ GitHubで見る（総スター: 36,198 / 今週: 11,887）</a></p>
+</details></div>
+</div>
+<div class="repo-card">
+  <div class="rank">#9</div>
+  <div class="repo-header">
+    <a href="https://github.com/HKUDS/Vibe-Trading" target="_blank" rel="noopener" class="repo-name">HKUDS/Vibe-Trading</a>
+    <div class="repo-meta">
+      <span class="lang"><span class="lang-dot" style="background:#3572A5"></span>Python</span>
+      <span class="stars">⭐ 43,442</span>
+      <span class="weekly">📈 3,183 stars this week</span>
+    </div>
+  </div>
+  <p class="repo-desc">"Vibe-Trading: Your Personal Trading Agent"</p>
+  <div class="summary-block"><details>
+  <summary><strong>#9 HKUDS/Vibe-Trading — 個人向けマルチモーダル自律型投資AIエージェント</strong>
+  <ul>
+    <li>何ができるか：ニュース、チャート、SNSセンチメントを統合解析し、自動でトレード判断・執行を支援</li>
+    <li>なぜ注目：香港大学研究室発の学術的アプローチに基づき、市場の「雰囲気（Vibe）」とテクニカル分析を融合</li>
+    <li>活用ポイント：仮想通貨や株式取引の自動化、複数情報源に基づくクオンツ分析・アラートシステムの構築</li>
+  </ul>
+  <p>【詳細】市場データだけでなくSNSの言及やニュースの文脈までマルチモーダルに読み解き、個人の投資行動を自律的に補助するトレードエージェントです。複雑な市場環境でも感情に左右されず、複数の分析戦略を動的に組み合わせて最適な投資判断を導くアーキテクチャが実装されています。（134字）</p>
+  <p><a href="https://github.com/HKUDS/Vibe-Trading">⭐ GitHubで見る（総スター: 43,442 / 今週: 3,183）</a></p>
+</details></div>
+</div>
+<div class="repo-card">
+  <div class="rank">#10</div>
+  <div class="repo-header">
+    <a href="https://github.com/sickn33/agentic-awesome-skills" target="_blank" rel="noopener" class="repo-name">sickn33/agentic-awesome-skills</a>
+    <div class="repo-meta">
+      <span class="lang"><span class="lang-dot" style="background:#3572A5"></span>Python</span>
+      <span class="stars">⭐ 54,921</span>
+      <span class="weekly">📈 3,231 stars this week</span>
+    </div>
+  </div>
+  <p class="repo-desc">3,946+ reusable AI agent skills for Claude Code, Codex, Cursor and Gemini CLI. AAS Core adds local catalog discovery, agent-owned selection and plan preview. CLI, MCP and plugins.</p>
+  <div class="summary-block"><details>
+  <summary><strong>#10 sickn33/agentic-awesome-skills — 4000近いAIエージェントスキル集</strong>
+  <ul>
+    <li>何ができるか：Claude Code、Cursor、Gemini CLI等で即座に再利用できる3,900以上の拡張スキル群</li>
+    <li>なぜ注目：MCP対応に加え、ローカル検出やエージェント自身によるスキル選定、実行前プレビューを搭載</li>
+    <li>活用ポイント：開発・リサーチ・データ処理などあらゆる作業をAIエージェントに任せる自動化フローの即時構築</li>
+  </ul>
+  <p>【詳細】AIエージェントに多様な能力を授けるメガリポジトリです。Git操作、DB接続、クラウド連携など膨大なスキルがカタログ化されており、エージェントが必要な機能を自ら選んで計画プレビューを行えます。CLIやMCP経由で各種AIツールに容易に組み込めるため、業務自動化の即戦力になります。（140字）</p>
+  <p><a href="https://github.com/sickn33/agentic-awesome-skills">⭐ GitHubで見る（総スター: 54,921 / 今週: 3,231）</a></p>
+</details></div>
+</div>
+</main>
+</body>
+</html>
