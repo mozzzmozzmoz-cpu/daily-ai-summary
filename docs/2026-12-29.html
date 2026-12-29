@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Digest — 2026-12-29</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root {
+  --bg:#0c0c0c; --sur:#141414; --rule:#232323;
+  --txt:#f0f0f0; --txt2:#888; --txt3:#444;
+  --lime:#ccff00; --lime2:#1a2200;
+  --c-3dai:#ff4444; --c-image:#bf5af2; --c-biz:#ff9f0a;
+  --c-japan:#0a84ff; --c-llm:#30d158; --c-news:#636366;
+}
+@media(prefers-color-scheme:light){
+  :root:not([data-theme=dark]){
+    --bg:#f0f0ee; --sur:#fff; --rule:#d8d8d5;
+    --txt:#111; --txt2:#666; --txt3:#aaa;
+    --lime:#5c7a00; --lime2:#edf5c0;
+  }
+}
+:root[data-theme=light]{
+  --bg:#f0f0ee; --sur:#fff; --rule:#d8d8d5;
+  --txt:#111; --txt2:#666; --txt3:#aaa;
+  --lime:#5c7a00; --lime2:#edf5c0;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{font-size:15px}
+body{font-family:'DM Sans',system-ui,sans-serif;background:var(--bg);color:var(--txt);min-height:100vh}
+a{color:var(--lime);text-decoration:none}
+a:hover{text-decoration:underline}
+ 
+/* header */
+header{background:var(--bg);border-bottom:1px solid var(--rule);position:sticky;top:0;z-index:100}
+.hdr-top{display:flex;align-items:center;gap:16px;justify-content:space-between;padding:12px 20px;max-width:1200px;margin:0 auto}
+.wordmark{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:1.5rem;letter-spacing:-.01em;text-transform:uppercase;color:var(--txt)}
+.wordmark span{color:var(--lime)}
+.hdr-meta{font-family:'IBM Plex Mono',monospace;font-size:.65rem;color:var(--txt3);letter-spacing:.08em;text-transform:uppercase}
+.theme-btn{background:transparent;border:1px solid var(--rule);color:var(--txt2);border-radius:4px;padding:5px 10px;font-size:.72rem;cursor:pointer}
+.theme-btn:hover{border-color:var(--txt2)}
+.filter-row{border-top:1px solid var(--rule);overflow-x:auto;scrollbar-width:none}
+.filter-row::-webkit-scrollbar{display:none}
+.filter-inner{display:flex;max-width:1200px;margin:0 auto;padding:0 20px}
+.ftab{flex-shrink:0;padding:9px 14px;font-size:.75rem;font-weight:500;color:var(--txt2);border-bottom:2px solid transparent;cursor:pointer;transition:color .15s,border-color .15s;white-space:nowrap;user-select:none}
+.ftab:hover{color:var(--txt)}
+.ftab.active{color:var(--txt);border-bottom-color:var(--lime)}
+ 
+/* page */
+.page{max-width:1200px;margin:0 auto;padding:0 20px 60px}
+.dateline{padding:28px 0 20px;display:flex;align-items:baseline;gap:16px;border-bottom:1px solid var(--rule)}
+.dl-main{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:2.6rem;text-transform:uppercase;letter-spacing:-.01em;line-height:1;color:var(--txt)}
+.dl-sub{font-family:'IBM Plex Mono',monospace;font-size:.68rem;color:var(--txt3);letter-spacing:.1em;text-transform:uppercase}
+.back-lnk{margin-left:auto;font-size:.78rem;color:var(--txt2);display:flex;align-items:center;gap:5px;flex-shrink:0}
+.back-lnk:hover{color:var(--lime);text-decoration:none}
+ 
+/* grid */
+.news-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--rule);margin-top:1px}
+.card{background:var(--bg);transition:background .15s}
+.card:hover{background:var(--sur)}
+.card.filtered{display:none}
+ 
+/* magazine sizing */
+.card[data-size=large]{grid-column:span 2;grid-row:span 2}
+.card[data-size=large] .card-img{aspect-ratio:4/3}
+.card[data-size=wide]{grid-column:span 2}
+.card[data-size=wide] .card-img{aspect-ratio:21/9}
+.card[data-size=small] .card-img{aspect-ratio:16/9}
+ 
+/* details / summary */
+details{height:100%;display:flex;flex-direction:column}
+details summary{list-style:none;cursor:pointer;height:100%;display:flex;flex-direction:column}
+details summary::-webkit-details-marker{display:none}
+ 
+/* card image */
+.card-img{width:100%;overflow:hidden;flex-shrink:0;position:relative}
+.card-real-img{width:100%;height:100%;object-fit:cover;display:block;position:absolute;inset:0}
+ 
+/* category gradients (fallback when no real image) */
+.card[data-cat=3dai]  .card-img{background:radial-gradient(ellipse 80% 80% at 30% 40%,#3d0a0a 0%,#0c0c0c 60%),radial-gradient(ellipse 50% 60% at 72% 65%,#6b1212 0%,transparent 50%)}
+.card[data-cat=image] .card-img{background:radial-gradient(ellipse 90% 70% at 20% 30%,#2d0d4f 0%,#0c0c0c 55%),radial-gradient(ellipse 50% 80% at 78% 60%,#4a1272 0%,transparent 50%)}
+.card[data-cat=biz]   .card-img{background:radial-gradient(ellipse 80% 80% at 40% 40%,#3d2200 0%,#0c0c0c 60%),radial-gradient(ellipse 60% 50% at 75% 65%,#6b3d00 0%,transparent 50%)}
+.card[data-cat=japan] .card-img{background:radial-gradient(ellipse 80% 70% at 30% 35%,#001a3d 0%,#0c0c0c 60%),radial-gradient(ellipse 60% 60% at 72% 70%,#003b7a 0%,transparent 45%)}
+.card[data-cat=llm]   .card-img{background:radial-gradient(ellipse 80% 80% at 25% 35%,#062610 0%,#0c0c0c 60%),radial-gradient(ellipse 60% 60% at 72% 65%,#0d4820 0%,transparent 50%)}
+.card[data-cat=news]  .card-img{background:radial-gradient(ellipse 80% 70% at 35% 40%,#1a1a1a 0%,#0c0c0c 60%),radial-gradient(ellipse 50% 50% at 70% 65%,#2e2e2e 0%,transparent 50%)}
+.card-img::after{content:'';position:absolute;width:40%;height:40%;top:20%;left:15%;border-radius:50%;filter:blur(28px);opacity:.5}
+.card[data-cat=3dai]  .card-img::after{background:#ff4444}
+.card[data-cat=image] .card-img::after{background:#bf5af2}
+.card[data-cat=biz]   .card-img::after{background:#ff9f0a}
+.card[data-cat=japan] .card-img::after{background:#0a84ff}
+.card[data-cat=llm]   .card-img::after{background:#30d158}
+.card[data-cat=news]  .card-img::after{background:#888}
+ 
+/* light mode gradients */
+:root[data-theme=light] .card[data-cat=3dai]  .card-img,
+:root[data-theme=light] .card[data-cat=image] .card-img,
+:root[data-theme=light] .card[data-cat=biz]   .card-img,
+:root[data-theme=light] .card[data-cat=japan] .card-img,
+:root[data-theme=light] .card[data-cat=llm]   .card-img,
+:root[data-theme=light] .card[data-cat=news]  .card-img{filter:brightness(2.5) saturate(.5)}
+ 
+/* card body (text section) */
+.card-body{padding:14px 16px 16px;flex:1;display:flex;flex-direction:column;gap:6px}
+.card[data-size=large] .card-body{padding:18px 20px 20px}
+.cat-tag{font-family:'IBM Plex Mono',monospace;font-size:.62rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase}
+.card[data-cat=3dai]  .cat-tag{color:var(--c-3dai)}
+.card[data-cat=image] .cat-tag{color:var(--c-image)}
+.card[data-cat=biz]   .cat-tag{color:var(--c-biz)}
+.card[data-cat=japan] .cat-tag{color:var(--c-japan)}
+.card[data-cat=llm]   .cat-tag{color:var(--c-llm)}
+.card[data-cat=news]  .cat-tag{color:var(--c-news)}
+.card-title{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:1.15rem;line-height:1.2;color:var(--txt);text-wrap:balance}
+.card[data-size=large] .card-title{font-size:1.9rem;line-height:1.1}
+.card[data-size=wide]  .card-title{font-size:1.4rem}
+.card:hover .card-title{color:var(--lime)}
+.expand-hint{margin-top:auto;font-size:.72rem;color:var(--txt3);display:flex;align-items:center;gap:3px}
+.chev{transition:transform .2s;display:inline-block}
+details[open] .chev{transform:rotate(90deg)}
+ 
+/* expanded body */
+.expand-body{border-top:1px solid var(--rule);padding:18px 16px 20px;background:var(--sur)}
+.card[data-size=large] .expand-body,.card[data-size=wide] .expand-body{padding:20px 20px 24px;display:grid;grid-template-columns:1fr 1fr;gap:0 32px}
+.expand-body ul{list-style:none;padding:0;display:flex;flex-direction:column;gap:8px;margin-bottom:14px}
+.expand-body li{display:flex;gap:8px;font-size:.85rem;line-height:1.55;color:var(--txt)}
+.expand-body li::before{content:counter(li);counter-increment:li;font-family:'IBM Plex Mono',monospace;font-size:.68rem;font-weight:500;color:var(--lime);flex-shrink:0;margin-top:2px;min-width:14px}
+.expand-body ul{counter-reset:li}
+.expand-body p{font-size:.85rem;line-height:1.65;color:var(--txt2);margin-bottom:12px}
+.expand-body a{color:var(--lime);font-weight:500;font-size:.82rem}
+.expand-body a:hover{text-decoration:underline}
+ 
+/* footer */
+.page-foot{font-size:.72rem;color:var(--txt3);margin-top:32px;text-align:center;font-family:'IBM Plex Mono',monospace}
+ 
+/* responsive */
+@media(max-width:900px){
+  .news-grid{grid-template-columns:repeat(2,1fr)}
+  .card[data-size=large]{grid-column:span 2}
+  .card[data-size=wide]{grid-column:span 2}
+  .card[data-size=large] .expand-body,.card[data-size=wide] .expand-body{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+  .news-grid{grid-template-columns:1fr}
+  .card[data-size=large],.card[data-size=wide]{grid-column:span 1;grid-row:span 1}
+  .dl-main{font-size:1.8rem}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="hdr-top">
+    <div class="wordmark">AI<span>.</span>DIGEST</div>
+    <div class="hdr-meta">毎朝 07:00 JST 自動配信</div>
+    <button class="theme-btn" onclick="(function(){var r=document.documentElement;r.setAttribute('data-theme',r.getAttribute('data-theme')==='light'?'dark':'light')})()">☀ / ☾</button>
+  </div>
+  <div class="filter-row">
+    <div class="filter-inner" id="fb">
+      <div class="ftab active" data-f="all">すべて</div>
+      <div class="ftab" data-f="3dai">🔴 3大AI</div>
+      <div class="ftab" data-f="image">🎨 画像・動画</div>
+      <div class="ftab" data-f="biz">💼 実務・副業</div>
+      <div class="ftab" data-f="japan">🇯🇵 日本のAI</div>
+      <div class="ftab" data-f="llm">🧠 LLM技術</div>
+      <div class="ftab" data-f="news">📰 一般ニュース</div>
+    </div>
+  </div>
+</header>
+<div class="page">
+  <div class="dateline">
+    <div><div class="dl-sub">2026-12-29</div><div class="dl-main">今日のAIニュース</div></div>
+    <div class="dl-sub" style="align-self:flex-end;margin-bottom:5px">8件</div>
+    <a href="index.html" class="back-lnk">‹ 一覧</a>
+  </div>
+  <div class="news-grid" id="grid">
+<article class="card" data-cat="news" data-size="large">
+  <details>
+    <summary>
+      <div class="card-img"><img class="card-real-img" src="https://storage.googleapis.com/gweb-uniblog-publish-prod/images/2027_hero.max-600x600.format-webp.webp" alt="" loading="lazy"></div>
+      <div class="card-body">
+        <div class="cat-tag">📰 一般AIニュース</div>
+        <div class="card-title">トランプ米大統領、対中AI半導体輸出規制法案の成立を容認</div>
+        <div class="expand-hint">詳細 <span class="chev">›</span></div>
+      </div>
+    </summary>
+    <div class="expand-body">
+      <ul>
+    <li>要点1：トランプ大統領は対中AI半導体規制法案への署名を拒否したものの、拒否権を行使せずそのまま成立させる方針を表明。</li>
+    <li>要点2：米中関係悪化への懸念を示し「誤った政策」と批判しつつも、議会との対立を避け規制法案が自動的に発効する見通し。</li>
+    <li>要点3：半導体銘柄やAIインフラ企業への投資判断、およびサプライチェーンの再編動向を注視すべき局面。</li>
+  </ul>
+  <p>【詳細】CNBCやTruth Socialでの投稿によると、トランプ氏は新法案が米中関係に深刻な損害を与えると主張。しかし大統領署名を行わずに放置することで、憲法の規定に基づき自動的に法案が成立する見通しとなった。この輸出管理近代化法は先端AIチップの対中流出を一段と厳格に制限するもので、NVIDIAをはじめとする半導体サプライチェーンやクラウド各社の業績、国際地政学リスクに直結する極めて重大な動きである。</p>
+  <p><a href="https://www.theverge.com/ai-artificial-intelligence/1062867/trump-export-controls-modernization-act">📎 詳細を見る（出典：AI | The Verge）</a></p>
+    </div>
+  </details>
+</article>
+<article class="card" data-cat="llm" data-size="small">
+  <details>
+    <summary>
+      <div class="card-img"><img class="card-real-img" src="https://www.kdnuggets.com/wp-content/uploads/KDN-Shittu-5-Open-Source-AI-Monitoring-Tools.png" alt="" loading="lazy"></div>
+      <div class="card-body">
+        <div class="cat-tag">🧠 LLM・モデル技術</div>
+        <div class="card-title">Metaの最新「Muse Spark」とLlamaの性能比較</div>
+        <div class="expand-hint">詳細 <span class="chev">›</span></div>
+      </div>
+    </summary>
+    <div class="expand-body">
+      <ul>
+    <li>要点1：Metaが開発を進める最新AIモデル「Muse Spark」と主力「Llama」シリーズの性能・特性を徹底比較。</li>
+    <li>要点2：推論・ツール利用に特化したエージェント性能と汎用オープンモデルとしての使い分けが浮き彫りに。</li>
+    <li>要点3：自社システムやエージェント構築時の基盤モデル選定において、コストと精度の最適解を判断可能。</li>
+  </ul>
+  <p>【詳細】Metaのモデル開発戦略において、従来の汎用型オープンモデルであるLlamaシリーズに対し、マルチステップ推論やエージェント的タスク実行に強みを持つとされるMuse Sparkがどのような優位性を持つかが焦点となっている。開発者コミュニティでは、オープンウェイトの恩恵を活かしたオンプレミス運用と、高度な自律的ワークフローへの組み込みの双方で最適なアーキテクチャの選定が本格化している。</p>
+  <p><a href="https://news.google.com/rss/articles/CBMiWEFVX3lxTFBGZmVJd2FVeGVOVW5WZTVWR2xPa2NOR2RIclk3VjZrRGdrQjJBRnN0dHhqdi1iN1pady1Ndi1JRXRjY3NvT21aTTg4SkVMYkFiYS1la1ZNR3I?oc=5">📎 詳細を見る（出典："AI agent reasoning agentic multi-step tool use 2026" - Google News）</a></p>
+    </div>
+  </details>
+</article>
+<article class="card" data-cat="biz" data-size="small">
+  <details>
+    <summary>
+      <div class="card-img"></div>
+      <div class="card-body">
+        <div class="cat-tag">💼 実務・副業・トレンド</div>
+        <div class="card-title">AIエージェント監視・デバッグ向け推奨OSSツール5選</div>
+        <div class="expand-hint">詳細 <span class="chev">›</span></div>
+      </div>
+    </summary>
+    <div class="expand-body">
+      <ul>
+    <li>要点1：Langfuse、Opik、OpenLLMetry、MLflow、Laminarの5大OSSを同一エージェントで比較検証。</li>
+    <li>要点2：自律型エージェントのトレーシングや評価環境のセルフホスト導入が容易になり、開発効率が向上。</li>
+    <li>要点3：商用監視ツールのAPI課金を削減しつつ、セキュアな社内LLMアプリ運用を低コストで実現可能。</li>
+  </ul>
+  <p>【詳細】マルチステップのツール利用や複雑な推論を行うAIエージェントの普及に伴い、トレーシングと評価基盤の整備が急務となっている。記事では同一のサンプルエージェントを用いて各ツールの導入手順や可視化機能を検証。データプライバシーを重視する企業にとって、セルフホスト可能なオープンソースツールは運用保守コストを大幅に抑えつつ本番運用の信頼性を高める実践的な選択肢となる。</p>
+  <p><a href="https://www.kdnuggets.com/5-open-source-tools-to-debug-and-monitor-ai-agents">📎 詳細を見る（出典：KDnuggets）</a></p>
+    </div>
+  </details>
+</article>
+<article class="card" data-cat="biz" data-size="wide">
+  <details>
+    <summary>
+      <div class="card-img"></div>
+      <div class="card-body">
+        <div class="cat-tag">💼 実務・副業・トレンド</div>
+        <div class="card-title">構造化データ抽出で格安LLMと特化モデルの精度を比較</div>
+        <div class="expand-hint">詳細 <span class="chev">›</span></div>
+      </div>
+    </summary>
+    <div class="expand-body">
+      <ul>
+    <li>要点1：低価格帯の軽量LLMや特化型モデル計10種以上で非構造化文書からのデータ抽出精度を実証検証。</li>
+    <li>要点2：最安価なモデルでも高い抽出精度が得られるケースが多く、APIコストの大幅削減が可能に。</li>
+    <li>要点3：スクレイピングや文書解析副業において、高額な最上位モデルを使わず運用利回りを最大化できる。</li>
+  </ul>
+  <p>【詳細】記事では低コストLLMと専用の抽出モデルを対象に、実世界の文書から構造化データを抜き出すベンチマークを実施。モデルごとのプロンプト追従性やJSON出力の安定性、トークン単価あたりの費用対効果が比較されている。業務自動化や帳票処理パイプラインを構築する際、必ずしも高価なフロンティアモデルを常用する必要はなく、タスクに応じた適切なモデル選定が開発コスト抑制の鍵を握る。</p>
+  <p><a href="https://towardsdatascience.com/extraction-models-vs-cheap-llms-what-you-get-for-the-lower-price/">📎 詳細を見る（出典：Towards Data Science）</a></p>
+    </div>
+  </details>
+</article>
+<article class="card" data-cat="biz" data-size="small">
+  <details>
+    <summary>
+      <div class="card-img"></div>
+      <div class="card-body">
+        <div class="cat-tag">💼 実務・副業・トレンド</div>
+        <div class="card-title">記号1つでLLM評価が激変：ベンチマーク評価の落とし穴</div>
+        <div class="expand-hint">詳細 <span class="chev">›</span></div>
+      </div>
+    </summary>
+    <div class="expand-body">
+      <ul>
+    <li>要点1：ファイル名や等号（=）の有無といった微細な差で、Claude等の合格率が大幅に変動する現象を報告。</li>
+    <li>要点2：同点スコアの処理ルールやファイル名の命名バイアスが、モデル評価結果を歪めるリスクを浮き彫りに。</li>
+    <li>要点3：プロンプト評価や社内ベンチマーク設計時、些細な入力差による評価ブレを排除する検証設計が必須。</li>
+  </ul>
+  <p>【詳細】あるベンチマークにおいて、タイブレーク判定における「=」記号の扱いにより、ファイル名の違いが正解率にマイナス26からプラス117ポイントもの劇的な乖離を生じさせることが判明した。LLMが持つ学習データの先入観や、評価スクリプト自体の実装の脆弱性が客観的なモデル評価を阻害する実例であり、実務でLLMのA/Bテストや精度検証を行うエンジニアにとって見過ごせない重要な知見である。</p>
+  <p><a href="https://towardsdatascience.com/did-a-chatgpt-filename-hurt-the-pass-rate-it-depends-on-one-equals-sign/">📎 詳細を見る（出典：Towards Data Science）</a></p>
+    </div>
+  </details>
+</article>
+<article class="card" data-cat="news" data-size="wide">
+  <details>
+    <summary>
+      <div class="card-img"></div>
+      <div class="card-body">
+        <div class="cat-tag">📰 一般AIニュース</div>
+        <div class="card-title">AI生成文の氾濫が出版・文学界を直撃、信頼揺らぐ文化の危機</div>
+        <div class="expand-hint">詳細 <span class="chev">›</span></div>
+      </div>
+    </summary>
+    <div class="expand-body">
+      <ul>
+    <li>要点1：大手新聞のオピニオン欄から文学賞、Web小説までAI生成物が侵食し、著作取り下げ事例も多発。</li>
+    <li>要点2：テキストの真贋判定が困難となり、読者と出版エコシステムの間で信頼崩壊の危機が深刻化。</li>
+    <li>要点3：ライター・コンテンツ発信者は、AIには出せない固有の体験や一次情報の価値強化が不可欠。</li>
+  </ul>
+  <p>【詳細】AIによる執筆が文芸誌や主要メディアにまで急速に浸透し、AI使用が発覚した書籍の出版停止や文学賞受賞作への疑惑など波紋が広がっている。誰でも高品質な文章を大量生成できるようになった結果、「人間が書いた言葉」に対する普遍的な信用が揺らぎ始めている。コンテンツビジネスにおいて、生成AI活用と透明性・信頼性の担保をいかに両立させるかが最大の業界課題となっている。</p>
+  <p><a href="https://www.theverge.com/tech/1062023/pangram-ai-writing-2026">📎 詳細を見る（出典：AI | The Verge）</a></p>
+    </div>
+  </details>
+</article>
+<article class="card" data-cat="news" data-size="small">
+  <details>
+    <summary>
+      <div class="card-img"></div>
+      <div class="card-body">
+        <div class="cat-tag">📰 一般AIニュース</div>
+        <div class="card-title">受信トレイのAI完全委任へ：エージェントが変えるメール管理</div>
+        <div class="expand-hint">詳細 <span class="chev">›</span></div>
+      </div>
+    </summary>
+    <div class="expand-body">
+      <ul>
+    <li>要点1：不要メールの削除や配信停止、重要メッセージの要約・返信を担う自律エージェントの導入が進行。</li>
+    <li>要点2：単なる自動分類からマルチステップで行動するエージェントへと進化し、日常のタスク負荷を軽減。</li>
+    <li>要点3：メール管理の自動化フロー構築により、ナレッジワーカーや副業者の業務時間を劇的に圧縮可能。</li>
+  </ul>
+  <p>【詳細】日々のメール処理に追われる現代人に向けて、AIエージェントに受信トレイの管理を完全に任せる取り組みが現実味を帯びている。ChatGPTや各社エージェントが連携し、不要な購読解除や重要メールのフィルタリング、下書き作成まで自律的に代行する。プライバシーや誤判断のリスクを管理しつつ、ルーチンワークをエージェントに手放すことで、個人が本質的なコア業務に集中できる環境が整いつつある。</p>
+  <p><a href="https://www.theverge.com/ai-artificial-intelligence/1062169/gmail-ai-inbox-meta-muse-chatgpt-dots-agents">📎 詳細を見る（出典：AI | The Verge）</a></p>
+    </div>
+  </details>
+</article>
+<article class="card" data-cat="3dai" data-size="small">
+  <details>
+    <summary>
+      <div class="card-img"></div>
+      <div class="card-body">
+        <div class="cat-tag">🔴 3大AI</div>
+        <div class="card-title">Google検索の新機能で新年の目標達成を支援する6つの方法</div>
+        <div class="expand-hint">詳細 <span class="chev">›</span></div>
+      </div>
+    </summary>
+    <div class="expand-body">
+      <ul>
+    <li>要点1：Google検索のAI機能を活用し、フィットネスや学習などの新年の目標を継続・達成する手法を解説。</li>
+    <li>要点2：生成AIによる対話型検索や関連ツールの統合により、ユーザーの個人的な意思決定支援を強化。</li>
+    <li>要点3：日常の自己投資やスキルアップ計画にAI検索を組み込むことで、目標管理の効率化を図れる。</li>
+  </ul>
+  <p>【詳細】Google公式ブログが公開した本記事では、検索プラットフォーム上のAI機能を用いて習慣化や目標達成を維持するための実用的なアプローチを紹介している。健康管理、スキル習得、家計改善などの計画策定から進捗支援まで、検索バーを起点に最適なリソースやステップを提示する。単なる情報収集ツールから、ユーザーの行動変容を支えるパーソナルアシスタントへの進化を示す事例である。</p>
+  <p><a href="https://blog.google/products-and-platforms/products/search/new-years-resolutions-tips-2027/">📎 詳細を見る（出典：AI）</a></p>
+    </div>
+  </details>
+</article>
+  </div>
+  <p class="page-foot">自動生成 by Gemini + GitHub Actions</p>
+</div>
+<script>
+document.getElementById('fb').addEventListener('click',function(e){
+  var t=e.target.closest('[data-f]');if(!t)return;
+  var f=t.dataset.f;
+  document.querySelectorAll('.ftab').forEach(function(x){x.classList.remove('active')});
+  t.classList.add('active');
+  document.querySelectorAll('.card').forEach(function(c){
+    c.classList.toggle('filtered',f!=='all'&&c.dataset.cat!==f);
+  });
+});
+</script>
+</body>
+</html>

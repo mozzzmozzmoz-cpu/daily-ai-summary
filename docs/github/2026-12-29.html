@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GitHub Top 10 — 12月29日</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=DM+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0a; --surface: #141414; --border: #2a2a2a;
+    --text: #e8e8e8; --muted: #888; --accent: #ff4444;
+  }
+  @media (prefers-color-scheme: light) {
+    :root { --bg: #f5f5f5; --surface: #fff; --border: #e0e0e0; --text: #111; --muted: #666; }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font-family: 'DM Sans', system-ui, sans-serif; }
+  header {
+    border-bottom: 3px solid var(--accent); padding: 16px 24px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  header h1 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.7rem; font-weight: 800; letter-spacing: -0.02em;
+  }
+  header h1 span { color: var(--accent); }
+  .header-right { display: flex; align-items: center; gap: 12px; }
+  .date-badge {
+    font-size: 0.75rem; color: var(--muted);
+    padding: 4px 10px; border: 1px solid var(--border); border-radius: 4px;
+  }
+  .back-link { color: var(--muted); font-size: 0.85rem; text-decoration: none; }
+  .back-link:hover { color: var(--text); }
+  main { max-width: 800px; margin: 0 auto; padding: 24px; }
+  .repo-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 10px; padding: 20px; margin-bottom: 16px;
+    transition: border-color 0.15s;
+  }
+  .repo-card:hover { border-color: var(--accent); }
+  .rank {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 2.2rem; font-weight: 800; color: var(--accent);
+    line-height: 1; margin-bottom: 6px;
+  }
+  .repo-name {
+    font-size: 1.1rem; font-weight: 700;
+    color: var(--text); text-decoration: none;
+  }
+  .repo-name:hover { color: var(--accent); }
+  .repo-meta {
+    display: flex; gap: 14px; margin-top: 6px;
+    font-size: 0.8rem; color: var(--muted); align-items: center; flex-wrap: wrap;
+  }
+  .lang { display: flex; align-items: center; gap: 4px; }
+  .lang-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+  .stars { color: #f1c40f; }
+  .weekly { color: #2ecc71; font-weight: 600; }
+  .repo-desc { margin: 10px 0 0; font-size: 0.88rem; color: var(--muted); line-height: 1.5; }
+  .summary-block { margin-top: 14px; }
+  .summary-block details {}
+  .summary-block summary {
+    cursor: pointer; font-weight: 600; font-size: 0.9rem;
+    list-style: none; padding: 8px 0; display: flex; align-items: flex-start; gap: 6px;
+  }
+  .summary-block summary::-webkit-details-marker { display: none; }
+  .summary-block summary::before { content: "▶"; color: var(--accent); font-size: 0.65rem; margin-top: 3px; flex-shrink: 0; }
+  .summary-block details[open] summary::before { content: "▼"; }
+  .summary-block ul { margin: 8px 0 8px 20px; font-size: 0.87rem; line-height: 1.75; }
+  .summary-block ul li { margin-bottom: 4px; }
+  .summary-block p { font-size: 0.87rem; line-height: 1.7; margin-top: 8px; color: var(--muted); }
+  .summary-block a { color: var(--accent); text-decoration: none; }
+  .summary-block a:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+<header>
+  <h1>⭐ GitHub <span>Top 10</span></h1>
+  <div class="header-right">
+    <span class="date-badge">12月29日 週間</span>
+    <a href="../index.html" class="back-link">← Archive</a>
+  </div>
+</header>
+<main>
+
+<div class="repo-card">
+  <div class="rank">#1</div>
+  <div class="repo-header">
+    <a href="https://github.com/Thysrael/Horizon" target="_blank" rel="noopener" class="repo-name">Thysrael/Horizon</a>
+    <div class="repo-meta">
+      <span class="lang"><span class="lang-dot" style="background:#3572A5"></span>Python</span>
+      <span class="stars">⭐ 22,877</span>
+      <span class="weekly">📈 6,163 stars this week</span>
+    </div>
+  </div>
+  <p class="repo-desc">📡 Your personal AI news radar. Less noise, more signal. | 用 AI 构建你专属的新闻雷达</p>
+  <div class="summary-block"><details>
+  <summary><strong>#1 Thysrael/Horizon — AIがニュースを収集・要約するパーソナル情報基盤</strong></summary>
+  <ul>
+    <li>何ができるか：複数のニュース媒体やSNSから情報を自動収集し、AIが要約・分類して配信</li>
+    <li>なぜ注目：情報過多を解消するため、ノイズを極限まで排除して重要シグナルのみを抽出する設計</li>
+    <li>活用ポイント：毎朝の業界動向チェックの自動化や、自社・競合のモニタリングパイプライン構築</li>
+  </ul>
+  <p>【詳細】RSSやSNSなどの分散したソースから最新情報をアグリゲーションし、LLMを活用して関心に合致したニュースだけを高精度に抽出・要約するツールです。大量の雑音に埋もれがちなエンジニア向けトレンドや特定トピックを効率的にキャッチアップでき、SlackやWebhook等への通知連携も容易です。（149字）</p>
+  <p><a href="https://github.com/Thysrael/Horizon">⭐ GitHubで見る（総スター: 22,877 / 今週: 6,163）</a></p>
+</details></div>
+</div>
+<div class="repo-card">
+  <div class="rank">#2</div>
+  <div class="repo-header">
+    <a href="https://github.com/google/GNM" target="_blank" rel="noopener" class="repo-name">google/GNM</a>
+    <div class="repo-meta">
+      <span class="lang"><span class="lang-dot" style="background:#3572A5"></span>Python</span>
+      <span class="stars">⭐ 11,123</span>
+      <span class="weekly">📈 5,340 stars this week</span>
+    </div>
+  </div>
+  <p class="repo-desc">An open ecosystem of parametric human models and perception stacks, starting with GNM Head.</p>
+  <div class="summary-block"><details>
+  <summary><strong>#2 google/GNM — Google発の人体パラメトリック3Dモデル基盤</strong></summary>
+  <ul>
+    <li>何ができるか：頭部をはじめとする人体形状の3D復元や高精度な知覚処理を実行</li>
+    <li>なぜ注目：Googleが公開したオープンな人体認識エコシステムで、高精度な「GNM Head」を提供</li>
+    <li>活用ポイント：AR/VRアバター生成、視線・表情推定、VTuber向けリアルタイム顔追従開発</li>
+  </ul>
+  <p>【詳細】Googleが主導する、人体の幾何学的モデリングとパーセプションスタックを統合したオープン基盤です。第1弾として頭部に特化したモデルが提供されており、画像や動画から精緻な3Dメッシュや表情パラメータを推定できます。空間コンピューティングやメタバース開発における基盤技術として期待されます。（148字）</p>
+  <p><a href="https://github.com/google/GNM">⭐ GitHubで見る（総スター: 11,123 / 今週: 5,340）</a></p>
+</details></div>
+</div>
+<div class="repo-card">
+  <div class="rank">#3</div>
+  <div class="repo-header">
+    <a href="https://github.com/kalil0321/reverse-api-engineer" target="_blank" rel="noopener" class="repo-name">kalil0321/reverse-api-engineer</a>
+    <div class="repo-meta">
+      <span class="lang"><span class="lang-dot" style="background:#3572A5"></span>Python</span>
+      <span class="stars">⭐ 14,808</span>
+      <span class="weekly">📈 7,825 stars this week</span>
+    </div>
+  </div>
+  <p class="repo-desc">Reverse engineer any website into a typed API client. Works with Claude Code, Codex, Cursor and OpenCode.</p>
+  <div class="summary-block"><details>
+  <summary><strong>#3 kalil0321/reverse-api-engineer — 任意のWeb通信から型付きAPIを自動生成するツール</strong></summary>
+  <ul>
+    <li>何ができるか：Webサイトのネットワーク通信を逆解析し、型安全なAPIクライアントコードを生成</li>
+    <li>なぜ注目：Claude CodeやCursor等のコーディングエージェントと連携して自動実装を完了</li>
+    <li>活用ポイント：非公開APIのリバースエンジニアリング、スクレイピングや自動化botの爆速構築</li>
+  </ul>
+  <p>【詳細】ブラウザの通信ログからエンドポイントやペイロード仕様を読み解き、TypeScriptやPythonの型付きSDKを自動生成する開発者向けツールです。エージェントツールと組み合わせることで、ドキュメントが存在しない社内システムや外部サービスの連携コード作成コストを大幅に削減できます。（146字）</p>
+  <p><a href="https://github.com/kalil0321/reverse-api-engineer">⭐ GitHubで見る（総スター: 14,808 / 今週: 7,825）</a></p>
+</details></div>
+</div>
+<div class="repo-card">
+  <div class="rank">#4</div>
+  <div class="repo-header">
+    <a href="https://github.com/Leonxlnx/cinetic" target="_blank" rel="noopener" class="repo-name">Leonxlnx/cinetic</a>
+    <div class="repo-meta">
+      <span class="lang"><span class="lang-dot" style="background:#2b7489"></span>TypeScript</span>
+      <span class="stars">⭐ 15,304</span>
+      <span class="weekly">📈 6,968 stars this week</span>
+    </div>
+  </div>
+  <p class="repo-desc">Cinematic launch films and motion design from code, directed by your coding agent.</p>
+  <div class="summary-block"><details>
+  <summary><strong>#4 Leonxlnx/cinetic — AIエージェントとコードで創る動画制作フレームワーク</strong></summary>
+  <ul>
+    <li>何ができるか：コード記述により映画クオリティのプロダクト動画やモーションデザインを生成</li>
+    <li>なぜ注目：コーディングエージェントが監督となり、プロンプトとコードで映像制作を完結</li>
+    <li>活用ポイント：プロダクト発売時のPR動画やSNS向けプロモーション動画の自動量産</li>
+  </ul>
+  <p>【詳細】TypeScriptベースのコード定義から映画のようなローンチ映像を生み出すフレームワークです。動画編集ソフトを手動操作することなく、AIエージェントに指示を出すことでデザインからカメラワークまでをプログラムとして生成・プレビュー可能。デザインエンジニアの動画制作フローを一新します。（145字）</p>
+  <p><a href="https://github.com/Leonxlnx/cinetic">⭐ GitHubで見る（総スター: 15,304 / 今週: 6,968）</a></p>
+</details></div>
+</div>
+<div class="repo-card">
+  <div class="rank">#5</div>
+  <div class="repo-header">
+    <a href="https://github.com/deepseek-ai/3FS" target="_blank" rel="noopener" class="repo-name">deepseek-ai/3FS</a>
+    <div class="repo-meta">
+      <span class="lang"><span class="lang-dot" style="background:#f34b7d"></span>C++</span>
+      <span class="stars">⭐ 13,059</span>
+      <span class="weekly">📈 1,672 stars this week</span>
+    </div>
+  </div>
+  <p class="repo-desc">A high-performance distributed file system designed to address the challenges of AI training and inference workloads.</p>
+  <div class="summary-block"><details>
+  <summary><strong>#5 deepseek-ai/3FS — DeepSeek発のAI特化型超高速分散ファイルシステム</strong></summary>
+  <ul>
+    <li>何ができるか：大規模AIモデルの分散学習や高スループット推論に適したファイルストレージを提供</li>
+    <li>なぜ注目：DeepSeekが自社のLLM基盤を支える中核インフラ技術をC++実装でオープン化</li>
+    <li>活用ポイント：オンプレGPUクラスタのI/Oボトルネック解消や大規模データセット処理の高速化</li>
+  </ul>
+  <p>【詳細】AI学習および推論ワークロードにおける極限のI/O要求に応えるため設計された分散ファイルシステムです。高並行アクセス時の遅延を最小化し、数千台規模のGPUノードへ効率的にデータを供給します。最先端のAIインフラ構築を目指すインフラエンジニアにとって必携の参照実装です。（140字）</p>
+  <p><a href="https://github.com/deepseek-ai/3FS">⭐ GitHubで見る（総スター: 13,059 / 今週: 1,672）</a></p>
+</details></div>
+</div>
+<div class="repo-card">
+  <div class="rank">#6</div>
+  <div class="repo-header">
+    <a href="https://github.com/openhackai/OpenHack" target="_blank" rel="noopener" class="repo-name">openhackai/OpenHack</a>
+    <div class="repo-meta">
+      <span class="lang"><span class="lang-dot" style="background:#2b7489"></span>TypeScript</span>
+      <span class="stars">⭐ 6,506</span>
+      <span class="weekly">📈 2,828 stars this week</span>
+    </div>
+  </div>
+  <p class="repo-desc">The #1 Open Source Pentest Harness</p>
+  <div class="summary-block"><details>
+  <summary><strong>#6 openhackai/OpenHack — 侵入テストを自律実行するオープンソース評価基盤</strong></summary>
+  <ul>
+    <li>何ができるか：Webアプリケーションやインフラに対するペネトレーションテストの自動化</li>
+    <li>なぜ注目：セキュリティ診断プロセスをAIエージェントと統合し、標準化されたハーネスを提供</li>
+    <li>活用ポイント：CI/CDへの自律的脆弱性スキャンの組み込み、DevSecOps運用コストの低減</li>
+  </ul>
+  <p>【詳細】セキュリティ診断の自動化を目指すペネトレーションテスト用フレームワークです。AIエージェントがターゲットの偵察から脆弱性の検出、攻撃シナリオのシミュレーションまでを統括して実行。人間による手動診断の負担を軽減し、継続的なセキュリティ検証を開発ライフサイクルへ自然に統合できます。（145字）</p>
+  <p><a href="https://github.com/openhackai/OpenHack">⭐ GitHubで見る（総スター: 6,506 / 今週: 2,828）</a></p>
+</details></div>
+</div>
+<div class="repo-card">
+  <div class="rank">#7</div>
+  <div class="repo-header">
+    <a href="https://github.com/fastrepl/anarlog" target="_blank" rel="noopener" class="repo-name">fastrepl/anarlog</a>
+    <div class="repo-meta">
+      <span class="lang"><span class="lang-dot" style="background:#dea584"></span>Rust</span>
+      <span class="stars">⭐ 15,193</span>
+      <span class="weekly">📈 2,923 stars this week</span>
+    </div>
+  </div>
+  <p class="repo-desc">Open-source, local-first AI notepad for private meetings. Bot-free, local SQLite, BYOK & native Rust/GPUI alternative to Granola.</p>
+  <div class="summary-block"><details>
+  <summary><strong>#7 fastrepl/anarlog — Rust製ローカルファーストの高プライベートAI議事録</strong></summary>
+  <ul>
+    <li>何ができるか：外部ボットを会議に入れず、ローカルで安全に音声を文字起こし・要約</li>
+    <li>なぜ注目：RustとGPUIによる超軽量動作、SQLite保存、Granola代替のBYOK構成</li>
+    <li>活用ポイント：機密情報を含む商談・社内会議の自動要約、セキュアなナレッジベース構築</li>
+  </ul>
+  <p>【詳細】会議にボットを参加させずに端末内で動作する、プライバシー重視のAIノートアプリです。データはローカルのSQLiteに保存され、独自のAPIキー（BYOK）を用いて要約を実行。軽量なGUIフレームワークであるGPUIとRustにより、極めて高速かつ快適なUI体験を実現しています。（142字）</p>
+  <p><a href="https://github.com/fastrepl/anarlog">⭐ GitHubで見る（総スター: 15,193 / 今週: 2,923）</a></p>
+</details></div>
+</div>
+<div class="repo-card">
+  <div class="rank">#8</div>
+  <div class="repo-header">
+    <a href="https://github.com/HKUDS/Vibe-Trading" target="_blank" rel="noopener" class="repo-name">HKUDS/Vibe-Trading</a>
+    <div class="repo-meta">
+      <span class="lang"><span class="lang-dot" style="background:#3572A5"></span>Python</span>
+      <span class="stars">⭐ 44,653</span>
+      <span class="weekly">📈 3,228 stars this week</span>
+    </div>
+  </div>
+  <p class="repo-desc">"Vibe-Trading: Your Personal Trading Agent"</p>
+  <div class="summary-block"><details>
+  <summary><strong>#8 HKUDS/Vibe-Trading — 自律型パーソナルAIトレーディングエージェント</strong></summary>
+  <ul>
+    <li>何ができるか：金融データの分析から市場心理の把握、売買意思決定までを自律的に支援</li>
+    <li>なぜ注目：香港大学研究チーム発、LLMの推論力と市場の「空気感（Vibe）」を融合した取引設計</li>
+    <li>活用ポイント：暗号資産や株式の自動売買戦略の検証、副業アルゴリズムトレードへの応用</li>
+  </ul>
+  <p>【詳細】金融ニュース、市場データ、SNS上のセンチメントを総合的に判断し、取引戦略を自律構築するAIエージェントです。単なるテクニカル指標の計算にとどまらず、マクロ経済や市場のトレンド推論を組み合わせた高度な売買判断が可能。定量的投資パイプラインの構築に活用できます。（140字）</p>
+  <p><a href="https://github.com/HKUDS/Vibe-Trading">⭐ GitHubで見る（総スター: 44,653 / 今週: 3,228）</a></p>
+</details></div>
+</div>
+<div class="repo-card">
+  <div class="rank">#9</div>
+  <div class="repo-header">
+    <a href="https://github.com/hacksider/Deep-Live-Cam" target="_blank" rel="noopener" class="repo-name">hacksider/Deep-Live-Cam</a>
+    <div class="repo-meta">
+      <span class="lang"><span class="lang-dot" style="background:#3572A5"></span>Python</span>
+      <span class="stars">⭐ 103,011</span>
+      <span class="weekly">📈 2,978 stars this week</span>
+    </div>
+  </div>
+  <p class="repo-desc">real time face swap and one-click video deepfake with only a single image</p>
+  <div class="summary-block"><details>
+  <summary><strong>#9 hacksider/Deep-Live-Cam — 画像1枚で即座に顔交換できるディープフェイク</strong></summary>
+  <ul>
+    <li>何ができるか：単一の顔画像を指定するだけで、Webカメラや動画の顔をリアルタイムに入れ替え</li>
+    <li>なぜ注目：複雑な事前学習や大量データを必要とせず、ワンクリックで高精度に動作</li>
+    <li>活用ポイント：配信時のプライバシー保護、VTuber的リアルタイムアバター演出、映像プロトタイピング</li>
+  </ul>
+  <p>【詳細】わずか1枚の静止画をソースとして、Webカメラ映像や既存動画の顔を高精度にリアルタイムスワップできるツールです。セットアップの手軽さと高速な推論処理が評価され、累計10万スターを突破。配信表現の拡張や映像制作のPoCなど、多様なメディア用途で注目されています。（141字）</p>
+  <p><a href="https://github.com/hacksider/Deep-Live-Cam">⭐ GitHubで見る（総スター: 103,011 / 今週: 2,978）</a></p>
+</details></div>
+</div>
+<div class="repo-card">
+  <div class="rank">#10</div>
+  <div class="repo-header">
+    <a href="https://github.com/mlflow/mlflow" target="_blank" rel="noopener" class="repo-name">mlflow/mlflow</a>
+    <div class="repo-meta">
+      <span class="lang"><span class="lang-dot" style="background:#3572A5"></span>Python</span>
+      <span class="stars">⭐ 30,783</span>
+      <span class="weekly">📈 1,426 stars this week</span>
+    </div>
+  </div>
+  <p class="repo-desc">The open source AI engineering platform for agents, LLMs, and ML models. MLflow enables teams of all sizes to debug, evaluate, monitor, and optimize production-quality AI applications while controlling costs and managing access to models and data.</p>
+  <div class="summary-block"><details>
+  <summary><strong>#10 mlflow/mlflow — エージェントからLLMまで統合管理するML基盤</strong></summary>
+  <ul>
+    <li>何ができるか：機械学習モデルやLLM、AIエージェントの実験追跡、評価、デプロイ、監視</li>
+    <li>なぜ注目：AIエンジニアリング向けに大幅刷新され、AgentやLLMの評価・デバッグ機能を強化</li>
+    <li>活用ポイント：プロンプトやチェーンのバージョン管理、コスト追跡、本番運用の監視自動化</li>
+  </ul>
+  <p>【詳細】機械学習ライフサイクル管理のデファクトスタンダードであり、現在はLLMや複合AIエージェントの評価・監視にも完全対応しています。トレース機能やモデル評価スイートにより、コストと品質を両立したプロダクションAIアプリの構築を強力に支援。チーム開発における必須プラットフォームです。（145字）</p>
+  <p><a href="https://github.com/mlflow/mlflow">⭐ GitHubで見る（総スター: 30,783 / 今週: 1,426）</a></p>
+</details></div>
+</div>
+</main>
+</body>
+</html>
