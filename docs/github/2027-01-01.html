@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GitHub Top 10 — 1月1日</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=DM+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0a; --surface: #141414; --border: #2a2a2a;
+    --text: #e8e8e8; --muted: #888; --accent: #ff4444;
+  }
+  @media (prefers-color-scheme: light) {
+    :root { --bg: #f5f5f5; --surface: #fff; --border: #e0e0e0; --text: #111; --muted: #666; }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font-family: 'DM Sans', system-ui, sans-serif; }
+  header {
+    border-bottom: 3px solid var(--accent); padding: 16px 24px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  header h1 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.7rem; font-weight: 800; letter-spacing: -0.02em;
+  }
+  header h1 span { color: var(--accent); }
+  .header-right { display: flex; align-items: center; gap: 12px; }
+  .date-badge {
+    font-size: 0.75rem; color: var(--muted);
+    padding: 4px 10px; border: 1px solid var(--border); border-radius: 4px;
+  }
+  .back-link { color: var(--muted); font-size: 0.85rem; text-decoration: none; }
+  .back-link:hover { color: var(--text); }
+  main { max-width: 800px; margin: 0 auto; padding: 24px; }
+  .repo-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 10px; padding: 20px; margin-bottom: 16px;
+    transition: border-color 0.15s;
+  }
+  .repo-card:hover { border-color: var(--accent); }
+  .rank {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 2.2rem; font-weight: 800; color: var(--accent);
+    line-height: 1; margin-bottom: 6px;
+  }
+  .repo-name {
+    font-size: 1.1rem; font-weight: 700;
+    color: var(--text); text-decoration: none;
+  }
+  .repo-name:hover { color: var(--accent); }
+  .repo-meta {
+    display: flex; gap: 14px; margin-top: 6px;
+    font-size: 0.8rem; color: var(--muted); align-items: center; flex-wrap: wrap;
+  }
+  .lang { display: flex; align-items: center; gap: 4px; }
+  .lang-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+  .stars { color: #f1c40f; }
+  .weekly { color: #2ecc71; font-weight: 600; }
+  .repo-desc { margin: 10px 0 0; font-size: 0.88rem; color: var(--muted); line-height: 1.5; }
+  .summary-block { margin-top: 14px; }
+  .summary-block details {}
+  .summary-block summary {
+    cursor: pointer; font-weight: 600; font-size: 0.9rem;
+    list-style: none; padding: 8px 0; display: flex; align-items: flex-start; gap: 6px;
+  }
+  .summary-block summary::-webkit-details-marker { display: none; }
+  .summary-block summary::before { content: "▶"; color: var(--accent); font-size: 0.65rem; margin-top: 3px; flex-shrink: 0; }
+  .summary-block details[open] summary::before { content: "▼"; }
+  .summary-block ul { margin: 8px 0 8px 20px; font-size: 0.87rem; line-height: 1.75; }
+  .summary-block ul li { margin-bottom: 4px; }
+  .summary-block p { font-size: 0.87rem; line-height: 1.7; margin-top: 8px; color: var(--muted); }
+  .summary-block a { color: var(--accent); text-decoration: none; }
+  .summary-block a:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+<header>
+  <h1>⭐ GitHub <span>Top 10</span></h1>
+  <div class="header-right">
+    <span class="date-badge">1月1日 週間</span>
+    <a href="../index.html" class="back-link">← Archive</a>
+  </div>
+</header>
+<main>
+
+<div class="repo-card">
+  <div class="rank">#1</div>
+  <div class="repo-header">
+    <a href="https://github.com/Thysrael/Horizon" target="_blank" rel="noopener" class="repo-name">Thysrael/Horizon</a>
+    <div class="repo-meta">
+      <span class="lang"><span class="lang-dot" style="background:#3572A5"></span>Python</span>
+      <span class="stars">⭐ 24,987</span>
+      <span class="weekly">📈 8,402 stars this week</span>
+    </div>
+  </div>
+  <p class="repo-desc">📡 Your personal AI news radar. Less noise, more signal. | 用 AI 构建你专属的新闻雷达</p>
+  <div class="summary-block"><details>
+  <summary><strong>#1 Thysrael/Horizon — ノイズを排除する個人専用AIニュースレーダー</strong></summary>
+  <ul>
+    <li>何ができるか：Web上の膨大な情報源からAIが必要なニュースのみを抽出し要約・キュレーション</li>
+    <li>なぜ注目：情報のノイズを極小化し、有益なシグナルだけを個人に合わせてパーソナライズ抽出</li>
+    <li>活用ポイント：技術トレンド収集の完全自動化や社内Slack向け情報共有ボットの構築</li>
+  </ul>
+  <p>【詳細】あふれるWeb情報から質の高い一次情報や重要トピックのみを選別するパーソナルニュースアグリゲーターです。AIがユーザーの関心を学習し、無駄なトピックを徹底的に間引いてくれます。情報収集コストを劇的に下げ、最先端技術や業界動向を効率よくキャッチアップしたいエンジニアに最適です。</p>
+  <p><a href="https://github.com/Thysrael/Horizon">⭐ GitHubで見る（総スター: 24,987 / 今週: 8,402 stars this week）</a></p>
+</details></div>
+</div>
+<div class="repo-card">
+  <div class="rank">#2</div>
+  <div class="repo-header">
+    <a href="https://github.com/0x0funky/agent-sprite-forge" target="_blank" rel="noopener" class="repo-name">0x0funky/agent-sprite-forge</a>
+    <div class="repo-meta">
+      <span class="lang"><span class="lang-dot" style="background:#3572A5"></span>Python</span>
+      <span class="stars">⭐ 15,994</span>
+      <span class="weekly">📈 8,531 stars this week</span>
+    </div>
+  </div>
+  <p class="repo-desc">Agent skills that turn a request into 2D game art: characters, moves, maps, and now whole games you can play in the browser.</p>
+  <div class="summary-block"><details>
+  <summary><strong>#2 0x0funky/agent-sprite-forge — テキスト指示から2Dゲームアートと動作ゲームを生成</strong></summary>
+  <ul>
+    <li>何ができるか：自然言語の指示から2Dキャラ、モーション、マップ、ブラウザ遊戯可能なゲームを生成</li>
+    <li>なぜ注目：画像生成にとどまらず、動作ロジックを含むプレイアブルなゲームまで一気通貫で出力</li>
+    <li>活用ポイント：インディーゲーム開発のプロトタイプ作成や副業でのカジュアルゲーム量産</li>
+  </ul>
+  <p>【詳細】プロンプトを与えるだけで2Dゲーム用スプライトからアニメーション、マップ配置、さらにはブラウザ上でそのまま遊べるゲーム全体までを構築するAIエージェントです。アセット制作とゲーム実装の境界を溶かし、個人開発者がアイデアを即座に形にする強力な武器となります。</p>
+  <p><a href="https://github.com/0x0funky/agent-sprite-forge">⭐ GitHubで見る（総スター: 15,994 / 今週: 8,531 stars this week）</a></p>
+</details></div>
+</div>
+<div class="repo-card">
+  <div class="rank">#3</div>
+  <div class="repo-header">
+    <a href="https://github.com/kalil0321/reverse-api-engineer" target="_blank" rel="noopener" class="repo-name">kalil0321/reverse-api-engineer</a>
+    <div class="repo-meta">
+      <span class="lang"><span class="lang-dot" style="background:#3572A5"></span>Python</span>
+      <span class="stars">⭐ 17,381</span>
+      <span class="weekly">📈 7,424 stars this week</span>
+    </div>
+  </div>
+  <p class="repo-desc">Reverse engineer any website into a typed API client. Works with Claude Code, Codex, Cursor and OpenCode.</p>
+  <div class="summary-block"><details>
+  <summary><strong>#3 kalil0321/reverse-api-engineer — 任意サイトから型安全なAPIクライアントを逆生成</strong></summary>
+  <ul>
+    <li>何ができるか：任意のWebサイトの通信を解析し、型定義付きのAPIクライアントコードを自動生成</li>
+    <li>なぜ注目：Claude CodeやCursor等のAIコーディングツールと直結して解析からコード化まで自動化</li>
+    <li>活用ポイント：公式APIのないサービスの自動化、スクレイピング基盤の迅速な型安全実装</li>
+  </ul>
+  <p>【詳細】対象Webサイトのリバースエンジニアリングを行い、TypeScriptなどの型付きAPIクライアントを自動で仕立てるツールです。ブラウザ通信を分析してエンドポイントとスキーマを抽出し、CursorやClaude等のエディタ連携で即座に開発に組み込めるため、データ収集業務を大幅に効率化できます。</p>
+  <p><a href="https://github.com/kalil0321/reverse-api-engineer">⭐ GitHubで見る（総スター: 17,381 / 今週: 7,424 stars this week）</a></p>
+</details></div>
+</div>
+<div class="repo-card">
+  <div class="rank">#4</div>
+  <div class="repo-header">
+    <a href="https://github.com/opendatalab/MinerU" target="_blank" rel="noopener" class="repo-name">opendatalab/MinerU</a>
+    <div class="repo-meta">
+      <span class="lang"><span class="lang-dot" style="background:#3572A5"></span>Python</span>
+      <span class="stars">⭐ 90,623</span>
+      <span class="weekly">📈 4,706 stars this week</span>
+    </div>
+  </div>
+  <p class="repo-desc">Transforms complex documents like PDFs and Office docs into LLM-ready markdown/JSON for your Agentic workflows.</p>
+  <div class="summary-block"><details>
+  <summary><strong>#4 opendatalab/MinerU — 複雑文書をLLM向けMarkdown/JSONに変換</strong></summary>
+  <ul>
+    <li>何ができるか：PDFやOffice文書内の複雑な図表、数式、多段組みを構造化テキストへ高精度変換</li>
+    <li>なぜ注目：学術論文や企業報告書などレイアウト崩れが起きやすいPDFの解読精度が極めて優秀</li>
+    <li>活用ポイント：社内文書を対象とした高度なRAGシステムの構築やナレッジベース自動化</li>
+  </ul>
+  <p>【詳細】難解なレイアウトのPDFやOffice文書をLLMが理解しやすいMarkdownやJSONへと変換するデータ抽出ツールです。数式や表構造の認識力に優れており、文書処理エージェントの前処理パイプラインとして組み込むことで、LLMの回答精度と検索性を飛躍的に引き上げます。</p>
+  <p><a href="https://github.com/opendatalab/MinerU">⭐ GitHubで見る（総スター: 90,623 / 今週: 4,706 stars this week）</a></p>
+</details></div>
+</div>
+<div class="repo-card">
+  <div class="rank">#5</div>
+  <div class="repo-header">
+    <a href="https://github.com/Panniantong/Agent-Reach" target="_blank" rel="noopener" class="repo-name">Panniantong/Agent-Reach</a>
+    <div class="repo-meta">
+      <span class="lang"><span class="lang-dot" style="background:#3572A5"></span>Python</span>
+      <span class="stars">⭐ 131,795</span>
+      <span class="weekly">📈 8,475 stars this week</span>
+    </div>
+  </div>
+  <p class="repo-desc">Give your AI agent eyes to see the entire internet. Read & search Twitter, Reddit, YouTube, GitHub, Bilibili, XiaoHongShu — one CLI, zero API fees.</p>
+  <div class="summary-block"><details>
+  <summary><strong>#5 Panniantong/Agent-Reach — API不要でSNSを網羅探索できるAIブラウジング基盤</strong></summary>
+  <ul>
+    <li>何ができるか：Twitter、Reddit、YouTube、GitHub等の複数SNSを横断検索・閲覧</li>
+    <li>なぜ注目：高額な公式API料金を回避し、単一CLIから主要SNSのデータを無料で取得可能</li>
+    <li>活用ポイント：競合調査、トレンド定点観測、ソーシャルリスニングエージェントの開発</li>
+  </ul>
+  <p>【詳細】AIエージェントにWeb全体の検索能力を与えるツールです。X（旧Twitter）やReddit、YouTube、小紅書などの主要プラットフォームからAPI料金なしでデータを取得。単一のCLIインターフェースに統合されており、情報収集エージェントの外部検索モジュールとして極めて手軽に活用できます。</p>
+  <p><a href="https://github.com/Panniantong/Agent-Reach">⭐ GitHubで見る（総スター: 131,795 / 今週: 8,475 stars this week）</a></p>
+</details></div>
+</div>
+<div class="repo-card">
+  <div class="rank">#6</div>
+  <div class="repo-header">
+    <a href="https://github.com/BitterSecurity/Decepticon" target="_blank" rel="noopener" class="repo-name">BitterSecurity/Decepticon</a>
+    <div class="repo-meta">
+      <span class="lang"><span class="lang-dot" style="background:#3572A5"></span>Python</span>
+      <span class="stars">⭐ 33,231</span>
+      <span class="weekly">📈 9,499 stars this week</span>
+    </div>
+  </div>
+  <p class="repo-desc">Autonomous Hacking Agent for Red Team</p>
+  <div class="summary-block"><details>
+  <summary><strong>#6 BitterSecurity/Decepticon — レッドチーム向け自律型ハッキングAIエージェント</strong></summary>
+  <ul>
+    <li>何ができるか：侵入テストにおける脆弱性スキャンから攻撃パスの探索・実証までを自律実行</li>
+    <li>なぜ注目：熟練セキュリティエンジニアの思考プロセスを自律型エージェントとして自動化</li>
+    <li>活用ポイント：自社システムのセキュリティ監査自動化、ペネトレーションテストの省力化</li>
+  </ul>
+  <p>【詳細】レッドチーム業務を支援・自動化するために設計された攻撃特化型AIエージェントです。対象インフラの偵察から脆弱性の特定、攻撃シナリオの立案・試行を自律的に遂行します。セキュリティ検証の網羅性を高め、事前防御体制を構築したい企業やエンジニアから熱い視線を集めています。</p>
+  <p><a href="https://github.com/BitterSecurity/Decepticon">⭐ GitHubで見る（総スター: 33,231 / 今週: 9,499 stars this week）</a></p>
+</details></div>
+</div>
+<div class="repo-card">
+  <div class="rank">#7</div>
+  <div class="repo-header">
+    <a href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill" target="_blank" rel="noopener" class="repo-name">nextlevelbuilder/ui-ux-pro-max-skill</a>
+    <div class="repo-meta">
+      <span class="lang"><span class="lang-dot" style="background:#3572A5"></span>Python</span>
+      <span class="stars">⭐ 177,387</span>
+      <span class="weekly">📈 8,164 stars this week</span>
+    </div>
+  </div>
+  <p class="repo-desc">An AI skill that provides design intelligence for building professional UI/UX across multiple platforms.</p>
+  <div class="summary-block"><details>
+  <summary><strong>#7 nextlevelbuilder/ui-ux-pro-max-skill — 高品質UI/UX設計を自動化するAIデザイン基盤</strong></summary>
+  <ul>
+    <li>何ができるか：マルチプラットフォームに対応したプロ水準のUI/UX設計とコードを自動提案</li>
+    <li>なぜ注目：デザイン原則をプロンプトスキルとして体系化し、AIに洗練された画面設計を出力させる点</li>
+    <li>活用ポイント：個人開発アプリのUIブラッシュアップ、フロントエンド開発のプロトタイプ加速</li>
+  </ul>
+  <p>【詳細】LLMに対して洗練されたUI/UXデザイン知識を注入するための拡張スキル群です。Webやモバイルなど各プラットフォームに応じた配色、レイアウト、アクセシビリティのベストプラクティスを網羅しており、デザイン知識が乏しいエンジニアでもプロ級のインターフェースを素早く構築可能です。</p>
+  <p><a href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill">⭐ GitHubで見る（総スター: 177,387 / 今週: 8,164 stars this week）</a></p>
+</details></div>
+</div>
+<div class="repo-card">
+  <div class="rank">#8</div>
+  <div class="repo-header">
+    <a href="https://github.com/anhao/ai-pose-gallery-zh" target="_blank" rel="noopener" class="repo-name">anhao/ai-pose-gallery-zh</a>
+    <div class="repo-meta">
+      <span class="lang"><span class="lang-dot" style="background:#2b7489"></span>TypeScript</span>
+      <span class="stars">⭐ 13,739</span>
+      <span class="weekly">📈 2,643 stars this week</span>
+    </div>
+  </div>
+  <p class="repo-desc">Open-source AI Character Reference Workbench & ComfyUI Plugin — 4-in-1 gallery with 1,000 Original Character Sheets (3-view + outfit breakdown), Pose (Depth), Costume & Portrait + GPT Image, Gemini, Qwen, Doubao, PixAI & ComfyUI Studio (中文 / EN / ไทย)</p>
+  <div class="summary-block"><details>
+  <summary><strong>#8 anhao/ai-pose-gallery-zh — 1000種以上の三面図・ポーズを備えたAI作画支援基盤</strong></summary>
+  <ul>
+    <li>何ができるか：1,000体以上のキャラ三面図、衣装詳細、DepthポーズをComfyUI等で一元管理・利用</li>
+    <li>なぜ注目：キャラの一貫性を維持する参照データを豊富に備え、主要な生成AIモデルに対応</li>
+    <li>活用ポイント：ゲームや漫画のキャラデザイン固定、画像生成パイプラインの品質安定化</li>
+  </ul>
+  <p>【詳細】画像生成AIにおける最大の課題である「キャラクターの同一性保持」を解決するワークベンチです。詳細な三面図や衣装分解、ポーズ情報を1,000体分収録し、ComfyUIプラグインやGPT、Gemini等のAPIと連携可能。商業レベルのキャラクター生成プロセスを強力に支援します。</p>
+  <p><a href="https://github.com/anhao/ai-pose-gallery-zh">⭐ GitHubで見る（総スター: 13,739 / 今週: 2,643 stars this week）</a></p>
+</details></div>
+</div>
+<div class="repo-card">
+  <div class="rank">#9</div>
+  <div class="repo-header">
+    <a href="https://github.com/sergebulaev/linkedin-skills" target="_blank" rel="noopener" class="repo-name">sergebulaev/linkedin-skills</a>
+    <div class="repo-meta">
+      <span class="lang"><span class="lang-dot" style="background:#3572A5"></span>Python</span>
+      <span class="stars">⭐ 9,797</span>
+      <span class="weekly">📈 2,947 stars this week</span>
+    </div>
+  </div>
+  <p class="repo-desc">Claude skills for LinkedIn. 12 Claude Code and Codex skills that write human-sounding LinkedIn posts, craft comments that get noticed, analyze your feed, and build a publishing cadence, all from your terminal. Content engineering by Creative Content Crafts. MIT.</p>
+  <div class="summary-block"><details>
+  <summary><strong>#9 sergebulaev/linkedin-skills — 端末から自然なLinkedIn運用を自動化するAI</strong></summary>
+  <ul>
+    <li>何ができるか：Claude Code/Codexから自然な投稿文生成、有益コメント作成、フィード分析を実行</li>
+    <li>なぜ注目：AI特有の機械的な表現を排除し、読まれるコンテンツ設計と投稿ペース管理を端末完結</li>
+    <li>活用ポイント：グローバル向け個人ブランディングの自動化、発信活動の効率化による副業支援</li>
+  </ul>
+  <p>【詳細】LinkedInでのエンゲージメント向上に特化したClaude Code・Codex向けスキル集です。人間味のある高品質な投稿文の作成や、フィード分析に基づく投稿戦略の策定をターミナルから操作可能。海外市場に向けたテック発信やネットワーキングを効率化したいエンジニアに最適です。</p>
+  <p><a href="https://github.com/sergebulaev/linkedin-skills">⭐ GitHubで見る（総スター: 9,797 / 今週: 2,947 stars this week）</a></p>
+</details></div>
+</div>
+<div class="repo-card">
+  <div class="rank">#10</div>
+  <div class="repo-header">
+    <a href="https://github.com/shinyobjectz/raea" target="_blank" rel="noopener" class="repo-name">shinyobjectz/raea</a>
+    <div class="repo-meta">
+      <span class="lang"><span class="lang-dot" style="background:#2b7489"></span>TypeScript</span>
+      <span class="stars">⭐ 9,631</span>
+      <span class="weekly">📈 2,488 stars this week</span>
+    </div>
+  </div>
+  <p class="repo-desc">Render Anything Engine: tell your AI what to make. Videos, motion graphics, 3D and games in TypeScript, with Solid and Three.js, rendered on your own GPU. macOS, Linux and Windows.</p>
+  <div class="summary-block"><details>
+  <summary><strong>#10 shinyobjectz/raea — 自然言語から動画や3Dをローカル描画する新世代基盤</strong></summary>
+  <ul>
+    <li>何ができるか：指示プロンプトからTypeScript、Solid、Three.jsを用いて動画や3DゲームをGPU描画</li>
+    <li>なぜ注目：クラウドサーバーを介さず、ローカルGPUの計算力を活かして高品質グラフィックを即生成</li>
+    <li>活用ポイント：インタラクティブWeb開発、プロモーション用動画や3Dアセットの自動作成</li>
+  </ul>
+  <p>【詳細】テキスト指示からリッチなビジュアルコンテンツをレンダリングする統合エンジンです。Three.jsとSolidを活用したコードを生成し、ローカルGPUで動画やモーション、3Dゲームを描画します。クラウド課金を気にせず、表現力豊かなクリエイティブ開発を短時間で実現できます。</p>
+  <p><a href="https://github.com/shinyobjectz/raea">⭐ GitHubで見る（総スター: 9,631 / 今週: 2,488 stars this week）</a></p>
+</details></div>
+</div>
+</main>
+</body>
+</html>
